@@ -468,6 +468,119 @@ button{font:inherit;color:inherit;cursor:pointer}
   .beso--orcas .bicho img{animation:none}
   .burbuja{display:none}
 }
+/* ================================================================
+   NUEVO (diciembre 2026)
+   ================================================================ */
+
+/* ---- Etiqueta de "nuevo" ---- */
+.nuevo{
+  display:inline-flex;align-items:center;gap:.25rem;
+  margin-left:.4rem;vertical-align:middle;
+  padding:.16rem .5rem;border-radius:1rem;
+  background:#E5262B;color:#fff;
+  font-size:.68rem;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;white-space:nowrap;
+  animation:brillito 1.9s ease-in-out infinite;
+}
+.nuevo::before{content:"\2728"}
+.nuevo::after{content:"\2728"}
+@keyframes brillito{
+  0%,100%{box-shadow:0 0 0 0 rgba(229,38,43,.6);transform:scale(1)}
+  50%{box-shadow:0 0 0 .55rem rgba(229,38,43,0);transform:scale(1.07)}
+}
+.aviso-nuevo{
+  display:block;margin:0 0 2.6rem;padding:.9rem 1rem;
+  border-radius:1.3rem;border:3px dashed #E5262B;background:#FFF1F2;
+  color:#C2334F;font-weight:800;text-align:center;line-height:1.35;
+  text-wrap:balance;
+}
+.aviso-nuevo small{display:block;margin-top:.25rem;font-weight:600;font-size:.88rem;color:#8E3344}
+
+/* ---- Bloque blanco (Snorlax y Psyduck) ---- */
+.blanco{
+  background:#fff;border-radius:1.6rem;padding:1.5rem 1.1rem 1.7rem;
+  box-shadow:0 12px 30px rgba(14,42,92,.10);
+}
+.poke{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.1rem}
+.poke__carta{
+  appearance:none;-webkit-appearance:none;
+  font:inherit;color:inherit;cursor:pointer;
+  background:var(--espuma);border:3px solid var(--celeste);border-radius:1.4rem;
+  padding:1rem .6rem .9rem;text-align:center;
+  transition:transform .18s ease, border-color .18s ease;
+}
+.poke__carta:hover{border-color:var(--cielo)}
+.poke__carta:active{transform:scale(.96)}
+.poke__carta.late{animation:latido .5s ease}
+@keyframes latido{0%,100%{transform:scale(1)}40%{transform:scale(1.09)}}
+.poke__foto{display:block;width:100%;max-width:7rem;margin:0 auto;height:auto;border-radius:1rem}
+.poke__cara{display:block;font-size:2.9rem;line-height:1}
+.poke__foto ~ .poke__cara{display:none}
+.poke__nombre{display:block;margin-top:.35rem;font-weight:800;color:var(--rey);font-size:1.05rem}
+.poke__quien{
+  display:block;margin-top:.4rem;padding:.22rem .5rem;border-radius:1rem;
+  background:var(--rey);color:#fff;font-weight:700;font-size:.92rem;
+}
+.poke__pista{margin-top:.9rem;text-align:center;font-weight:700;color:var(--mar);font-size:.95rem}
+
+/* ---- Espacio para una imagen que todavia no esta ---- */
+.foto{position:relative}
+.foto img{display:block;width:100%;height:auto;border-radius:1.2rem}
+.foto figcaption{margin-top:.4rem;text-align:center;font-weight:700;font-size:.95rem;line-height:1.2}
+.foto--falta img{display:none}
+.foto--falta::before{
+  content:"Falta la imagen:\A" attr(data-archivo);
+  white-space:pre-line;display:grid;place-items:center;
+  aspect-ratio:var(--forma, 1);padding:.6rem;
+  border:3px dashed var(--cielo);border-radius:1.2rem;
+  font-size:.85rem;font-weight:600;text-align:center;color:#3D5C96;
+  overflow-wrap:anywhere;
+}
+
+/* ---- Los cuatro avisos ---- */
+.avisos{display:grid;grid-template-columns:1fr 1fr;gap:1rem .8rem;margin-top:1.2rem}
+.avisos .foto img{background:var(--celeste);aspect-ratio:1;object-fit:contain;padding:.4rem}
+.avisos__fin{
+  margin-top:1.1rem;padding:.65rem .8rem;border-radius:1rem;
+  background:#E5262B;color:#fff;font-weight:800;font-size:.98rem;
+  text-align:center;text-wrap:balance;
+}
+
+/* ---- La noche ---- */
+.noche{
+  margin:0 -.5rem;padding:2rem 1.25rem 1.5rem;border-radius:1.6rem;color:#fff;
+  background:
+    radial-gradient(2px 2px at 14% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 5%, #CFE7FC 50%, transparent 51%),
+    radial-gradient(2px 2px at 91% 15%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 42% 3%, #fff 50%, transparent 51%),
+    linear-gradient(180deg, var(--noche) 0%, #0B2A66 100%);
+}
+.noche .titulo{color:var(--celeste)}
+.noche__fotos{display:grid;gap:.9rem;margin-top:1.3rem}
+.noche .foto--falta::before{color:var(--celeste);border-color:rgba(207,231,252,.5)}
+
+/* ---- Datos muy importantes ---- */
+.datos{display:grid;gap:.6rem;margin-top:.3rem}
+.datos li{
+  display:grid;grid-template-columns:2.6rem 1fr;gap:.7rem;align-items:center;
+  background:var(--celeste);border-radius:1.2rem;padding:.7rem .9rem;
+  font-weight:500;line-height:1.35;
+}
+.datos li span:first-child{font-size:1.7rem;line-height:1;text-align:center}
+.datos b{font-weight:800;color:var(--rey)}
+
+/* ---- Familia: historia pendiente ---- */
+.atencion{
+  margin-top:1.1rem;padding:.8rem 1rem;border-radius:1.2rem;
+  border:3px dashed var(--rubor);background:#FFF1F4;
+  font-weight:600;line-height:1.4;
+}
+.atencion b{font-weight:800;color:#C2334F}
+
+@media (prefers-reduced-motion: reduce){
+  .nuevo,.poke__carta.late{animation:none}
+}
 </style>
 </head>
 <body>
@@ -522,6 +635,35 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- ============ HOJA 1 ============ -->
 <div class="hoja">
   <div class="hoja__col">
+
+    <p class="aviso-nuevo">✨ ¡Hay cosas nuevas en la cartica! ✨
+      <small>Busque las estrellitas rojas que dicen NUEVO: eso fue lo que le agregué. Tome nota. 💙</small>
+    </p>
+
+    <section class="bloque">
+      <div class="blanco">
+        <h2 class="titulo">¿Quién es Snorlax y quién es Psyduck? 💤<span class="nuevo">nuevo</span></h2>
+        <p class="parrafo">En la noche los dos somos un Snorlax y un Psyduck, junticos. Toque las carticas y vea cómo nos cambiamos de puesto. 😴</p>
+
+        <div class="poke" id="poke">
+          <button class="poke__carta" type="button" data-poke="snorlax">
+            <img class="poke__foto" src="img/snorlax.png" alt="" loading="lazy" onerror="this.remove()">
+            <span class="poke__cara" aria-hidden="true">😴</span>
+            <span class="poke__nombre">Snorlax</span>
+            <span class="poke__quien" data-quien>Roberto</span>
+          </button>
+          <button class="poke__carta" type="button" data-poke="psyduck">
+            <img class="poke__foto" src="img/psyduck.png" alt="" loading="lazy" onerror="this.remove()">
+            <span class="poke__cara" aria-hidden="true">🐤</span>
+            <span class="poke__nombre">Psyduck</span>
+            <span class="poke__quien" data-quien>Carito</span>
+          </button>
+        </div>
+
+        <p class="poke__pista" id="poke-pista" aria-live="polite">Toque una cartica 👆</p>
+        <p class="nota" style="margin-top:.9rem;text-align:center">Así nos encantaría estar siempre: usted roncando y yo con la cabecita hecha un lío. 💙</p>
+      </div>
+    </section>
 
     <section class="bloque">
       <h2 class="titulo">Nuestra historia 💫</h2>
@@ -660,12 +802,12 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="duo__persona">
           <div class="duo__signo">🦂</div>
           <strong>Carito</strong>
-          21 de noviembre<br>30 años
+          21 de noviembre<br>cumplí 30 en 2026
         </div>
         <div class="duo__persona">
           <div class="duo__signo">🦂</div>
           <strong>Roberto</strong>
-          16 de noviembre<br>33 años
+          16 de noviembre<br>cumplió 33 en 2026
         </div>
       </div>
       <p class="nota">Dato curioso: 14 de febrero + 9 meses = noviembre. Mi bebé de San Valentín… saque cuentas. 😏</p>
@@ -690,6 +832,58 @@ button{font:inherit;color:inherit;cursor:pointer}
         <div class="medidor__fila"><span>Terquedad</span><span class="medidor__barra medidor__barra--loca"><i></i></span><span>😅</span></div>
         <p class="medidor__fuego">🔥❤️‍🔥 ¡Siempre ambos hornys! ❤️‍🔥🔥</p>
       </div>
+
+      <h3 class="titulo titulo--chico">De día y de noche 🔥<span class="nuevo">nuevo</span></h3>
+      <p class="parrafo">De día somos unos romanticones. Y cuando nos ponemos a hablar en la noche… diay, nos ponemos así. Constantemente. 😏</p>
+
+      <div class="avisos">
+        <figure class="foto" data-archivo="img/aviso-1.png">
+          <img src="img/aviso-1.png" alt="Sticker que dice: ando caliente, primer aviso" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          <figcaption>1. Primer aviso</figcaption>
+        </figure>
+        <figure class="foto" data-archivo="img/aviso-2.webp">
+          <img src="img/aviso-2.webp" alt="Sticker que dice: estoy caliente, segundo aviso" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          <figcaption>2. Segundo aviso</figcaption>
+        </figure>
+        <figure class="foto" data-archivo="img/aviso-3.png">
+          <img src="img/aviso-3.png" alt="Sticker que dice: estoy caliente, tercer aviso" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          <figcaption>3. Tercer aviso</figcaption>
+        </figure>
+        <figure class="foto" data-archivo="img/aviso-4.png">
+          <img src="img/aviso-4.png" alt="Sticker que dice: ya está" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          <figcaption>4. Ya está</figcaption>
+        </figure>
+      </div>
+      <p class="avisos__fin">🔥 Y así todos los días 🔥</p>
+    </section>
+
+    <section class="bloque">
+      <h2 class="titulo">Datos muy importantes 📝<span class="nuevo">nuevo</span></h2>
+      <ul class="datos">
+        <li><span>🍫</span><span>A Roberto le encanta <b>el chocolate</b>.</span></li>
+        <li><span>🥜</span><span>También los <b>Reese's Cups</b> y la <b>mantequilla de maní</b>. Le encantan.</span></li>
+        <li><span>🍝</span><span>A los dos nos encanta <b>la pasta</b>: es nuestra comida favorita.</span></li>
+        <li><span>💧</span><span>Y nos encanta <b>hidratarnos</b>. Siempre estamos tomando agua juntos. Este dato es muy importante.</span></li>
+      </ul>
+    </section>
+
+    <section class="bloque">
+      <div class="noche">
+        <h2 class="titulo">Y ya en la noche 🌙<span class="nuevo">nuevo</span></h2>
+        <p class="parrafo">En la noche los dos somos un Snorlax y un Psyduck, junticos. Así nos encantaría estar siempre. 💤💙</p>
+
+        <div class="noche__fotos">
+          <figure class="foto" data-archivo="img/noche-1.jpg" style="--forma:1">
+            <img src="img/noche-1.jpg" alt="Los dos dormidos, el chiquitico acurrucado encima del grandote" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          </figure>
+          <figure class="foto" data-archivo="img/noche-2.webp" style="--forma:4/5">
+            <img src="img/noche-2.webp" alt="Los dos sentados juntos en un campo de flores" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          </figure>
+          <figure class="foto" data-archivo="img/noche-3.jpg" style="--forma:16/9">
+            <img src="img/noche-3.jpg" alt="Los dos dándose un beso, rodeados de corazones" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section class="bloque">
@@ -710,16 +904,54 @@ button{font:inherit;color:inherit;cursor:pointer}
           </div>
           <span class="arbol__rama" aria-hidden="true"></span>
           <div class="arbol__fila">
-            <div class="nodo nodo--nuestra nodo--estrella">Carito ⭐<small>30</small></div>
+            <div class="nodo nodo--nuestra nodo--estrella">Carito ⭐<small>30 en 2026</small></div>
             <div class="nodo nodo--nuestra">Sophie<small>22+</small></div>
             <div class="nodo nodo--nuestra">Hillary<small>18</small></div>
           </div>
         </div>
+
+        <h3 class="titulo titulo--chico">El primer matrimonio de papi 💍<span class="nuevo">nuevo</span></h3>
+        <p class="parrafo">Papi se casó muy joven, como a los 20, y de ese primer matrimonio nacieron Christina y Parker. Los dos ya son adultos, con más de 50 años.</p>
+        <div class="arbol" style="margin-top:1.2rem">
+          <div class="arbol__fila">
+            <div class="nodo nodo--mayores">John<small>papi, primer matrimonio</small></div>
+          </div>
+          <span class="arbol__rama" aria-hidden="true"></span>
+          <div class="arbol__fila">
+            <div class="nodo nodo--nuestra">Christina<small>hermana mayor, 50+</small></div>
+            <div class="nodo nodo--nuestra">Parker y Mina<small>hermano mayor (50+) y su esposa</small></div>
+          </div>
+          <span class="arbol__rama" aria-hidden="true"></span>
+          <div class="arbol__fila">
+            <div class="nodo nodo--peques">Alexandra y Jacqueline<small>hijas de Christina</small></div>
+            <div class="nodo nodo--peques">Emma<small>hija de Parker y Mina</small></div>
+          </div>
+        </div>
         <ul class="ramitas">
+          <li><span>🔬</span><span><b>Parker</b> es físico: un científico y un profesional excelente, que trabaja para el gobierno. Se casó con Mina, que es japonesa, y su hija se llama Emma. Viven en California.</span></li>
+          <li><span>👩‍👧‍👧</span><span><b>Christina</b> tiene dos hijas, Alexandra y Jacqueline. Viven aquí, en Estados Unidos.</span></li>
+          <li><span>🧊</span><span><b>Mi familia gringa</b> no es tan cercana. Hay racismo de por medio: nosotros somos latinos y ellos, blancos y supuestamente superiores. Así es Gringolandia. 🤷‍♀️</span></li>
+          <li><span>💙</span><span>Aun así, el corazón es grande y siempre hay amor.</span></li>
+        </ul>
+
+        <h3 class="titulo titulo--chico">La familia de mami 🐰<span class="nuevo">nuevo</span></h3>
+        <ul class="ramitas" style="margin-top:.4rem">
+          <li><span>🤔</span><span><b>Mami, Dora,</b> creo que es la menor de todas sus hermanas. Creo; no estoy segura.</span></li>
+          <li><span>🐹</span><span>Son <b>12 hermanos y hermanas</b>. Se reprodujeron masivamente, como conejos, hámsteres y cuilos… ¡viera qué cosa!</span></li>
+          <li><span>🌈</span><span>Con <b>mis primos gay</b> me llevo montones. Anthony es de mis favoritos, y él y su novio, Ariel, me encantan.</span></li>
+          <li><span>💸</span><span>Aunque es muchísima familia, <b>no me gusta mucho</b>: siempre andan pidiendo plata. Siento que me usan y que solo me hablan por interés, y eso no me cuadra.</span></li>
+        </ul>
+
+        <h3 class="titulo titulo--chico">Stephanie 💛</h3>
+        <ul class="ramitas" style="margin-top:.4rem">
           <li><span>💛</span><span><b>Stephanie</b>, mi hermana escogida. Es la mamá de baby Mía, mi ahijada. 👶</span></li>
-          <li><span>🐰</span><span><b>Familia de mami:</b> 12 hermanos y hermanas. Se reprodujeron masivamente, como conejos, hámsteres y cuilos… ¡viera qué cosa! 🐹</span></li>
+        </ul>
+        <p class="atencion">⚠️ <b>Atención:</b> la historia de Stephanie se cuenta en vivo, por WhatsApp. Queda pendiente. 📞</p>
+
+        <h3 class="titulo titulo--chico">Dramita familiar 🍿</h3>
+        <ul class="ramitas" style="margin-top:.4rem">
+          <li><span>🍿</span><span>Papi tiene, de su primer matrimonio, una hija de la misma edad que mi mamá. Y tengo un hermano un poquito menor que mi hermana mayor.</span></li>
           <li><span>🧊</span><span><b>Familia de papi:</b> fría. No conocen el calor de familia.</span></li>
-          <li><span>🍿</span><span><b>Drama familiar:</b> papi tiene, de su primer matrimonio, una hija de la misma edad que mi mamá. Y tengo un hermano un poquito menor que mi hermana mayor.</span></li>
         </ul>
       </div>
 
@@ -738,8 +970,8 @@ button{font:inherit;color:inherit;cursor:pointer}
           </div>
           <span class="arbol__rama" aria-hidden="true"></span>
           <div class="arbol__fila">
-            <div class="nodo nodo--nuestra nodo--estrella">Roberto Daniel ⭐<small>33</small></div>
-            <div class="nodo nodo--nuestra">Isaac<small>hermano</small></div>
+            <div class="nodo nodo--nuestra nodo--estrella">Roberto Daniel ⭐<small>33 en 2026</small></div>
+            <div class="nodo nodo--nuestra">Isaac<small>hermano, 26 en 2026</small></div>
             <div class="nodo nodo--nuestra">Andrea<small>prima, 40?</small></div>
             <div class="nodo nodo--nuestra">Diego y Nicida<small>primo (45) y su esposa</small></div>
           </div>
@@ -954,6 +1186,38 @@ button{font:inherit;color:inherit;cursor:pointer}
     mandados++;
     estallar(boton.querySelector('.chispas'), 16, 170);
     cuenta.textContent = mandados === 1 ? 'Un besito en camino 💙' : mandados + ' besitos en camino 💙';
+  });
+})();
+</script>
+<script>
+(function(){
+  'use strict';
+  var caja = document.getElementById('poke');
+  var pista = document.getElementById('poke-pista');
+  if(!caja) return;
+  var frases = [
+    '¡Se cambiaron de puesto! 🔁',
+    'Ahora sí, así dormimos. 💤',
+    'Otra vuelta más. 😴',
+    'Diay, los dos somos los dos. 💙'
+  ];
+  var veces = 0;
+  caja.addEventListener('click', function(ev){
+    var carta = ev.target.closest('.poke__carta');
+    if(!carta) return;
+    var quien = caja.querySelectorAll('[data-quien]');
+    if(quien.length === 2){
+      var guarda = quien[0].textContent;
+      quien[0].textContent = quien[1].textContent;
+      quien[1].textContent = guarda;
+    }
+    caja.querySelectorAll('.poke__carta').forEach(function(c){
+      c.classList.remove('late');
+      void c.offsetWidth;
+      c.classList.add('late');
+    });
+    if(pista){ pista.textContent = frases[veces % frases.length]; }
+    veces++;
   });
 })();
 </script>
