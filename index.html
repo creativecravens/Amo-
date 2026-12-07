@@ -501,6 +501,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:#fff;border-radius:1.6rem;padding:1.5rem 1.1rem 1.7rem;
   box-shadow:0 12px 30px rgba(14,42,92,.10);
 }
+.poke__hero{display:block;width:100%;max-width:22rem;margin:1.1rem auto 0;height:auto;border-radius:1.4rem}
 .poke{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.1rem}
 .poke__carta{
   appearance:none;-webkit-appearance:none;
@@ -578,6 +579,32 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .atencion b{font-weight:800;color:#C2334F}
 
+/* ---- Datos por pestañas, pasta y gustos ---- */
+.gustos{display:grid;gap:.6rem;margin-top:1rem}
+.gustos li{
+  display:grid;grid-template-columns:2.6rem 1fr;gap:.7rem;align-items:center;
+  background:var(--celeste);border-radius:1.2rem;padding:.7rem .9rem;
+  font-weight:500;line-height:1.35;
+}
+.gustos li span:first-child{font-size:1.7rem;line-height:1;text-align:center}
+.gustos b{font-weight:800;color:var(--rey)}
+.gustos a{color:var(--rey);font-weight:800}
+.pestanas--tres{grid-template-columns:repeat(3,1fr);gap:.25rem}
+.pestanas--tres .pestana{padding:.6rem .2rem;font-size:.92rem}
+
+.pasta{
+  margin-top:1rem;padding:1.1rem 1rem;border-radius:1.4rem;
+  background:#FFF7E8;border:3px solid #F3D8A0;
+}
+.pasta__emojis{font-size:1.7rem;text-align:center;letter-spacing:.2rem;line-height:1.4}
+.pasta__lugares{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem;justify-content:center}
+.pasta__lugar{
+  background:var(--rey);color:#fff;border-radius:1rem;
+  padding:.3rem .7rem;font-weight:700;font-size:.92rem;
+}
+.pasta__lugar--libre{background:#fff;color:var(--rey);border:2px dashed var(--rey)}
+.pasta__nota{margin-top:.9rem;text-align:center;font-weight:700;color:#8A6520}
+
 @media (prefers-reduced-motion: reduce){
   .nuevo,.poke__carta.late{animation:none}
 }
@@ -645,15 +672,15 @@ button{font:inherit;color:inherit;cursor:pointer}
         <h2 class="titulo">¿Quién es Snorlax y quién es Psyduck? 💤<span class="nuevo">nuevo</span></h2>
         <p class="parrafo">En la noche los dos somos un Snorlax y un Psyduck, junticos. Toque las carticas y vea cómo nos cambiamos de puesto. 😴</p>
 
+        <img class="poke__hero" src="img/snorlax-psyduck.webp" alt="Un Snorlax y un Psyduck sentaditos juntos en el pasto" loading="lazy" onerror="this.remove()">
+
         <div class="poke" id="poke">
           <button class="poke__carta" type="button" data-poke="snorlax">
-            <img class="poke__foto" src="img/snorlax.png" alt="" loading="lazy" onerror="this.remove()">
             <span class="poke__cara" aria-hidden="true">😴</span>
             <span class="poke__nombre">Snorlax</span>
             <span class="poke__quien" data-quien>Roberto</span>
           </button>
           <button class="poke__carta" type="button" data-poke="psyduck">
-            <img class="poke__foto" src="img/psyduck.png" alt="" loading="lazy" onerror="this.remove()">
             <span class="poke__cara" aria-hidden="true">🐤</span>
             <span class="poke__nombre">Psyduck</span>
             <span class="poke__quien" data-quien>Carito</span>
@@ -859,12 +886,63 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     <section class="bloque">
       <h2 class="titulo">Datos muy importantes 📝<span class="nuevo">nuevo</span></h2>
-      <ul class="datos">
-        <li><span>🍫</span><span>A Roberto le encanta <b>el chocolate</b>.</span></li>
-        <li><span>🥜</span><span>También los <b>Reese's Cups</b> y la <b>mantequilla de maní</b>. Le encantan.</span></li>
-        <li><span>🍝</span><span>A los dos nos encanta <b>la pasta</b>: es nuestra comida favorita.</span></li>
-        <li><span>💧</span><span>Y nos encanta <b>hidratarnos</b>. Siempre estamos tomando agua juntos. Este dato es muy importante.</span></li>
-      </ul>
+      <p class="parrafo">Para que no se le olvide nada. Toque la pestaña que quiera. 👇</p>
+
+      <div class="pestanas pestanas--tres" role="tablist" aria-label="De quién son los gustos">
+        <button class="pestana" type="button" role="tab" id="tab-g-caro" aria-controls="panel-g-caro" aria-selected="true">De Carito</button>
+        <button class="pestana" type="button" role="tab" id="tab-g-rober" aria-controls="panel-g-rober" aria-selected="false">De Robertito</button>
+        <button class="pestana" type="button" role="tab" id="tab-g-dos" aria-controls="panel-g-dos" aria-selected="false">De los dos</button>
+      </div>
+
+      <div id="panel-g-caro" role="tabpanel" aria-labelledby="tab-g-caro">
+        <ul class="gustos">
+          <li><span>🍈</span><span>Mi fruta favorita es <b>la papaya</b>. Me encanta.</span></li>
+          <li><span>🍲</span><span>Me encanta <b>la comida casera y tradicional</b> de Costa Rica. Todo lo que sea de casa.</span></li>
+          <li><span>🙅‍♀️</span><span><b>No me gusta la comida fina.</b> Nada de restaurantes de etiqueta: prefiero lo de siempre.</span></li>
+          <li><span>🥤</span><span>Me encantan <b>los Cosechas</b>.</span></li>
+          <li><span>🎨</span><span>Amo el <b>Club Creativo</b>. Si alguna vez quiere saber qué me gusta de Costa Rica, mírelo aquí: <a href="https://www.instagram.com/clubcreativo_hcr" target="_blank" rel="noopener">@clubcreativo_hcr</a>.</span></li>
+          <li><span>⚡</span><span>También el <b>Festival del Rayón</b>, que es un festival de arte en Costa Rica.</span></li>
+          <li><span>🏛️</span><span>Me fascinan <b>los museos de arte</b>, el <b>arte</b> y la <b>historia de Costa Rica</b>.</span></li>
+          <li><span>🌳</span><span>Amo <b>mi finca</b>. Quiero que vaya conmigo y que la pasemos súper bien.</span></li>
+          <li><span>🧣</span><span>Me encanta <b>el frío</b>. Los lugares calientes no son lo mío.</span></li>
+        </ul>
+      </div>
+
+      <div id="panel-g-rober" role="tabpanel" aria-labelledby="tab-g-rober" hidden>
+        <ul class="gustos">
+          <li><span>🍫</span><span>A Roberto le encanta <b>el chocolate</b>.</span></li>
+          <li><span>🥜</span><span>También los <b>Reese's Cups</b> y la <b>mantequilla de maní</b>. Le encantan.</span></li>
+          <li><span>🌴</span><span>A usted sí <b>le gustan los lugares calientes</b>. A mí no, jaja. Ya veremos cómo lo arreglamos. 😂</span></li>
+          <li><span>📍</span><span>Me tiene que decir <b>sus lugares</b>: adónde me quiere llevar a comer y qué me quiere enseñar.</span></li>
+        </ul>
+      </div>
+
+      <div id="panel-g-dos" role="tabpanel" aria-labelledby="tab-g-dos" hidden>
+        <ul class="gustos">
+          <li><span>🍝</span><span>A los dos nos encanta <b>la pasta</b>: es nuestra comida favorita.</span></li>
+          <li><span>💧</span><span>Nos encanta <b>hidratarnos</b>. Siempre estamos tomando agua juntos. Este dato es muy importante.</span></li>
+          <li><span>🌊</span><span>Nos encanta <b>el agua</b>: mar, piscina y lluvia.</span></li>
+          <li><span>🦂</span><span>Los dos somos <b>Escorpio</b>, con cinco días de diferencia.</span></li>
+          <li><span>🔥</span><span>Y los dos andamos <b>siempre en las mismas</b>. Usted sabe. 😏</span></li>
+          <li><span>👓</span><span>Los dos <b>necesitamos anteojos</b> para ver bien.</span></li>
+          <li><span>🤗</span><span>Y con el frío alrededor, <b>abrazados y calentitos</b>. Así quiero que sea.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2 class="titulo">Nuestra cita de pasta 🍝<span class="nuevo">nuevo</span></h2>
+      <p class="parrafo">Ya me estoy imaginando cuando estemos juntos en Costa Rica: lo primero que hacemos es irnos a comer pasta. 🥄</p>
+      <div class="pasta">
+        <p class="pasta__emojis" aria-hidden="true">🍝 🍜 🧄 🍅 🧀 🍝</p>
+        <div class="pasta__lugares">
+          <span class="pasta__lugar">Olive Garden</span>
+          <span class="pasta__lugar">La Fábrica</span>
+          <span class="pasta__lugar">Salomé, en Moravia</span>
+          <span class="pasta__lugar pasta__lugar--libre">➕ el suyo</span>
+        </div>
+        <p class="pasta__nota">Y los demás lugares me los recomienda usted, que me quiere llevar. 💙</p>
+      </div>
     </section>
 
     <section class="bloque">
@@ -873,14 +951,13 @@ button{font:inherit;color:inherit;cursor:pointer}
         <p class="parrafo">En la noche los dos somos un Snorlax y un Psyduck, junticos. Así nos encantaría estar siempre. 💤💙</p>
 
         <div class="noche__fotos">
-          <figure class="foto" data-archivo="img/noche-1.jpg" style="--forma:1">
-            <img src="img/noche-1.jpg" alt="Los dos dormidos, el chiquitico acurrucado encima del grandote" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          <figure class="foto" data-archivo="img/noche-1.webp" style="--forma:1">
+            <img src="img/noche-1.webp" alt="Los dos dormidos, el chiquitico acurrucado encima del grandote" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+            <figcaption>Así dormimos: usted abajo y yo encima. 💤</figcaption>
           </figure>
-          <figure class="foto" data-archivo="img/noche-2.webp" style="--forma:4/5">
-            <img src="img/noche-2.webp" alt="Los dos sentados juntos en un campo de flores" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
-          </figure>
-          <figure class="foto" data-archivo="img/noche-3.jpg" style="--forma:16/9">
-            <img src="img/noche-3.jpg" alt="Los dos dándose un beso, rodeados de corazones" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          <figure class="foto" data-archivo="img/noche-3.webp" style="--forma:1">
+            <img src="img/noche-3.webp" alt="Los dos dándose un beso, rodeados de corazones" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+            <figcaption>Y así nos damos el besito. 💋</figcaption>
           </figure>
         </div>
       </div>
@@ -1166,14 +1243,17 @@ button{font:inherit;color:inherit;cursor:pointer}
     });
   });
 
-  /* ---------- Árboles ---------- */
-  var tabs = [].slice.call(document.querySelectorAll('.pestana'));
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){
-      tabs.forEach(function(o){
-        var activo = o === t;
-        o.setAttribute('aria-selected', activo ? 'true' : 'false');
-        document.getElementById(o.getAttribute('aria-controls')).hidden = !activo;
+  /* ---------- Pestañas (cada grupo por su lado) ---------- */
+  [].slice.call(document.querySelectorAll('.pestanas')).forEach(function(grupo){
+    var tabs = [].slice.call(grupo.querySelectorAll('.pestana'));
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        tabs.forEach(function(o){
+          var activo = o === t;
+          o.setAttribute('aria-selected', activo ? 'true' : 'false');
+          var panel = document.getElementById(o.getAttribute('aria-controls'));
+          if(panel){ panel.hidden = !activo; }
+        });
       });
     });
   });
