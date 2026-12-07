@@ -661,7 +661,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   margin-top:1rem;padding:1.1rem 1rem;border-radius:1.4rem;
   background:#FFF7E8;border:3px solid #F3D8A0;
 }
-.pasta__emojis{font-size:1.7rem;text-align:center;letter-spacing:.2rem;line-height:1.4}
+
 .pasta__lugares{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem;justify-content:center}
 .pasta__lugar{
   background:var(--rey);color:#fff;border-radius:1rem;
@@ -669,6 +669,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .pasta__lugar--libre{background:#fff;color:var(--rey);border:2px dashed var(--rey)}
 .pasta__nota{margin-top:.9rem;text-align:center;font-weight:700;color:#8A6520}
+.plan__titulo{
+  margin-top:1.4rem;font-weight:800;color:var(--rey);
+  font-size:1.1rem;line-height:1.25;text-align:center;
+}
+.pasta .plan__titulo:first-child{margin-top:0}
+.plan__texto{margin-top:.5rem;text-align:center;line-height:1.4}
 
 @media (prefers-reduced-motion: reduce){
   .nuevo{animation:none}
@@ -1007,10 +1013,11 @@ button{font:inherit;color:inherit;cursor:pointer}
     </section>
 
     <section class="bloque">
-      <h2 class="titulo">Nuestra cita de pasta 🍝<span class="nuevo">nuevo</span></h2>
-      <p class="parrafo">Ya me estoy imaginando cuando estemos juntos en Costa Rica: lo primero que hacemos es irnos a comer pasta. 🥄</p>
+      <h2 class="titulo">Cositas para hacer juntos 💙<span class="nuevo">nuevo</span></h2>
+      <p class="parrafo">No es lo primero que vamos a hacer apenas nos veamos, pero sería bonito hacerlo algún día. Y si nos da hambre, ya sabemos adónde ir. 😋</p>
+
       <div class="pasta">
-        <p class="pasta__emojis" aria-hidden="true">🍝 🍜 🧄 🍅 🧀 🍝</p>
+        <p class="plan__titulo">🍝 Irnos a comer pasta</p>
         <div class="pasta__lugares">
           <span class="pasta__lugar">Olive Garden</span>
           <span class="pasta__lugar">La Fábrica</span>
@@ -1018,6 +1025,12 @@ button{font:inherit;color:inherit;cursor:pointer}
           <a class="pasta__lugar pasta__lugar--libre" href="#turno">➕ agregue el suyo</a>
         </div>
         <p class="pasta__nota">Y los demás lugares me los recomienda usted, que me quiere llevar. 💙</p>
+
+        <p class="plan__titulo">🥪 Comernos un Subway</p>
+        <p class="plan__texto">Me encanta el Subway. Eso también lo tenemos que hacer juntos. 😊</p>
+
+        <p class="plan__titulo">☕ Irnos de cafecito</p>
+        <p class="plan__texto">Me encantan los cafecitos y me encantan las cafeterías. Y me encanta el Molino. Ahí nos sentamos un rato, usted y yo.</p>
       </div>
     </section>
 
