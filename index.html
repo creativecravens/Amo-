@@ -488,41 +488,46 @@ button{font:inherit;color:inherit;cursor:pointer}
   0%,100%{box-shadow:0 0 0 0 rgba(229,38,43,.6);transform:scale(1)}
   50%{box-shadow:0 0 0 .55rem rgba(229,38,43,0);transform:scale(1.07)}
 }
-.aviso-nuevo{
-  display:block;margin:0 0 2.6rem;padding:.9rem 1rem;
-  border-radius:1.3rem;border:3px dashed #E5262B;background:#FFF1F2;
-  color:#C2334F;font-weight:800;text-align:center;line-height:1.35;
-  text-wrap:balance;
-}
-.aviso-nuevo small{display:block;margin-top:.25rem;font-weight:600;font-size:.88rem;color:#8E3344}
 
 /* ---- Bloque blanco (Snorlax y Psyduck) ---- */
 .blanco{
   background:#fff;border-radius:1.6rem;padding:1.5rem 1.1rem 1.7rem;
   box-shadow:0 12px 30px rgba(14,42,92,.10);
 }
-.poke__hero{display:block;width:100%;max-width:22rem;margin:1.1rem auto 0;height:auto;border-radius:1.4rem}
-.poke{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.1rem}
-.poke__carta{
-  appearance:none;-webkit-appearance:none;
-  font:inherit;color:inherit;cursor:pointer;
-  background:var(--espuma);border:3px solid var(--celeste);border-radius:1.4rem;
-  padding:1rem .6rem .9rem;text-align:center;
-  transition:transform .18s ease, border-color .18s ease;
+/* ---- Slideshow "Así somos nosotros" ---- */
+.blanco{background:#fff;border-radius:1.6rem;padding:1.5rem 1.1rem 1.6rem;box-shadow:0 12px 30px rgba(14,42,92,.10)}
+.pase{margin-top:1.2rem}
+.pase__marco{position:relative;overflow:hidden;border-radius:1.4rem;background:var(--espuma)}
+.pase__via{display:flex;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.pase__foto{flex:0 0 100%;display:block;width:100%;height:auto}
+.pase__pie{
+  margin-top:.9rem;min-height:3.2em;text-align:center;font-weight:700;
+  color:var(--rey);line-height:1.35;text-wrap:balance;
 }
-.poke__carta:hover{border-color:var(--cielo)}
-.poke__carta:active{transform:scale(.96)}
-.poke__carta.late{animation:latido .5s ease}
-@keyframes latido{0%,100%{transform:scale(1)}40%{transform:scale(1.09)}}
-.poke__foto{display:block;width:100%;max-width:7rem;margin:0 auto;height:auto;border-radius:1rem}
-.poke__cara{display:block;font-size:2.9rem;line-height:1}
-.poke__foto ~ .poke__cara{display:none}
-.poke__nombre{display:block;margin-top:.35rem;font-weight:800;color:var(--rey);font-size:1.05rem}
-.poke__quien{
-  display:block;margin-top:.4rem;padding:.22rem .5rem;border-radius:1rem;
-  background:var(--rey);color:#fff;font-weight:700;font-size:.92rem;
+.pase__mando{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:.5rem}
+.pase__flecha{
+  border:0;background:var(--rey);color:#fff;border-radius:50%;
+  width:2.4rem;height:2.4rem;font-size:1.1rem;font-weight:800;line-height:1;
+  cursor:pointer;flex:none;
 }
-.poke__pista{margin-top:.9rem;text-align:center;font-weight:700;color:var(--mar);font-size:.95rem}
+.pase__flecha:active{transform:scale(.92)}
+.pase__puntos{display:flex;gap:.45rem}
+.pase__punto{
+  border:0;padding:0;width:.7rem;height:.7rem;border-radius:50%;
+  background:var(--celeste);cursor:pointer;
+}
+.pase__punto[aria-selected="true"]{background:var(--rey);transform:scale(1.25)}
+
+/* ---- Gustos: pestañas con iconito y dato clave ---- */
+.pestana span{display:block;font-size:1.35rem;line-height:1.25}
+.gusto .titulo--chico{margin-top:0}
+.gusto .foto img{background:#fff}
+.dato-clave{
+  margin-top:1.3rem;padding:.8rem 1rem;border-radius:1.2rem;
+  background:var(--celeste);font-weight:600;line-height:1.4;
+}
+.dato-clave b{font-weight:800;color:var(--rey)}
+.portada__nuevo{margin-top:1.1rem;font-size:.95rem}
 
 /* ---- Espacio para una imagen que todavia no esta ---- */
 .foto{position:relative}
@@ -606,7 +611,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pasta__nota{margin-top:.9rem;text-align:center;font-weight:700;color:#8A6520}
 
 @media (prefers-reduced-motion: reduce){
-  .nuevo,.poke__carta.late{animation:none}
+  .nuevo{animation:none}
+  .pase__via{transition:none}
 }
 </style>
 </head>
@@ -618,6 +624,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h1 class="portada__nombre">Roberto Daniel</h1>
     <svg class="portada__raya" viewBox="0 0 320 22" fill="none" aria-hidden="true"><path d="M4 13c28-9 52 7 80 0s50-10 78-2 54 8 80 1 48-7 74 1" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
     <p class="portada__firma">de su Carito, en todos los tonos de azul 💙</p>
+    <p class="portada__nuevo">Lo que tenga la etiqueta <span class="nuevo">nuevo</span> es lo último que le agregué. 👀</p>
   </div>
   <p class="portada__pista">Deslice despacito 👇</p>
   <svg class="olas" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
@@ -663,32 +670,34 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="hoja">
   <div class="hoja__col">
 
-    <p class="aviso-nuevo">✨ ¡Hay cosas nuevas en la cartica! ✨
-      <small>Busque las estrellitas rojas que dicen NUEVO: eso fue lo que le agregué. Tome nota. 💙</small>
-    </p>
-
     <section class="bloque">
       <div class="blanco">
-        <h2 class="titulo">¿Quién es Snorlax y quién es Psyduck? 💤<span class="nuevo">nuevo</span></h2>
-        <p class="parrafo">En la noche los dos somos un Snorlax y un Psyduck, junticos. Toque las carticas y vea cómo nos cambiamos de puesto. 😴</p>
+        <h2 class="titulo">Así somos nosotros 💙<span class="nuevo">nuevo</span></h2>
+        <p class="parrafo">En la noche los dos somos un Snorlax y un Psyduck, junticos. Mírenos aquí, así de cozy, todas las noches. 🌙</p>
 
-        <img class="poke__hero" src="img/snorlax-psyduck.webp" alt="Un Snorlax y un Psyduck sentaditos juntos en el pasto" loading="lazy" onerror="this.remove()">
+        <div class="pase" id="pase">
+          <div class="pase__marco">
+            <div class="pase__via" id="pase-via">
+              <img class="pase__foto" src="img/snorlax-psyduck.webp" alt="Los dos sentaditos juntos en el pasto, con flores y mariposas" width="1100" height="1100">
+              <img class="pase__foto" src="img/noche-1.webp" alt="Los dos dormidos, el chiquitico acurrucado encima del grandote" loading="lazy" width="1100" height="1100">
+              <img class="pase__foto" src="img/noche-3.webp" alt="Los dos dándose un beso, rodeados de corazones" loading="lazy" width="1100" height="1100">
+            </div>
+          </div>
 
-        <div class="poke" id="poke">
-          <button class="poke__carta" type="button" data-poke="snorlax">
-            <span class="poke__cara" aria-hidden="true">😴</span>
-            <span class="poke__nombre">Snorlax</span>
-            <span class="poke__quien" data-quien>Roberto</span>
-          </button>
-          <button class="poke__carta" type="button" data-poke="psyduck">
-            <span class="poke__cara" aria-hidden="true">🐤</span>
-            <span class="poke__nombre">Psyduck</span>
-            <span class="poke__quien" data-quien>Carito</span>
-          </button>
+          <p class="pase__pie" id="pase-pie" aria-live="polite">Usted y yo sin hacer nada, tranquilitos. Así de rico. 💛</p>
+
+          <div class="pase__mando">
+            <button class="pase__flecha" type="button" id="pase-antes" aria-label="Foto anterior">‹</button>
+            <div class="pase__puntos" id="pase-puntos" role="tablist" aria-label="Elegir foto">
+              <button class="pase__punto" type="button" role="tab" aria-selected="true" aria-label="Foto 1"></button>
+              <button class="pase__punto" type="button" role="tab" aria-selected="false" aria-label="Foto 2"></button>
+              <button class="pase__punto" type="button" role="tab" aria-selected="false" aria-label="Foto 3"></button>
+            </div>
+            <button class="pase__flecha" type="button" id="pase-luego" aria-label="Foto siguiente">›</button>
+          </div>
         </div>
 
-        <p class="poke__pista" id="poke-pista" aria-live="polite">Toque una cartica 👆</p>
-        <p class="nota" style="margin-top:.9rem;text-align:center">Así nos encantaría estar siempre: usted roncando y yo con la cabecita hecha un lío. 💙</p>
+        <p class="nota" style="margin-top:1rem;text-align:center">Así nos encantaría estar siempre: usted roncando y yo con la cabecita hecha un lío. 💙</p>
       </div>
     </section>
 
@@ -864,21 +873,21 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="parrafo">De día somos unos romanticones. Y cuando nos ponemos a hablar en la noche… diay, nos ponemos así. Constantemente. 😏</p>
 
       <div class="avisos">
-        <figure class="foto" data-archivo="img/aviso-1.png">
-          <img src="img/aviso-1.png" alt="Sticker que dice: ando caliente, primer aviso" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+        <figure class="foto" data-archivo="img/aviso-1.webp">
+          <img src="img/aviso-1.webp" alt="Sticker que dice: ando caliente, primer aviso" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
           <figcaption>1. Primer aviso</figcaption>
         </figure>
         <figure class="foto" data-archivo="img/aviso-2.webp">
           <img src="img/aviso-2.webp" alt="Sticker que dice: estoy caliente, segundo aviso" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
           <figcaption>2. Segundo aviso</figcaption>
         </figure>
-        <figure class="foto" data-archivo="img/aviso-3.png">
-          <img src="img/aviso-3.png" alt="Sticker que dice: estoy caliente, tercer aviso" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+        <figure class="foto" data-archivo="img/aviso-3.webp">
+          <img src="img/aviso-3.webp" alt="Sticker que dice: estoy caliente, tercer aviso" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
           <figcaption>3. Tercer aviso</figcaption>
         </figure>
-        <figure class="foto" data-archivo="img/aviso-4.png">
-          <img src="img/aviso-4.png" alt="Sticker que dice: ya está" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
-          <figcaption>4. Ya está</figcaption>
+        <figure class="foto" data-archivo="img/aviso-4.webp">
+          <img src="img/aviso-4.webp" alt="Sticker que dice: ya está, encuérate" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+          <figcaption>4. Ya está 😏</figcaption>
         </figure>
       </div>
       <p class="avisos__fin">🔥 Y así todos los días 🔥</p>
@@ -889,12 +898,17 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="parrafo">Para que no se le olvide nada. Toque la pestaña que quiera. 👇</p>
 
       <div class="pestanas pestanas--tres" role="tablist" aria-label="De quién son los gustos">
-        <button class="pestana" type="button" role="tab" id="tab-g-caro" aria-controls="panel-g-caro" aria-selected="true">De Carito</button>
-        <button class="pestana" type="button" role="tab" id="tab-g-rober" aria-controls="panel-g-rober" aria-selected="false">De Robertito</button>
-        <button class="pestana" type="button" role="tab" id="tab-g-dos" aria-controls="panel-g-dos" aria-selected="false">De los dos</button>
+        <button class="pestana" type="button" role="tab" id="tab-g-caro" aria-controls="panel-g-caro" aria-selected="true"><span aria-hidden="true">🎬</span>Carito</button>
+        <button class="pestana" type="button" role="tab" id="tab-g-rober" aria-controls="panel-g-rober" aria-selected="false"><span aria-hidden="true">🍫</span>Roberto</button>
+        <button class="pestana" type="button" role="tab" id="tab-g-dos" aria-controls="panel-g-dos" aria-selected="false"><span aria-hidden="true">💙</span>Juntos</button>
       </div>
 
-      <div id="panel-g-caro" role="tabpanel" aria-labelledby="tab-g-caro">
+      <div class="gusto" id="panel-g-caro" role="tabpanel" aria-labelledby="tab-g-caro">
+        <h3 class="titulo titulo--chico">El rinconcito de Carito 🎬<span class="nuevo">nuevo</span></h3>
+        <p class="parrafo">A mí me encantan Latios y Latias. Y mi película favorita de Pokémon es la de ellos dos. 💙❤️</p>
+        <figure class="foto" data-archivo="img/latios-latias.webp" style="--forma:1;margin-top:1.1rem">
+          <img src="img/latios-latias.webp" alt="Latios y Latias frente a frente, formando un corazón entre los dos" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
+        </figure>
         <ul class="gustos">
           <li><span>🍈</span><span>Mi fruta favorita es <b>la papaya</b>. Me encanta.</span></li>
           <li><span>🍲</span><span>Me encanta <b>la comida casera y tradicional</b> de Costa Rica. Todo lo que sea de casa.</span></li>
@@ -908,7 +922,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         </ul>
       </div>
 
-      <div id="panel-g-rober" role="tabpanel" aria-labelledby="tab-g-rober" hidden>
+      <div class="gusto" id="panel-g-rober" role="tabpanel" aria-labelledby="tab-g-rober" hidden>
+        <h3 class="titulo titulo--chico">Lo que le gusta a Roberto 🍫</h3>
         <ul class="gustos">
           <li><span>🍫</span><span>A Roberto le encanta <b>el chocolate</b>.</span></li>
           <li><span>🥜</span><span>También los <b>Reese's Cups</b> y la <b>mantequilla de maní</b>. Le encantan.</span></li>
@@ -917,7 +932,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         </ul>
       </div>
 
-      <div id="panel-g-dos" role="tabpanel" aria-labelledby="tab-g-dos" hidden>
+      <div class="gusto" id="panel-g-dos" role="tabpanel" aria-labelledby="tab-g-dos" hidden>
+        <h3 class="titulo titulo--chico">Lo que nos gusta juntos 💙</h3>
         <ul class="gustos">
           <li><span>🍝</span><span>A los dos nos encanta <b>la pasta</b>: es nuestra comida favorita.</span></li>
           <li><span>💧</span><span>Nos encanta <b>hidratarnos</b>. Siempre estamos tomando agua juntos. Este dato es muy importante.</span></li>
@@ -925,6 +941,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           <li><span>🦂</span><span>Los dos somos <b>Escorpio</b>, con cinco días de diferencia.</span></li>
           <li><span>🔥</span><span>Y los dos andamos <b>siempre en las mismas</b>. Usted sabe. 😏</span></li>
           <li><span>👓</span><span>Los dos <b>necesitamos anteojos</b> para ver bien.</span></li>
+          <li><span>🩵</span><span>Y <b>el azul</b>, en todos sus tonos.</span></li>
           <li><span>🤗</span><span>Y con el frío alrededor, <b>abrazados y calentitos</b>. Así quiero que sea.</span></li>
         </ul>
       </div>
@@ -942,24 +959,6 @@ button{font:inherit;color:inherit;cursor:pointer}
           <span class="pasta__lugar pasta__lugar--libre">➕ el suyo</span>
         </div>
         <p class="pasta__nota">Y los demás lugares me los recomienda usted, que me quiere llevar. 💙</p>
-      </div>
-    </section>
-
-    <section class="bloque">
-      <div class="noche">
-        <h2 class="titulo">Y ya en la noche 🌙<span class="nuevo">nuevo</span></h2>
-        <p class="parrafo">En la noche los dos somos un Snorlax y un Psyduck, junticos. Así nos encantaría estar siempre. 💤💙</p>
-
-        <div class="noche__fotos">
-          <figure class="foto" data-archivo="img/noche-1.webp" style="--forma:1">
-            <img src="img/noche-1.webp" alt="Los dos dormidos, el chiquitico acurrucado encima del grandote" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
-            <figcaption>Así dormimos: usted abajo y yo encima. 💤</figcaption>
-          </figure>
-          <figure class="foto" data-archivo="img/noche-3.webp" style="--forma:1">
-            <img src="img/noche-3.webp" alt="Los dos dándose un beso, rodeados de corazones" loading="lazy" onerror="this.parentNode.classList.add('foto--falta')">
-            <figcaption>Y así nos damos el besito. 💋</figcaption>
-          </figure>
-        </div>
       </div>
     </section>
 
@@ -987,6 +986,8 @@ button{font:inherit;color:inherit;cursor:pointer}
           </div>
         </div>
 
+        <p class="dato-clave">👑 <b>Dato importante:</b> la hija favorita de papi es mi hermanita Hillary. <span class="nuevo">nuevo</span></p>
+
         <h3 class="titulo titulo--chico">El primer matrimonio de papi 💍<span class="nuevo">nuevo</span></h3>
         <p class="parrafo">Papi se casó muy joven, como a los 20, y de ese primer matrimonio nacieron Christina y Parker. Los dos ya son adultos, con más de 50 años.</p>
         <div class="arbol" style="margin-top:1.2rem">
@@ -1005,25 +1006,27 @@ button{font:inherit;color:inherit;cursor:pointer}
           </div>
         </div>
         <ul class="ramitas">
-          <li><span>🔬</span><span><b>Parker</b> es físico: un científico y un profesional excelente, que trabaja para el gobierno. Se casó con Mina, que es japonesa, y su hija se llama Emma. Viven en California.</span></li>
+          <li><span>🔬</span><span><b>Parker</b> es físico: un científico y un profesional excelente, que trabaja para el gobierno. Se casó con Mina y su hija se llama Emma. Mina y Emma son japonesas. Viven en California.</span></li>
           <li><span>👩‍👧‍👧</span><span><b>Christina</b> tiene dos hijas, Alexandra y Jacqueline. Viven aquí, en Estados Unidos.</span></li>
+          <li><span>😶</span><span><b>Christina</b>, mi hermana mayor, no se lleva con papi. <span class="nuevo">nuevo</span></span></li>
+          <li><span>🥶</span><span><b>Parker</b> se lleva más o menos con papi, pero es una relación muy fría. Muy, muy fría. <span class="nuevo">nuevo</span></span></li>
           <li><span>🧊</span><span><b>Mi familia gringa</b> no es tan cercana. Hay racismo de por medio: nosotros somos latinos y ellos, blancos y supuestamente superiores. Así es Gringolandia. 🤷‍♀️</span></li>
           <li><span>💙</span><span>Aun así, el corazón es grande y siempre hay amor.</span></li>
         </ul>
 
         <h3 class="titulo titulo--chico">La familia de mami 🐰<span class="nuevo">nuevo</span></h3>
         <ul class="ramitas" style="margin-top:.4rem">
-          <li><span>🤔</span><span><b>Mami, Dora,</b> creo que es la menor de todas sus hermanas. Creo; no estoy segura.</span></li>
+          <li><span>🤔</span><span><b>Mami, Dora,</b> creo que es la menor de todas sus hermanas. Creo; no estoy segura. <span class="nuevo">nuevo</span></span></li>
           <li><span>🐹</span><span>Son <b>12 hermanos y hermanas</b>. Se reprodujeron masivamente, como conejos, hámsteres y cuilos… ¡viera qué cosa!</span></li>
-          <li><span>🌈</span><span>Con <b>mis primos gay</b> me llevo montones. Anthony es de mis favoritos, y él y su novio, Ariel, me encantan.</span></li>
-          <li><span>💸</span><span>Aunque es muchísima familia, <b>no me gusta mucho</b>: siempre andan pidiendo plata. Siento que me usan y que solo me hablan por interés, y eso no me cuadra.</span></li>
+          <li><span>🌈</span><span>Con <b>mis primos gay</b> me llevo montones. Anthony es de mis favoritos, y él y su novio, Ariel, me encantan. <span class="nuevo">nuevo</span></span></li>
+          <li><span>💸</span><span>Aunque es muchísima familia, <b>no me gusta mucho</b>: siempre andan pidiendo plata. Siento que me usan y que solo me hablan por interés, y eso no me cuadra. <span class="nuevo">nuevo</span></span></li>
         </ul>
 
         <h3 class="titulo titulo--chico">Stephanie 💛</h3>
         <ul class="ramitas" style="margin-top:.4rem">
           <li><span>💛</span><span><b>Stephanie</b>, mi hermana escogida. Es la mamá de baby Mía, mi ahijada. 👶</span></li>
         </ul>
-        <p class="atencion">⚠️ <b>Atención:</b> la historia de Stephanie se cuenta en vivo, por WhatsApp. Queda pendiente. 📞</p>
+        <p class="atencion">⚠️ <b>Atención:</b> la historia de Stephanie se cuenta en vivo, por WhatsApp. Queda pendiente. 📞 <span class="nuevo">nuevo</span></p>
 
         <h3 class="titulo titulo--chico">Dramita familiar 🍿</h3>
         <ul class="ramitas" style="margin-top:.4rem">
@@ -1272,33 +1275,47 @@ button{font:inherit;color:inherit;cursor:pointer}
 <script>
 (function(){
   'use strict';
-  var caja = document.getElementById('poke');
-  var pista = document.getElementById('poke-pista');
-  if(!caja) return;
-  var frases = [
-    '¡Se cambiaron de puesto! 🔁',
-    'Ahora sí, así dormimos. 💤',
-    'Otra vuelta más. 😴',
-    'Diay, los dos somos los dos. 💙'
+  var pase  = document.getElementById('pase');
+  var via   = document.getElementById('pase-via');
+  var pie   = document.getElementById('pase-pie');
+  var antes = document.getElementById('pase-antes');
+  var luego = document.getElementById('pase-luego');
+  if(!pase || !via) return;
+
+  var puntos = [].slice.call(document.querySelectorAll('#pase-puntos .pase__punto'));
+  var pies = [
+    'Usted y yo sin hacer nada, tranquilitos. As\u00ed de rico. \ud83d\udc9b',
+    'Y as\u00ed dormimos: usted abajo y yo encimita, toda la noche. \ud83d\udca4',
+    'Y antes de dormir, el besito de siempre. \ud83d\udc8b'
   ];
-  var veces = 0;
-  caja.addEventListener('click', function(ev){
-    var carta = ev.target.closest('.poke__carta');
-    if(!carta) return;
-    var quien = caja.querySelectorAll('[data-quien]');
-    if(quien.length === 2){
-      var guarda = quien[0].textContent;
-      quien[0].textContent = quien[1].textContent;
-      quien[1].textContent = guarda;
-    }
-    caja.querySelectorAll('.poke__carta').forEach(function(c){
-      c.classList.remove('late');
-      void c.offsetWidth;
-      c.classList.add('late');
-    });
-    if(pista){ pista.textContent = frases[veces % frases.length]; }
-    veces++;
-  });
+  var total = via.children.length;
+  var i = 0, solo = null;
+
+  function mostrar(n){
+    i = (n + total) % total;
+    via.style.transform = 'translateX(' + (-i * 100) + '%)';
+    if(pie && pies[i]){ pie.textContent = pies[i]; }
+    puntos.forEach(function(p, k){ p.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+  }
+  function parar(){ if(solo){ clearInterval(solo); solo = null; } }
+  function andar(){ parar(); solo = setInterval(function(){ mostrar(i + 1); }, 5000); }
+
+  if(antes) antes.addEventListener('click', function(){ mostrar(i - 1); andar(); });
+  if(luego) luego.addEventListener('click', function(){ mostrar(i + 1); andar(); });
+  puntos.forEach(function(p, k){ p.addEventListener('click', function(){ mostrar(k); andar(); }); });
+
+  /* deslizar con el dedo */
+  var x0 = null;
+  pase.addEventListener('touchstart', function(ev){ x0 = ev.touches[0].clientX; parar(); }, {passive:true});
+  pase.addEventListener('touchend', function(ev){
+    if(x0 === null) return;
+    var dx = ev.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 40){ mostrar(i + (dx < 0 ? 1 : -1)); }
+    x0 = null; andar();
+  }, {passive:true});
+
+  mostrar(0);
+  if(!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches){ andar(); }
 })();
 </script>
 </body>
