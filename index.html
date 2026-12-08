@@ -626,6 +626,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 .noche__fotos{display:grid;gap:.9rem;margin-top:1.3rem}
 .noche .foto--falta::before{color:var(--celeste);border-color:rgba(207,231,252,.5)}
 
+/* ---- El 24 de diciembre ---- */
+.beso24{text-align:center}
+.beso24 .titulo{color:var(--celeste)}
+.beso24__reloj{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;
+  margin-top:1.4rem;
+}
+.beso24__casilla{
+  background:rgba(207,231,252,.14);border-radius:1.2rem;
+  padding:.9rem .3rem;
+}
+.beso24__num{
+  display:block;font-size:2.1rem;font-weight:800;line-height:1;color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+.beso24__rot{display:block;margin-top:.3rem;font-size:.8rem;font-weight:700;color:var(--celeste);letter-spacing:.04em}
+.beso24__frase{margin-top:1.3rem;font-weight:700;color:#fff;line-height:1.4;text-wrap:balance}
+.beso24__fecha{margin-top:.5rem;font-size:.95rem;color:var(--celeste)}
+
 /* ---- Datos muy importantes ---- */
 .datos{display:grid;gap:.6rem;margin-top:.3rem}
 .datos li{
@@ -764,6 +783,22 @@ button{font:inherit;color:inherit;cursor:pointer}
         </div>
 
         <p class="nota" style="margin-top:1rem;text-align:center">Así nos encantaría estar siempre: usted roncando y yo con la cabecita hecha un lío. 💙</p>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <div class="noche beso24">
+        <h2 class="titulo">El 24 de diciembre, en la noche 🌙💋<span class="nuevo">nuevo</span></h2>
+        <p class="parrafo">Esa noche nos vamos a dar el primer beso. El de verdad, no el de las orcas. 😊</p>
+
+        <div class="beso24__reloj" id="beso24">
+          <div class="beso24__casilla"><span class="beso24__num" data-reloj="dias">--</span><span class="beso24__rot">días</span></div>
+          <div class="beso24__casilla"><span class="beso24__num" data-reloj="horas">--</span><span class="beso24__rot">horas</span></div>
+          <div class="beso24__casilla"><span class="beso24__num" data-reloj="minutos">--</span><span class="beso24__rot">minutos</span></div>
+        </div>
+
+        <p class="beso24__frase" id="beso24-frase" aria-live="polite">Falta poquito. 💙</p>
+        <p class="beso24__fecha">24 de diciembre de 2026, en la noche.</p>
       </div>
     </section>
 
@@ -980,6 +1015,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           <li><span>🍲</span><span>Me encanta <b>la comida casera y tradicional</b> de Costa Rica. Todo lo que sea de casa.</span></li>
           <li><span>🙅‍♀️</span><span><b>No me gusta la comida fina.</b> Nada de restaurantes de etiqueta: prefiero lo de siempre.</span></li>
           <li><span>🥤</span><span>Me encantan <b>los Cosechas</b>.</span></li>
+          <li><span>🥪</span><span>A mí me encantan <b>la mayonesa</b> y <b>el ranch</b>. <span class="nuevo">nuevo</span></span></li>
           <li><span>🎨</span><span>Amo el <b>Club Creativo</b>. Si alguna vez quiere saber qué me gusta de Costa Rica, mírelo aquí: <a href="https://www.instagram.com/clubcreativo_hcr" target="_blank" rel="noopener">@clubcreativo_hcr</a>.</span></li>
           <li><span>⚡</span><span>También el <b>Festival del Rayón</b>, que es un festival de arte en Costa Rica.</span></li>
           <li><span>🏛️</span><span>Me fascinan <b>los museos de arte</b>, el <b>arte</b> y la <b>historia de Costa Rica</b>.</span></li>
@@ -992,6 +1028,8 @@ button{font:inherit;color:inherit;cursor:pointer}
         <ul class="gustos">
           <li><span>🍫</span><span>A Roberto le encanta <b>el chocolate</b>.</span></li>
           <li><span>🥜</span><span>También los <b>Reese's Cups</b> y la <b>mantequilla de maní</b>. Le encantan.</span></li>
+          <li><span>☕</span><span>Le gusta el <b>café con leche</b>. Y el frío le gusta más que el caliente. <span class="nuevo">nuevo</span></span></li>
+          <li><span>🍅</span><span>Le encantan la <b>salsa de tomate</b> y la <b>BBQ</b>. <span class="nuevo">nuevo</span></span></li>
           <li><span>📍</span><span>Me tiene que decir <b>sus lugares</b>: adónde me quiere llevar a comer y qué me quiere enseñar.</span></li>
         </ul>
       </div>
@@ -1022,15 +1060,23 @@ button{font:inherit;color:inherit;cursor:pointer}
           <span class="pasta__lugar">Olive Garden</span>
           <span class="pasta__lugar">La Fábrica</span>
           <span class="pasta__lugar">Salomé, en Moravia</span>
+          <span class="pasta__lugar">Aroma Roma, con la chef Roberta</span>
           <a class="pasta__lugar pasta__lugar--libre" href="#turno">➕ agregue el suyo</a>
         </div>
-        <p class="pasta__nota">Y los demás lugares me los recomienda usted, que me quiere llevar. 💙</p>
+        <p class="pasta__nota">En Aroma Roma cocina la chef Roberta, mi tocaya. 😊 Y los demás lugares me los recomienda usted, que me quiere llevar. 💙</p>
 
         <p class="plan__titulo">🥪 Comernos un Subway</p>
         <p class="plan__texto">Me encanta el Subway. Eso también lo tenemos que hacer juntos. 😊</p>
 
         <p class="plan__titulo">☕ Irnos de cafecito</p>
         <p class="plan__texto">Me encantan los cafecitos y me encantan las cafeterías. Y me encanta el Molino. Ahí nos sentamos un rato, usted y yo.</p>
+
+        <p class="plan__titulo">🌎 Adónde me va a llevar en Costa Rica</p>
+        <div class="pasta__lugares">
+          <span class="pasta__lugar">Playa Grande, Guanacaste</span>
+          <span class="pasta__lugar">Lago de Río Cuarto, Alajuela</span>
+        </div>
+        <p class="pasta__nota">Al lago de Río Cuarto, bien adeeeentro. 🏞️</p>
       </div>
     </section>
 
@@ -1207,6 +1253,51 @@ button{font:inherit;color:inherit;cursor:pointer}
     <p class="final__pie">Hecho con 💙 en todos los tonos de azul.</p>
   </div>
 </footer>
+<script>
+(function(){
+  'use strict';
+  var caja = document.getElementById('beso24');
+  if(!caja) return;
+  var frase = document.getElementById('beso24-frase');
+  var campos = {};
+  ['dias','horas','minutos'].forEach(function(k){
+    campos[k] = caja.querySelector('[data-reloj="' + k + '"]');
+  });
+
+  /* 24 de diciembre de 2026, 8 de la noche en Costa Rica (UTC-6) */
+  var meta = Date.UTC(2026, 11, 25, 2, 0, 0);
+
+  function dos(n){ return (n < 10 ? '0' : '') + n; }
+
+  function pintar(){
+    var falta = meta - Date.now();
+    if(falta <= 0){
+      campos.dias.textContent = '0';
+      campos.horas.textContent = '00';
+      campos.minutos.textContent = '00';
+      if(frase) frase.textContent = '\u00a1Ya lleg\u00f3 la noche! \ud83d\udc8b\ud83d\udc99';
+      return false;
+    }
+    var min = Math.floor(falta / 60000);
+    var d = Math.floor(min / 1440);
+    var h = Math.floor((min % 1440) / 60);
+    var m = min % 60;
+    campos.dias.textContent = String(d);
+    campos.horas.textContent = dos(h);
+    campos.minutos.textContent = dos(m);
+    if(frase){
+      frase.textContent = d > 7
+        ? 'Faltan ' + d + ' d\u00edas para el primer besito. \ud83d\udc99'
+        : (d > 0 ? '\u00a1Ya casi! Faltan ' + d + ' d\u00edas. \ud83d\ude0a'
+                 : '\u00a1Hoy es el d\u00eda! \ud83d\udc8b');
+    }
+    return true;
+  }
+
+  if(pintar()){ setInterval(pintar, 30000); }
+})();
+</script>
+
 <a class="flota" href="#turno">✍️ Agregar o corregir</a>
 
 <script>
