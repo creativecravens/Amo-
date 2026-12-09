@@ -1,0 +1,69 @@
+/* ===== base compartida con index.html ===== */
+@font-face{
+  font-family:"Shantell Sans";
+  font-style:normal;
+  font-weight:300 800;
+  font-display:swap;
+  src:url(fonts/shantell-sans.woff2) format("woff2");
+}
+:root{
+  --espuma:#F2F8FF; --celeste:#CFE7FC; --cielo:#7DB9F3; --mar:#2F7FD8;
+  --rey:#1E50C0; --tinta:#0E2A5C; --noche:#071A3D; --rubor:#FF8FA8;
+  --galleta:#E0A86A; --choco:#4A2B17;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; overflow-x:clip; background:var(--espuma); color:var(--tinta);
+  font-family:"Shantell Sans","Comic Sans MS","Segoe Print",system-ui,sans-serif;
+  font-size:1.0625rem; line-height:1.55;
+}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rubor);outline-offset:3px}
+
+/* ===== navegación ===== */
+.navi{
+  position:sticky; top:0; z-index:60;
+  background:rgba(242,248,255,.92);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--celeste);
+  padding:.45rem .5rem;
+}
+.navi__col{
+  max-width:30rem; margin:0 auto;
+  display:flex; gap:.3rem; align-items:center;
+}
+.navi__link{
+  flex:1 1 0; text-align:center; text-decoration:none;
+  border-radius:1rem; padding:.5rem .25rem;
+  font-weight:700; font-size:.86rem; line-height:1.15; color:var(--tinta);
+  white-space:nowrap;
+}
+.navi__link span{display:block;font-size:1.15rem;line-height:1.3}
+.navi__link[aria-current="page"]{background:var(--rey);color:#fff}
+.idioma{
+  flex:0 0 auto; background:var(--celeste); color:var(--rey);
+  border-radius:1rem; padding:.5rem .6rem; font-weight:800; font-size:.8rem;
+}
+
+/* ===== envoltorio ===== */
+.hoja{padding:2.2rem 1.1rem 4rem}
+.col{max-width:27rem;margin:0 auto}
+.titulo{
+  font-size:clamp(1.6rem,7.5vw,2.1rem); font-weight:800; color:var(--rey);
+  line-height:1.15; text-wrap:balance;
+}
+.parrafo + .parrafo{margin-top:.8rem}
+.blanco{background:#fff;border-radius:1.6rem;padding:1.6rem 1.2rem;box-shadow:0 12px 30px rgba(14,42,92,.10)}
+.boton{
+  display:inline-block; text-decoration:none; text-align:center;
+  background:var(--rey); color:#fff; border-radius:1.2rem;
+  padding:.85rem 1.4rem; font-weight:800;
+}
+.boton--claro{background:#fff;color:var(--rey);border:3px solid var(--rey)}
+[data-en]{display:none}
+html[lang="en"] [data-es]{display:none}
+html[lang="en"] [data-en]{display:revert}

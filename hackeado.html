@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>⚠️ ERROR 💀</title>
+<link rel="stylesheet" href="comun.css">
+<script src="comun.js"></script>
+<style>
+body{background:#07090c;color:#9CFFB0}
+.pantalla{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:2rem 1.1rem;text-align:center}
+.caja{max-width:27rem;width:100%}
+
+.calavera{font-size:clamp(4rem,22vw,7rem);line-height:1;animation:tembleque .18s infinite}
+@keyframes tembleque{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(3px,-3px) rotate(2deg)}}
+
+.alerta{
+  margin-top:1rem;font-weight:800;color:#FF4D5E;
+  font-size:clamp(1.35rem,6.5vw,1.9rem);line-height:1.15;text-wrap:balance;
+  text-shadow:2px 0 #00E0FF,-2px 0 #FF2D55;
+  animation:glitch .9s steps(2) infinite;
+}
+@keyframes glitch{0%,100%{text-shadow:2px 0 #00E0FF,-2px 0 #FF2D55}50%{text-shadow:-3px 0 #00E0FF,3px 0 #FF2D55}}
+.sub{margin-top:.8rem;color:#9CFFB0;font-weight:600;line-height:1.4}
+
+.barra{margin-top:1.6rem;height:1.3rem;border:2px solid #9CFFB0;border-radius:1rem;overflow:hidden;background:#0d1410}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF4D5E,#FFB800,#9CFFB0);transition:width .25s linear}
+.pct{margin-top:.5rem;font-weight:800;font-variant-numeric:tabular-nums;color:#FFB800}
+.robando{margin-top:.9rem;min-height:2.6rem;font-weight:700;color:#9CFFB0}
+
+.risa{
+  display:none;margin-top:1.4rem;font-size:clamp(1.6rem,8vw,2.4rem);font-weight:800;color:#FF4D5E;
+  letter-spacing:.04em;animation:tembleque .14s infinite;
+}
+.risa.visible{display:block}
+
+.verdad{display:none;margin-top:1.8rem}
+.verdad.visible{display:block;animation:entrar .6s ease}
+@keyframes entrar{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.verdad .tarjeta{
+  background:#fff;color:var(--tinta);border-radius:1.6rem;padding:1.6rem 1.2rem;
+  box-shadow:0 16px 40px rgba(0,0,0,.5);
+}
+.verdad h2{font-size:clamp(1.4rem,6.5vw,1.9rem);font-weight:800;color:var(--rey);line-height:1.15;text-wrap:balance}
+.verdad p{margin-top:.9rem;line-height:1.5}
+.verdad .boton{margin-top:1.4rem;width:100%}
+.chiquito{display:block;margin-top:.8rem;font-size:.9rem;color:var(--mar);font-weight:700;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.calavera,.alerta,.risa{animation:none}}
+</style>
+</head>
+<body>
+
+<main class="pantalla">
+  <div class="caja">
+
+    <div id="susto">
+      <p class="calavera" aria-hidden="true">💀</p>
+      <h1 class="alerta">
+        <span data-es>⚠️ ESTE DISPOSITIVO HA SIDO HACKEADO</span>
+        <span data-en>⚠️ THIS DEVICE HAS BEEN HACKED</span>
+      </h1>
+      <p class="sub">
+        <span data-es>Toda su información será robada. No cierre la ventana. 😈</span>
+        <span data-en>All your information will be stolen. Do not close this window. 😈</span>
+      </p>
+
+      <div class="barra" aria-hidden="true"><i id="barra"></i></div>
+      <p class="pct" id="pct">0%</p>
+      <p class="robando" id="robando" aria-live="polite"></p>
+
+      <p class="risa" id="risa">MUAJAJAJAJAJA 😈</p>
+    </div>
+
+    <section class="verdad" id="verdad" aria-live="polite">
+      <div class="tarjeta">
+        <h2>
+          <span data-es>Igual no tenés opción 😏</span>
+          <span data-en>Either way, you have no choice 😏</span>
+        </h2>
+        <p>
+          <span data-es>Ya sos mi coco QuQi, <b>Roberto Daniel</b>. Eso no se discute. 💙</span>
+          <span data-en>You are already my coco QuQi, <b>Roberto Daniel</b>. Not up for debate. 💙</span>
+        </p>
+        <p>
+          <span data-es>Lo único que le robé fue el corazón, y eso fue hace rato. 😘</span>
+          <span data-en>The only thing I stole was your heart, and that was a while ago. 😘</span>
+        </p>
+        <a class="boton" href="cuenta.html"><span data-es>Ya qué. Digo que sí 💙</span><span data-en>Fine. I say yes 💙</span></a>
+        <a class="chiquito" href="ququi.html"><span data-es>← Volver a la pregunta</span><span data-en>← Back to the question</span></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var en = document.documentElement.lang === 'en';
+
+  var botin = en
+    ? ['Stealing your WhatsApp voice notes 🎙️','Copying your Spotify playlist 🎧','Downloading your selfies 📸',
+       'Extracting the tortilla recipe 🫓','Taking your wish to see me 💙','Stealing your heart ❤️']
+    : ['Robando sus audios de WhatsApp 🎙️','Copiando su playlist de Spotify 🎧','Descargando sus selfies 📸',
+       'Extrayendo la receta de la tortilla 🫓','Llevándome sus ganas de verme 💙','Robando su corazón ❤️'];
+
+  var barra = document.getElementById('barra'),
+      pct = document.getElementById('pct'),
+      texto = document.getElementById('robando'),
+      p = 0, i = 0;
+
+  var reloj = setInterval(function(){
+    p += Math.random() * 11 + 6;
+    if (p >= 100) p = 100;
+    barra.style.width = p + '%';
+    pct.textContent = Math.floor(p) + '%';
+    var paso = Math.min(botin.length - 1, Math.floor(p / 17));
+    if (paso !== i){ i = paso; }
+    texto.textContent = botin[i];
+
+    if (p === 100){
+      clearInterval(reloj);
+      texto.textContent = en ? 'Done. Everything is mine. 😈' : 'Listo. Todo es mío. 😈';
+      document.getElementById('risa').classList.add('visible');
+      setTimeout(function(){
+        document.getElementById('susto').style.display = 'none';
+        document.getElementById('verdad').classList.add('visible');
+      }, 1900);
+    }
+  }, 320);
+})();
+</script>
+</body>
+</html>

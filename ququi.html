@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F8FF">
+<title>¿Querés ser mi QuQi? 🍫</title>
+<link rel="stylesheet" href="comun.css">
+<script src="comun.js"></script>
+<style>
+.pregunta{text-align:center;padding-top:1.5rem}
+.galleta{width:min(62vw,15rem);margin:0 auto;display:block;animation:flotar 3.2s ease-in-out infinite}
+@keyframes flotar{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+.pregunta__h1{
+  font-size:clamp(1.9rem,9vw,2.6rem);font-weight:800;color:var(--rey);
+  line-height:1.1;margin-top:1.4rem;text-wrap:balance;
+}
+.pregunta__pie{margin-top:.7rem;font-weight:600;color:var(--mar)}
+.botones{display:flex;gap:.8rem;justify-content:center;margin-top:2rem;position:relative;min-height:4rem}
+.si,.no{border-radius:1.3rem;padding:.9rem 2rem;font-weight:800;font-size:1.15rem;box-shadow:0 8px 18px rgba(14,42,92,.18)}
+.si{background:var(--rey);color:#fff;transition:transform .18s ease}
+.si:hover{transform:scale(1.07)}
+.no{background:#fff;color:var(--rey);border:3px solid var(--celeste);transition:transform .22s ease}
+.no[data-huida="1"]{position:relative}
+.corazones{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.corazones b{position:absolute;top:-10%;font-size:1.6rem;animation:caer linear forwards}
+@keyframes caer{to{transform:translateY(115vh) rotate(260deg);opacity:.15}}
+.respuesta{display:none;margin-top:2rem;text-align:center}
+.respuesta.visible{display:block;animation:entrar .5s ease}
+@keyframes entrar{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.respuesta__h2{font-size:clamp(1.5rem,7vw,2rem);font-weight:800;color:var(--rey);line-height:1.15;text-wrap:balance}
+.dias{
+  display:inline-block;margin-top:1.2rem;background:var(--rey);color:#fff;
+  border-radius:1.5rem;padding:1.1rem 1.6rem;
+}
+.dias b{display:block;font-size:3.4rem;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.dias small{display:block;margin-top:.35rem;font-size:.9rem;font-weight:700;color:var(--celeste);letter-spacing:.04em}
+.respuesta .boton{margin-top:1.6rem}
+.chiste{margin-top:1rem;font-size:.95rem;color:var(--mar);font-weight:600}
+@media (prefers-reduced-motion:reduce){.galleta,.corazones b{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="navi" aria-label="Secciones">
+  <div class="navi__col">
+    <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>La cartica</em><em data-en>The letter</em></a>
+    <a class="navi__link" href="ququi.html" aria-current="page"><span aria-hidden="true">🍫</span><em data-es>¿Mi QuQi?</em><em data-en>My QuQi?</em></a>
+    <a class="navi__link" href="cuenta.html"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
+    <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
+  </div>
+</nav>
+
+<main class="hoja">
+  <div class="col">
+
+    <section class="pregunta" id="pregunta">
+      <svg class="galleta" viewBox="0 0 220 150" role="img" aria-label="Una galletita bañada en chocolate con ojitos">
+        <ellipse cx="110" cy="138" rx="72" ry="8" fill="#0E2A5C" opacity=".10"/>
+        <g transform="rotate(-8 110 75)">
+          <rect x="22" y="48" width="176" height="56" rx="16" fill="#E8BE85"/>
+          <g stroke="#D0A163" stroke-width="3" stroke-linecap="round" opacity=".8">
+            <path d="M44 56v40M60 56v40M76 56v40M92 56v40"/>
+          </g>
+          <path d="M104 48h78a16 16 0 0 1 16 16v24a16 16 0 0 1-16 16h-78z" fill="#4A2B17"/>
+          <path d="M104 48h10l-3 56h-7zM120 48h6l-3 56h-6z" fill="#3A2011" opacity=".55"/>
+          <path d="M160 46c6 6 14 4 20 10" stroke="#6B3E22" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <circle cx="56" cy="74" r="6.5" fill="#0E2A5C"/>
+          <circle cx="84" cy="74" r="6.5" fill="#0E2A5C"/>
+          <circle cx="58" cy="71.5" r="2.2" fill="#fff"/>
+          <circle cx="86" cy="71.5" r="2.2" fill="#fff"/>
+          <ellipse cx="42" cy="84" rx="7" ry="4.5" fill="#FF8FA8" opacity=".75"/>
+          <ellipse cx="98" cy="84" rx="7" ry="4.5" fill="#FF8FA8" opacity=".75"/>
+          <path d="M64 86q6 7 12 0" stroke="#0E2A5C" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        </g>
+      </svg>
+
+      <h1 class="pregunta__h1">
+        <span data-es>¿Querés ser<br>mi QuQi cookie? 🍫</span>
+        <span data-en>Will you be<br>my QuQi cookie? 🍫</span>
+      </h1>
+      <p class="pregunta__pie">
+        <span data-es>Piénselo bien, tortirico. 👀</span>
+        <span data-en>Think it through, tortirico. 👀</span>
+      </p>
+
+      <div class="botones">
+        <button class="si" type="button" id="si"><span data-es>Sí 💙</span><span data-en>Yes 💙</span></button>
+        <button class="no" type="button" id="no"><span data-es>No</span><span data-en>No</span></button>
+      </div>
+      <p class="chiste" id="chiste" aria-live="polite"></p>
+    </section>
+
+    <section class="respuesta" id="respuesta" aria-live="polite">
+      <div class="blanco">
+        <h2 class="respuesta__h2">
+          <span data-es>¡Sabía que iba a decir que sí! 🥹💙</span>
+          <span data-en>I knew you would say yes! 🥹💙</span>
+        </h2>
+        <p class="parrafo" style="margin-top:1rem">
+          <span data-es>Entonces ya quedó: usted es oficialmente mi coco QuQi. Y diay, solo faltan…</span>
+          <span data-en>So it is settled: you are officially my coco QuQi. And now, only…</span>
+        </p>
+        <p class="dias"><b id="dias-num">--</b><small id="dias-rot">DÍAS PARA EL 24 DE DICIEMBRE</small></p>
+        <p class="parrafo" style="margin-top:1.2rem">
+          <span data-es>Ya casi, mi amor. Ya casi para verle esa carita hermosa. 💙</span>
+          <span data-en>Almost there, my love. Almost time to see that beautiful face. 💙</span>
+        </p>
+        <a class="boton" href="cuenta.html"><span data-es>Ver la cuenta regresiva 🎄</span><span data-en>See the countdown 🎄</span></a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div class="corazones" id="corazones" aria-hidden="true"></div>
+
+<script>
+(function(){
+  "use strict";
+  var META = Date.UTC(2026,11,25,2,0,0); /* 24 dic 2026, 8 p.m. Costa Rica */
+
+  document.addEventListener('idioma', function(){ pintarDias(); });
+
+  /* ---- días que faltan ---- */
+  function pintarDias(){
+    var falta = META - Date.now();
+    var d = Math.max(0, Math.floor(falta / 86400000));
+    document.getElementById('dias-num').textContent = d;
+    var en = document.documentElement.lang === 'en';
+    document.getElementById('dias-rot').textContent =
+      en ? (d === 1 ? 'DAY UNTIL DECEMBER 24' : 'DAYS UNTIL DECEMBER 24')
+         : (d === 1 ? 'DÍA PARA EL 24 DE DICIEMBRE' : 'DÍAS PARA EL 24 DE DICIEMBRE');
+  }
+  pintarDias();
+
+  /* ---- lluvia de corazones ---- */
+  function lluvia(){
+    var caja = document.getElementById('corazones');
+    var figs = ['💙','🍫','💋','✨','🤍'];
+    for (var i = 0; i < 38; i++){
+      var b = document.createElement('b');
+      b.textContent = figs[i % figs.length];
+      b.style.left = (Math.random() * 98) + '%';
+      b.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
+      b.style.animationDelay = (Math.random() * 1.1) + 's';
+      caja.appendChild(b);
+    }
+    setTimeout(function(){ caja.innerHTML = ''; }, 7000);
+  }
+
+  /* ---- sí ---- */
+  document.getElementById('si').addEventListener('click', function(){
+    document.getElementById('pregunta').style.display = 'none';
+    document.getElementById('respuesta').classList.add('visible');
+    pintarDias();
+    lluvia();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* ---- no: se escapa tres veces y después sí deja ---- */
+  var no = document.getElementById('no');
+  var chiste = document.getElementById('chiste');
+  var intentos = 0;
+  var burlas = {
+    es:['Ay no. Intente otra vez. 😏','Casi. Pero no. 🙃','Última oportunidad, tortirico… 👀'],
+    en:['Nope. Try again. 😏','So close. But no. 🙃','Last chance, tortirico… 👀']
+  };
+  function escapar(){
+    var en = document.documentElement.lang === 'en';
+    chiste.textContent = burlas[en ? 'en' : 'es'][Math.min(intentos, 2)];
+    no.setAttribute('data-huida','1');
+    no.style.transform = 'translate(' + (Math.random() * 120 - 60).toFixed(0) + 'px,' +
+                         (Math.random() * 70 - 35).toFixed(0) + 'px) rotate(' +
+                         (Math.random() * 24 - 12).toFixed(0) + 'deg)';
+    intentos++;
+  }
+  no.addEventListener('pointerenter', function(){ if (intentos < 3) escapar(); });
+  no.addEventListener('click', function(e){
+    if (intentos < 3){ e.preventDefault(); escapar(); return; }
+    window.location.href = 'hackeado.html';
+  });
+})();
+</script>
+</body>
+</html>

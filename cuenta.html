@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071A3D">
+<title>Ya casi, guapo 🎄💙</title>
+<link rel="stylesheet" href="comun.css">
+<script src="comun.js"></script>
+<style>
+body{background:var(--noche);color:#fff}
+.navi{background:rgba(7,26,61,.92);border-bottom-color:#133268}
+.navi__link{color:var(--celeste)}
+.navi__link[aria-current="page"]{background:var(--celeste);color:var(--noche)}
+.idioma{background:#133268;color:var(--celeste)}
+
+.cielo{
+  position:relative;min-height:100vh;min-height:100svh;padding:2.5rem 1.1rem 4rem;
+  background:
+    radial-gradient(2px 2px at 12% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 31% 14%, #CFE7FC 50%, transparent 51%),
+    radial-gradient(2px 2px at 58% 6%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 12%, #CFE7FC 50%, transparent 51%),
+    radial-gradient(2px 2px at 91% 4%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 20%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 20% 26%, #CFE7FC 50%, transparent 51%),
+    linear-gradient(180deg, var(--noche) 0%, #0B2A66 60%, #123A7E 100%);
+}
+.centro{max-width:27rem;margin:0 auto;text-align:center}
+.arbol{font-size:clamp(3.2rem,16vw,5rem);line-height:1;animation:latir 2.4s ease-in-out infinite}
+@keyframes latir{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+h1{font-size:clamp(1.8rem,8.5vw,2.5rem);font-weight:800;color:#fff;line-height:1.12;margin-top:1rem;text-wrap:balance}
+.lema{margin-top:.9rem;color:var(--celeste);font-weight:700;line-height:1.45;text-wrap:balance}
+
+.reloj{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem;margin-top:2rem}
+.casilla{background:rgba(207,231,252,.14);border-radius:1.2rem;padding:1rem .2rem}
+.num{display:block;font-size:clamp(1.6rem,8vw,2.3rem);font-weight:800;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.rot{display:block;margin-top:.35rem;font-size:.72rem;font-weight:700;color:var(--celeste);letter-spacing:.05em}
+
+.tarjeta{
+  margin-top:2rem;background:rgba(255,255,255,.08);border:2px solid rgba(207,231,252,.3);
+  border-radius:1.6rem;padding:1.4rem 1.2rem;text-align:left;
+}
+.tarjeta h2{font-size:1.25rem;font-weight:800;color:var(--celeste)}
+.tarjeta p{margin-top:.7rem;line-height:1.5;color:#EAF4FF}
+.lista{margin-top:1rem;display:grid;gap:.5rem}
+.lista li{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;align-items:center;background:rgba(207,231,252,.12);border-radius:1rem;padding:.6rem .8rem;font-weight:600;color:#EAF4FF;line-height:1.3}
+.lista span:first-child{font-size:1.4rem;text-align:center}
+
+.fecha{margin-top:1.6rem;color:var(--celeste);font-weight:700}
+.volver{display:inline-block;margin-top:1.6rem;text-decoration:none;background:var(--celeste);color:var(--noche);border-radius:1.2rem;padding:.8rem 1.4rem;font-weight:800}
+.llego{display:none;margin-top:1.4rem;font-size:1.4rem;font-weight:800;color:#FFD166}
+.llego.visible{display:block}
+@media (prefers-reduced-motion:reduce){.arbol{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="navi" aria-label="Secciones">
+  <div class="navi__col">
+    <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>La cartica</em><em data-en>The letter</em></a>
+    <a class="navi__link" href="ququi.html"><span aria-hidden="true">🍫</span><em data-es>¿Mi QuQi?</em><em data-en>My QuQi?</em></a>
+    <a class="navi__link" href="cuenta.html" aria-current="page"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
+    <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
+  </div>
+</nav>
+
+<main class="cielo">
+  <div class="centro">
+    <p class="arbol" aria-hidden="true">🎄</p>
+    <h1>
+      <span data-es>Ya casi para verle<br>esa carita hermosa, guapo 💙</span>
+      <span data-en>Almost time to see<br>that beautiful face, handsome 💙</span>
+    </h1>
+    <p class="lema">
+      <span data-es>Falta cada vez menos para el 24 de diciembre. Y ahí sí, nada de pantallas. 😊</span>
+      <span data-en>Less and less left until December 24. And then, no more screens. 😊</span>
+    </p>
+
+    <div class="reloj" id="reloj" aria-live="polite">
+      <div class="casilla"><span class="num" data-reloj="dias">--</span><span class="rot" data-rot="dias">DÍAS</span></div>
+      <div class="casilla"><span class="num" data-reloj="horas">--</span><span class="rot" data-rot="horas">HORAS</span></div>
+      <div class="casilla"><span class="num" data-reloj="minutos">--</span><span class="rot" data-rot="minutos">MIN</span></div>
+      <div class="casilla"><span class="num" data-reloj="segundos">--</span><span class="rot" data-rot="segundos">SEG</span></div>
+    </div>
+    <p class="llego" id="llego"><span data-es>¡Llegó el día! 🎉💋</span><span data-en>The day is here! 🎉💋</span></p>
+
+    <div class="tarjeta">
+      <h2><span data-es>El plan de esa noche 🌙</span><span data-en>The plan for that night 🌙</span></h2>
+      <p>
+        <span data-es>Nada del otro mundo. Solo usted, yo, y por fin sin cámara de por medio.</span>
+        <span data-en>Nothing fancy. Just you, me, and finally no camera in between.</span>
+      </p>
+      <ul class="lista">
+        <li><span aria-hidden="true">💋</span><span data-es>El primer beso de verdad, no el de las orcas</span><span data-en>The first real kiss, not the orca one</span></li>
+        <li><span aria-hidden="true">🍫</span><span data-es>Un QuQi para cada uno, obvio</span><span data-en>A QuQi each, obviously</span></li>
+        <li><span aria-hidden="true">🔥</span><span data-es>Nos bajamos las ganas y la calentura 🔥🔥</span><span data-en>We burn off all that wanting and heat 🔥🔥</span></li>
+        <li><span aria-hidden="true">💙</span><span data-es>Y quedarnos ahí, tranquilitos</span><span data-en>And just staying there, nice and quiet</span></li>
+      </ul>
+    </div>
+
+    <p class="fecha"><span data-es>24 de diciembre de 2026, en la noche.</span><span data-en>December 24, 2026, at night.</span></p>
+    <a class="volver" href="index.html"><span data-es>← Volver a la cartica 💌</span><span data-en>← Back to the letter 💌</span></a>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var META = Date.UTC(2026,11,25,2,0,0); /* 24 dic 2026, 8 p.m. Costa Rica (UTC-6) */
+  var ROT = {
+    es:{dias:'DÍAS',horas:'HORAS',minutos:'MIN',segundos:'SEG'},
+    en:{dias:'DAYS',horas:'HOURS',minutos:'MIN',segundos:'SEC'}
+  };
+  var casillas = document.querySelectorAll('[data-reloj]');
+  var rotulos = document.querySelectorAll('[data-rot]');
+
+  function dos(n){ return n < 10 ? '0' + n : '' + n; }
+
+  function tic(){
+    var falta = META - Date.now();
+    if (falta <= 0){
+      falta = 0;
+      document.getElementById('llego').classList.add('visible');
+    }
+    var s = Math.floor(falta / 1000);
+    var v = {
+      dias: Math.floor(s / 86400),
+      horas: dos(Math.floor(s % 86400 / 3600)),
+      minutos: dos(Math.floor(s % 3600 / 60)),
+      segundos: dos(s % 60)
+    };
+    casillas.forEach(function(el){ el.textContent = v[el.getAttribute('data-reloj')]; });
+    var tabla = ROT[document.documentElement.lang === 'en' ? 'en' : 'es'];
+    rotulos.forEach(function(el){ el.textContent = tabla[el.getAttribute('data-rot')]; });
+  }
+  tic();
+  setInterval(tic, 1000);
+  document.addEventListener('idioma', tic);
+})();
+</script>
+</body>
+</html>
