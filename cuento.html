@@ -224,6 +224,114 @@ html[lang="en"] [data-es]{display:none !important}
 
 .libro.abierto .tapa{pointer-events:none}
 
+
+/* ---------- ilustraciones que responden al tacto ---------- */
+.lamina svg{touch-action:manipulation}
+.lamina svg [data-toca],.lamina svg .medalla,.lamina svg .cifra{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lamina svg .llama,.lamina svg .humito,.lamina svg .humo-fijo,.lamina svg .corazon,
+.lamina svg .flor,.lamina svg .luna,.lamina svg .globo,.lamina svg .alba,.lamina svg .rayos,
+.lamina svg .aura,.lamina svg .ramo,.lamina svg .medalla,.lamina svg .cifra,.lamina svg .paloma,
+.lamina svg .hojita,.lamina svg .marca,.lamina svg .brillo,.lamina svg .mecha,.lamina svg .figura,
+.lamina svg .chispas,.lamina svg .sol{transform-box:fill-box;transform-origin:center}
+
+.tocar{
+  margin-top:.5rem;text-align:center;font-size:.72rem;letter-spacing:.08em;
+  color:#5B7FB0;font-style:italic;transition:opacity .5s ease;
+}
+.lamina.ya .tocar{opacity:0}
+.lamina svg .late{animation:insinuar 2.6s ease-in-out infinite}
+.lamina svg.tocado .late{animation:none}
+@keyframes insinuar{0%,100%{opacity:1}50%{opacity:.52}}
+
+/* velas que se soplan */
+.vela .llama{transition:opacity .3s ease, transform .3s ease;transform-origin:center bottom}
+.vela.apagada .llama{opacity:0;transform:scaleY(.15)}
+.vela .humito{opacity:0;transform-origin:center bottom}
+.vela.apagada .humito{animation:humear 1.3s ease-out forwards}
+.vela.apagada .humo-fijo{animation:humear 1.5s ease-out forwards}
+@keyframes humear{
+  0%{opacity:.9;transform:translateY(2px) scaleY(.45)}
+  100%{opacity:0;transform:translateY(-12px) scaleY(1.2)}
+}
+
+/* animaciones compartidas */
+@keyframes latido{0%,100%{transform:scale(1)}45%{transform:scale(1.26)}}
+@keyframes titilar{0%,100%{opacity:1}25%,75%{opacity:.22}}
+@keyframes brotar{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes resplandor{0%,100%{opacity:1}45%{opacity:.45}}
+@keyframes girar{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes marchar{to{stroke-dashoffset:-130}}
+@keyframes dibujar{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes expandir{0%{transform:scale(.6);opacity:.45}100%{transform:scale(1.35);opacity:0}}
+@keyframes aurear{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(15)}}
+@keyframes mecer{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes voltear{0%,100%{transform:scale(1) rotate(0)}40%{transform:scale(1.18) rotate(-8deg)}70%{transform:scale(1.05) rotate(6deg)}}
+@keyframes aletear{0%,100%{transform:translate(0,0)}45%{transform:translate(30px,-20px)}}
+@keyframes encender{0%{opacity:.6}50%{opacity:1}100%{opacity:1}}
+@keyframes tiritar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.8)}}
+
+/* el pueblo */
+.lamina svg .ventana{transition:fill .45s ease}
+.lamina svg .ventana.encendida{fill:#CFE7FC}
+.lamina svg.gira .rayos{animation:girar 1.4s ease-in-out}
+
+/* los caminos */
+.lamina svg.andando .senda{animation:marchar 1.8s linear}
+.lamina svg.andando .corazon{animation:latido .6s ease 1.1s 2}
+
+/* luna y flor */
+.lamina svg.floreciendo .flor{animation:brotar 1.1s cubic-bezier(.3,1.4,.5,1)}
+.lamina svg.brillando .luna{animation:resplandor 1.6s ease}
+.lamina svg.brillando .chispas{animation:titilar 1.6s ease}
+
+/* la placa */
+.lamina svg.sereno .aura{animation:aurear 2.4s ease-out}
+.lamina svg.sereno .ramo{animation:mecer 2.4s ease-in-out}
+
+/* el teléfono */
+.lamina svg.sonando .pantalla{animation:encender .6s ease}
+.lamina svg.sonando .globo{animation:brotar .7s cubic-bezier(.3,1.5,.5,1)}
+.lamina svg.sonando .corazon{animation:latido .6s ease .5s 2}
+.lamina svg.sonando .alba{animation:expandir 2.2s ease-out}
+.lamina svg.sonando .rayos{animation:titilar 1.4s ease}
+
+/* el calendario */
+.lamina svg .hilo{stroke-dasharray:100;stroke-dashoffset:0}
+.lamina svg.hilando .hilo{animation:dibujar 1.6s ease}
+.lamina svg .marca.salta{animation:latido .7s ease}
+
+/* los números */
+.lamina svg .cifra.salta{animation:latido .8s ease}
+.lamina svg.titilando .chispas{animation:titilar 1.2s ease}
+
+/* las medallas */
+.lamina svg .medalla.salta{animation:voltear .8s ease}
+
+/* las dos figuras */
+.lamina svg .figura{transition:transform .9s cubic-bezier(.3,1.2,.4,1)}
+.lamina svg.juntos .figura--a{transform:translateX(9px)}
+.lamina svg.juntos .figura--b{transform:translateX(-9px)}
+.lamina svg.juntos .corazon{animation:brotar .8s cubic-bezier(.3,1.5,.5,1) .5s}
+.lamina svg.juntos .chispas{animation:titilar 2.6s ease}
+
+/* el escudo */
+.lamina svg .mecha{transition:opacity .4s ease;transform-origin:center bottom}
+.lamina svg.encendido .mecha{opacity:1;animation:tiritar 1.6s ease-in-out infinite}
+.lamina svg.encendido .brillo{animation:resplandor 1.6s ease}
+.lamina svg.encendido .chispas{animation:titilar 1.6s ease}
+
+@media (prefers-reduced-motion:reduce){
+  .lamina svg .late{animation:none}
+  .lamina svg *{animation-duration:.01ms !important}
+}
+
+@keyframes caerHoja{
+  0%{transform:rotate(var(--g,0deg)) translateY(0);opacity:1}
+  65%{opacity:1}
+  100%{transform:rotate(calc(var(--g,0deg) + 42deg)) translateY(62px);opacity:0}
+}
+.lamina svg .hojita{transform:rotate(var(--g,0deg))}
+
 @media (prefers-reduced-motion:reduce){
   .libro,.tapa,.cuerpo,.lamina,.frase .c{transition:none !important}
   .voltea.anda{animation:none !important}
@@ -321,8 +429,11 @@ function velas(n, x0, y, ancho, alto){
   var s="", paso = ancho / (n - 1);
   for (var i=0;i<n;i++){
     var x = x0 + i*paso;
-    s += '<rect x="'+(x-0.9).toFixed(1)+'" y="'+(y-alto)+'" width="1.8" height="'+alto+'" rx=".7" fill="'+C+'"/>';
-    s += '<ellipse cx="'+x.toFixed(1)+'" cy="'+(y-alto-2.2)+'" rx="1.1" ry="2" fill="'+OC+'"/>';
+    s += '<g class="vela">';
+    s += '<rect x="'+(x-0.9).toFixed(1)+'" y="'+(y-alto)+'" width="1.8" height="'+alto+'" rx=".7" fill="'+C+'" stroke="'+N+'" stroke-width=".4"/>';
+    s += '<path class="humito" d="M'+x.toFixed(1)+' '+(y-alto-5)+'q2.4-3 0-6" stroke="#9BC4EC" stroke-width="1" fill="none" stroke-linecap="round"/>';
+    s += '<ellipse class="llama" cx="'+x.toFixed(1)+'" cy="'+(y-alto-2.2)+'" rx="1.1" ry="2" fill="'+G+'"/>';
+    s += '</g>';
   }
   return s;
 }
@@ -341,129 +452,140 @@ function marco(inner){
 
 var LAMINAS = {
 
-pueblo: marco(
+pueblo: function(){ return marco(
+  '<g class="sol late">'+
   '<circle cx="48" cy="38" r="17" fill="'+G+'"/>'+
-  '<g stroke="'+G+'" stroke-width="2.4" stroke-linecap="round">'+
+  '<g class="rayos" stroke="'+G+'" stroke-width="2.4" stroke-linecap="round">'+
   '<path d="M48 13v-6M48 69v6M23 38h-6M73 38h6M30 20l-4-4M66 56l4 4M66 20l4-4M30 56l-4 4"/></g>'+
-  '<circle cx="42" cy="35" r="1.8" fill="'+N+'"/><circle cx="54" cy="35" r="1.8" fill="'+N+'"/>'+
-  '<path d="M42 44q6 6 12 0" stroke="'+N+'" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+  '<circle cx="42" cy="35" r="1.8" fill="'+C+'"/><circle cx="54" cy="35" r="1.8" fill="'+C+'"/>'+
+  '<path d="M42 44q6 6 12 0" stroke="'+C+'" stroke-width="2" fill="none" stroke-linecap="round"/></g>'+
   '<path d="M2 112q40-14 72-4t60-6 64 2v44H2z" fill="'+V+'"/>'+
-  '<path d="M2 126q46-10 78-2t58-4 60 4v22H2z" fill="#0E2A5C"/>'+
+  '<path d="M2 126q46-10 78-2t58-4 60 4v22H2z" fill="'+N+'"/>'+
   '<g>'+
   '<rect x="104" y="88" width="28" height="26" fill="'+C+'" stroke="'+N+'" stroke-width="1.4"/>'+
   '<path d="M101 88l17-13 17 13z" fill="'+R+'"/>'+
-  '<rect x="114" y="99" width="8" height="15" fill="'+N+'"/>'+
+  '<rect class="ventana" x="114" y="99" width="8" height="15" fill="'+N+'"/>'+
   '<rect x="138" y="96" width="24" height="22" fill="'+C+'" stroke="'+N+'" stroke-width="1.4"/>'+
   '<path d="M135 96l15-11 15 11z" fill="'+T+'"/>'+
-  '<rect x="146" y="105" width="7" height="13" fill="'+N+'"/>'+
+  '<rect class="ventana" x="146" y="105" width="7" height="13" fill="'+N+'"/>'+
   '<rect x="70" y="98" width="22" height="20" fill="'+C+'" stroke="'+N+'" stroke-width="1.4"/>'+
   '<path d="M67 98l14-10 14 10z" fill="'+O+'"/>'+
-  '<rect x="77" y="107" width="7" height="11" fill="'+N+'"/>'+
-  '</g>'+
-  '<g fill="'+V+'"><circle cx="30" cy="104" r="9"/><rect x="28" y="108" width="4" height="12" fill="#17407F"/>'+
-  '<circle cx="178" cy="100" r="8"/><rect x="176" y="104" width="4" height="12" fill="#17407F"/></g>'
-),
+  '<rect class="ventana" x="77" y="107" width="7" height="11" fill="'+N+'"/></g>'+
+  '<g fill="'+V+'"><circle cx="30" cy="104" r="9"/><rect x="28" y="108" width="4" height="12" fill="'+V+'"/>'+
+  '<circle cx="178" cy="100" r="8"/><rect x="176" y="104" width="4" height="12" fill="'+V+'"/></g>'+
+  '<rect data-toca="sol" x="18" y="8" width="62" height="62" fill="transparent"/>'
+); },
 
-pastel33: marco(
+pastel33: function(){ return marco(
   estrellitas([[22,24,3],[176,30,2.6],[160,18,2]])+
   velas(33, 36, 62, 128, 16)+
   '<rect x="30" y="62" width="140" height="22" rx="4" fill="'+C+'" stroke="'+N+'" stroke-width="1.6"/>'+
   '<path d="M30 70q12 8 23 0t23 0 23 0 23 0 23 0 23 0v-8H30z" fill="'+R+'"/>'+
-  '<rect x="24" y="84" width="152" height="30" rx="4" fill="'+P+'" stroke="'+N+'" stroke-width="1.6"/>'+
+  '<rect x="24" y="84" width="152" height="30" rx="4" fill="'+O+'" stroke="'+N+'" stroke-width="1.6"/>'+
   '<rect x="18" y="114" width="164" height="12" rx="3" fill="'+T+'" stroke="'+N+'" stroke-width="1.6"/>'+
-  '<text x="100" y="105" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="bold" fill="'+R+'">33</text>'
-),
+  '<text x="100" y="105" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="bold" fill="'+R+'">33</text>'+
+  '<rect class="late" data-toca="soplar" x="22" y="34" width="156" height="58" fill="transparent"/>'
+); },
 
-humo: marco(
+humo: function(){ return marco(
   estrellitas([[30,24,3],[58,16,2.2],[150,22,3],[176,40,2.4],[120,14,2],[88,30,2.2],[168,14,2.6]])+
-  '<path d="M100 60c10-9-8-14 2-23s-6-14 3-22" stroke="#9BC4EC" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".85"/>'+
-  '<path d="M106 66c7-6-5-10 2-16" stroke="#9BC4EC" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>'+
-  '<ellipse cx="100" cy="72" rx="4" ry="7.5" fill="'+G+'"/>'+
-  '<ellipse cx="100" cy="74" rx="1.8" ry="3.6" fill="'+C+'"/>'+
+  '<g class="vela">'+
+  '<path class="humito" d="M100 60c10-9-8-14 2-23s-6-14 3-22" stroke="#9BC4EC" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
+  '<path class="humito" d="M106 66c7-6-5-10 2-16" stroke="#9BC4EC" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+  '<ellipse class="llama late" cx="100" cy="72" rx="4" ry="7.5" fill="'+G+'"/>'+
+  '<ellipse class="llama" cx="100" cy="74" rx="1.8" ry="3.6" fill="'+C+'"/></g>'+
   '<rect x="94" y="80" width="12" height="40" rx="3" fill="'+C+'" stroke="'+N+'" stroke-width="1.4"/>'+
-  '<ellipse cx="100" cy="122" rx="20" ry="6" fill="'+O+'" stroke="'+N+'" stroke-width="1.4"/>'
-),
+  '<ellipse cx="100" cy="122" rx="20" ry="6" fill="'+O+'" stroke="'+N+'" stroke-width="1.4"/>'+
+  '<rect data-toca="soplar" x="80" y="40" width="40" height="52" fill="transparent"/>'
+); },
 
-pastel30: marco(
-  '<rect x="24" y="16" width="152" height="118" rx="5" fill="#071A3D"/>'+
+pastel30: function(){ return marco(
+  '<rect x="24" y="16" width="152" height="118" rx="5" fill="'+N+'"/>'+
   estrellitas([[48,36,2.4],[150,30,2.2],[132,50,1.8]])+
   '<rect x="24" y="16" width="152" height="118" rx="5" fill="none" stroke="'+N+'" stroke-width="3"/>'+
   '<path d="M100 16v118M24 75h152" stroke="'+N+'" stroke-width="3"/>'+
   '<g>'+velas(30, 54, 104, 92, 11)+
   '<rect x="48" y="104" width="104" height="16" rx="3" fill="'+C+'" stroke="'+N+'" stroke-width="1.4"/>'+
   '<rect x="44" y="120" width="112" height="12" rx="3" fill="'+T+'" stroke="'+N+'" stroke-width="1.4"/>'+
-  '<text x="100" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="'+R+'">30</text></g>'
-),
+  '<text x="100" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="'+R+'">30</text></g>'+
+  '<rect class="late" data-toca="soplar" x="44" y="82" width="112" height="40" fill="transparent"/>'
+); },
 
-caminos: marco(
+caminos: function(){ return marco(
   '<g><rect x="16" y="26" width="26" height="22" fill="'+C+'" stroke="'+N+'" stroke-width="1.4"/>'+
   '<path d="M13 26l16-12 16 12z" fill="'+R+'"/></g>'+
   '<g><rect x="158" y="26" width="26" height="22" fill="'+C+'" stroke="'+N+'" stroke-width="1.4"/>'+
   '<path d="M155 26l16-12 16 12z" fill="'+T+'"/></g>'+
-  '<path d="M29 50C29 78 56 82 76 98s14 22 14 22" stroke="'+O+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>'+
-  '<path d="M171 50c0 28-27 32-47 48s-14 22-14 22" stroke="'+O+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>'+
-  '<path d="M100 136c-9-8-17-13-17-21a8.5 8.5 0 0 1 17-5 8.5 8.5 0 0 1 17 5c0 8-8 13-17 21z" fill="'+R+'"/>'+
-  estrellitas([[100,22,3],[62,16,2],[138,16,2]])
-),
+  '<path class="senda" d="M29 50C29 78 56 82 76 98s14 22 14 22" stroke="'+O+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>'+
+  '<path class="senda senda--b" d="M171 50c0 28-27 32-47 48s-14 22-14 22" stroke="'+O+'" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>'+
+  '<path class="corazon late" d="M100 136c-9-8-17-13-17-21a8.5 8.5 0 0 1 17-5 8.5 8.5 0 0 1 17 5c0 8-8 13-17 21z" fill="'+R+'"/>'+
+  estrellitas([[100,22,3],[62,16,2],[138,16,2]])+
+  '<rect data-toca="andar" x="8" y="30" width="184" height="112" fill="transparent"/>'
+); },
 
-luna_flor: marco(
-  estrellitas([[40,30,3],[150,26,2.6],[172,54,2],[64,18,2.2],[118,20,1.8],[28,62,2]])+
-  '<path d="M138 34a24 24 0 1 0 18 40 27 27 0 0 1-18-40z" fill="'+G+'"/>'+
+luna_flor: function(){ return marco(
+  '<g class="chispas">'+estrellitas([[40,30,3],[150,26,2.6],[172,54,2],[64,18,2.2],[118,20,1.8],[28,62,2]])+'</g>'+
+  '<path class="luna late" d="M138 34a24 24 0 1 0 18 40 27 27 0 0 1-18-40z" fill="'+G+'"/>'+
   '<path d="M62 132V92" stroke="'+V+'" stroke-width="3" stroke-linecap="round"/>'+
   '<path d="M62 112q-14-4-16-16 14-2 16 10z" fill="'+V+'"/>'+
+  '<g class="flor">'+
   '<g fill="'+R+'"><ellipse cx="62" cy="80" rx="7" ry="10"/><ellipse cx="52" cy="88" rx="10" ry="7"/>'+
   '<ellipse cx="72" cy="88" rx="10" ry="7"/><ellipse cx="56" cy="97" rx="8" ry="8"/><ellipse cx="68" cy="97" rx="8" ry="8"/></g>'+
-  '<circle cx="62" cy="89" r="6" fill="'+G+'"/>'+
-  '<path d="M2 132h196" stroke="'+V+'" stroke-width="4" opacity=".5"/>'
-),
+  '<circle cx="62" cy="89" r="6" fill="'+OC+'"/></g>'+
+  '<path d="M2 132h196" stroke="'+V+'" stroke-width="4" opacity=".5"/>'+
+  '<rect data-toca="luna" x="112" y="26" width="58" height="58" fill="transparent"/>'+
+  '<rect data-toca="flor" x="38" y="66" width="48" height="44" fill="transparent"/>'
+); },
 
-placa: marco(
+placa: function(){ return marco(
   '<path d="M2 118h196v30H2z" fill="'+V+'" opacity=".45"/>'+
+  '<circle class="aura" cx="145" cy="92" r="4" fill="'+OC+'" opacity="0"/>'+
   '<rect x="112" y="62" width="66" height="56" rx="4" fill="#C3D6EC" stroke="'+N+'" stroke-width="1.8"/>'+
   '<path d="M122 78h46M122 88h46M122 98h30" stroke="#7D9CC0" stroke-width="2.4" stroke-linecap="round"/>'+
-  '<g fill="'+R+'"><circle cx="106" cy="112" r="4"/><circle cx="114" cy="116" r="3.4"/><circle cx="99" cy="116" r="3.4"/></g>'+
-  '<path d="M106 116v-6M114 120v-5M99 120v-5" stroke="'+V+'" stroke-width="1.6"/>'+
+  '<g class="ramo late"><g fill="'+R+'"><circle cx="106" cy="112" r="4"/><circle cx="114" cy="116" r="3.4"/><circle cx="99" cy="116" r="3.4"/></g>'+
+  '<path d="M106 116v-6M114 120v-5M99 120v-5" stroke="'+V+'" stroke-width="1.6"/></g>'+
   '<g>'+
   '<path d="M44 118c0-16 8-26 20-26s18 10 18 26z" fill="'+T+'"/>'+
-  '<path d="M60 100c-10 2-16 10-16 18h12z" fill="#1E50C0"/>'+
+  '<path d="M60 100c-10 2-16 10-16 18h12z" fill="'+R+'"/>'+
   '<circle cx="62" cy="80" r="12" fill="'+P+'"/>'+
-  '<path d="M50 78a12 12 0 0 1 24 0c0-9-5-13-12-13s-12 4-12 13z" fill="#17407F"/>'+
-  '<path d="M74 100q10 6 14 14" stroke="'+P+'" stroke-width="6" fill="none" stroke-linecap="round"/>'+
-  '</g>'+
-  estrellitas([[26,26,2.6],[168,24,2.2]])
-),
+  '<path d="M50 78a12 12 0 0 1 24 0c0-9-5-13-12-13s-12 4-12 13z" fill="'+V+'"/>'+
+  '<path d="M74 100q10 6 14 14" stroke="'+P+'" stroke-width="6" fill="none" stroke-linecap="round"/></g>'+
+  estrellitas([[26,26,2.6],[168,24,2.2]])+
+  '<rect data-toca="paz" x="88" y="56" width="104" height="70" fill="transparent"/>'
+); },
 
-hojas: marco(
-  '<g transform="rotate(-11 56 52)">'+
+hojas: function(){ return marco(
+  '<g class="hojita late" style="--g:-11deg">'+
   '<rect x="30" y="30" width="52" height="46" rx="5" fill="'+C+'" stroke="'+N+'" stroke-width="1.8"/>'+
   '<rect x="30" y="30" width="52" height="12" rx="5" fill="'+R+'"/>'+
   '<text x="56" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="'+N+'">26</text></g>'+
-  '<g transform="rotate(6 104 76)">'+
+  '<g class="hojita" style="--g:6deg">'+
   '<rect x="78" y="54" width="52" height="46" rx="5" fill="'+C+'" stroke="'+N+'" stroke-width="1.8"/>'+
   '<rect x="78" y="54" width="52" height="12" rx="5" fill="'+T+'"/>'+
   '<text x="104" y="92" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="'+N+'">27</text></g>'+
-  '<g transform="rotate(-5 150 100)">'+
+  '<g class="hojita" style="--g:-5deg">'+
   '<rect x="124" y="78" width="52" height="46" rx="5" fill="'+C+'" stroke="'+N+'" stroke-width="1.8"/>'+
   '<rect x="124" y="78" width="52" height="12" rx="5" fill="'+O+'"/>'+
   '<text x="150" y="116" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="'+R+'">28</text></g>'+
-  '<g stroke="'+O+'" stroke-width="1.6" opacity=".6" stroke-linecap="round">'+
-  '<path d="M94 24q6 8 0 16M166 42q6 8 0 16M34 96q6 8 0 16"/></g>'
-),
+  '<rect data-toca="caer" x="8" y="18" width="184" height="118" fill="transparent"/>'
+); },
 
-telefono: marco(
-  '<circle cx="100" cy="128" r="54" fill="'+G+'" opacity=".4"/>'+
-  '<circle cx="100" cy="128" r="36" fill="'+G+'" opacity=".55"/>'+
-  '<g stroke="'+G+'" stroke-width="2.6" stroke-linecap="round" opacity=".85">'+
+telefono: function(){ return marco(
+  '<circle class="alba" cx="100" cy="128" r="54" fill="'+G+'" opacity=".22"/>'+
+  '<circle class="alba" cx="100" cy="128" r="36" fill="'+G+'" opacity=".3"/>'+
+  '<g class="rayos" stroke="'+G+'" stroke-width="2.6" stroke-linecap="round" opacity=".85">'+
   '<path d="M100 54v-14M48 92l-10-8M152 92l10-8M64 66l-8-9M136 66l8-9"/></g>'+
   '<rect x="72" y="46" width="56" height="94" rx="9" fill="'+N+'"/>'+
-  '<rect x="77" y="53" width="46" height="80" rx="4" fill="'+C+'"/>'+
+  '<rect class="pantalla" x="77" y="53" width="46" height="80" rx="4" fill="'+C+'"/>'+
   '<rect x="92" y="48" width="16" height="3" rx="1.5" fill="'+C+'" opacity=".5"/>'+
+  '<g class="globo">'+
   '<path d="M83 66h34a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H95l-7 7v-7h-5a4 4 0 0 1-4-4V70a4 4 0 0 1 4-4z" fill="'+T+'"/>'+
-  '<path d="M88 74h22M88 80h14" stroke="'+C+'" stroke-width="2.4" stroke-linecap="round"/>'+
-  '<path d="M100 112c-6-5-11-9-11-14a5.5 5.5 0 0 1 11-3 5.5 5.5 0 0 1 11 3c0 5-5 9-11 14z" fill="'+R+'"/>'
-),
+  '<path d="M88 74h22M88 80h14" stroke="'+C+'" stroke-width="2.4" stroke-linecap="round"/></g>'+
+  '<path class="corazon" d="M100 112c-6-5-11-9-11-14a5.5 5.5 0 0 1 11-3 5.5 5.5 0 0 1 11 3c0 5-5 9-11 14z" fill="'+R+'"/>'+
+  '<rect class="late" data-toca="mensaje" x="68" y="42" width="64" height="102" fill="transparent"/>'
+); },
 
-calendario: marco(
+calendario: function(){ return marco(
   '<rect x="26" y="22" width="148" height="110" rx="6" fill="'+C+'" stroke="'+N+'" stroke-width="2"/>'+
   '<rect x="26" y="22" width="148" height="20" rx="6" fill="'+R+'"/>'+
   '<text x="100" y="37" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="'+C+'" letter-spacing="2">NOVIEMBRE</text>'+
@@ -473,8 +595,9 @@ calendario: marco(
       for (var c=0; c<7; c++){
         var x = 34 + c*20, y = 52 + f*19;
         if (destacados[dia]){
+          s += '<g class="marca" data-orden="'+({21:0,25:1,28:2}[dia])+'">';
           s += '<circle cx="'+(x+8)+'" cy="'+(y+6)+'" r="9.4" fill="'+destacados[dia]+'"/>';
-          s += '<text x="'+(x+8)+'" y="'+(y+10)+'" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-weight="bold" fill="'+C+'">'+dia+'</text>';
+          s += '<text x="'+(x+8)+'" y="'+(y+10)+'" text-anchor="middle" font-family="Georgia,serif" font-size="9.5" font-weight="bold" fill="'+C+'">'+dia+'</text></g>';
         } else {
           s += '<text x="'+(x+8)+'" y="'+(y+10)+'" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" fill="#8FAFD4">'+dia+'</text>';
         }
@@ -483,73 +606,76 @@ calendario: marco(
     }
     return s;
   })()+
-  '<path d="M102 77C128 72 120 97 142 96c18-1 10 20-8 20" stroke="'+G+'" stroke-width="2.8" fill="none" stroke-linecap="round" opacity=".95"/>'+
-  '<path d="M102 77c-14-6-4-18 10-19" stroke="'+G+'" stroke-width="2.8" fill="none" stroke-linecap="round" opacity=".95"/>'
-),
+  '<path class="hilo" pathLength="100" d="M102 77C128 72 120 97 142 96c18-1 10 20-8 20" stroke="'+G+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>'+
+  '<path class="hilo" pathLength="100" d="M102 77c-14-6-4-18 10-19" stroke="'+G+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>'+
+  '<rect class="late" data-toca="hilar" x="26" y="42" width="148" height="90" fill="transparent"/>'
+); },
 
-sol_luna: marco(
+sol_luna: function(){ return marco(
   '<circle cx="42" cy="46" r="18" fill="'+G+'"/>'+
-  '<g stroke="'+G+'" stroke-width="2.4" stroke-linecap="round">'+
+  '<g class="rayos" stroke="'+G+'" stroke-width="2.4" stroke-linecap="round">'+
   '<path d="M42 20v-7M42 72v7M16 46H9M68 46h7M24 28l-5-5M60 64l5 5M60 28l5-5M24 64l-5 5"/></g>'+
   '<path d="M166 36a22 22 0 1 0 16 37 25 25 0 0 1-16-37z" fill="'+G+'"/>'+
   estrellitas([[128,24,2.4],[150,96,2],[106,40,1.8]])+
   '<g fill="'+C+'" stroke="'+N+'" stroke-width="1.2">'+
-  '<path d="M66 92q10-8 20 0-8 3-10 9-4-6-10-9z"/>'+
-  '<path d="M98 112q10-8 20 0-8 3-10 9-4-6-10-9z"/>'+
-  '<path d="M126 82q10-8 20 0-8 3-10 9-4-6-10-9z"/></g>'+
+  '<path class="paloma late" d="M66 92q10-8 20 0-8 3-10 9-4-6-10-9z"/>'+
+  '<path class="paloma" d="M98 112q10-8 20 0-8 3-10 9-4-6-10-9z"/>'+
+  '<path class="paloma" d="M126 82q10-8 20 0-8 3-10 9-4-6-10-9z"/></g>'+
   '<g stroke="'+O+'" stroke-width="1.4" opacity=".55" stroke-dasharray="4 4" fill="none">'+
-  '<path d="M62 70q40 26 100 10"/></g>'
-),
+  '<path d="M62 70q40 26 100 10"/></g>'+
+  '<rect data-toca="volar" x="40" y="60" width="140" height="70" fill="transparent"/>'
+); },
 
-medallones: marco(
-  '<g><circle cx="48" cy="76" r="27" fill="'+R+'" stroke="'+O+'" stroke-width="2.5"/>'+
+medallones: function(){ return marco(
+  '<g class="medalla late" data-toca="medalla"><circle cx="48" cy="76" r="27" fill="'+R+'" stroke="'+O+'" stroke-width="2.5"/>'+
   '<rect x="45" y="70" width="6" height="20" rx="2" fill="'+C+'"/>'+
   '<ellipse cx="48" cy="64" rx="3.4" ry="6" fill="'+OC+'"/></g>'+
-  '<g><circle cx="100" cy="76" r="27" fill="'+T+'" stroke="'+O+'" stroke-width="2.5"/>'+
+  '<g class="medalla" data-toca="medalla"><circle cx="100" cy="76" r="27" fill="'+T+'" stroke="'+O+'" stroke-width="2.5"/>'+
   '<path d="M100 92V74" stroke="'+C+'" stroke-width="2.6" stroke-linecap="round"/>'+
   '<g fill="'+C+'"><ellipse cx="100" cy="62" rx="5" ry="7"/><ellipse cx="92" cy="69" rx="7" ry="5"/>'+
   '<ellipse cx="108" cy="69" rx="7" ry="5"/></g><circle cx="100" cy="69" r="3.6" fill="'+OC+'"/></g>'+
-  '<g><circle cx="152" cy="76" r="27" fill="'+V+'" stroke="'+O+'" stroke-width="2.5"/>'+
+  '<g class="medalla" data-toca="medalla"><circle cx="152" cy="76" r="27" fill="'+V+'" stroke="'+O+'" stroke-width="2.5"/>'+
   '<path d="M152 90c-8-7-14-11-14-17a7 7 0 0 1 14-4 7 7 0 0 1 14 4c0 6-6 10-14 17z" fill="'+C+'"/></g>'+
   '<g fill="'+O+'"><rect x="46" y="36" width="4" height="12" rx="2"/><rect x="98" y="36" width="4" height="12" rx="2"/><rect x="150" y="36" width="4" height="12" rx="2"/></g>'
-),
+); },
 
-numeros: marco(
-  estrellitas([[26,28,2.6],[100,20,3],[174,30,2.6],[40,120,2.2],[160,122,2.2],[100,130,2.6],[70,64,1.8],[132,64,1.8]])+
+numeros: function(){ return marco(
+  '<g class="chispas">'+estrellitas([[26,28,2.6],[100,20,3],[174,30,2.6],[40,120,2.2],[160,122,2.2],[100,130,2.6],[70,64,1.8],[132,64,1.8]])+'</g>'+
   '<g font-family="Georgia,serif" font-size="30" font-weight="bold" text-anchor="middle">'+
-  '<text x="58" y="66" fill="'+G+'">16</text>'+
-  '<text x="142" y="66" fill="'+G+'">21</text>'+
-  '<text x="58" y="112" fill="'+G+'">25</text>'+
-  '<text x="142" y="112" fill="'+R+'">28</text></g>'+
+  '<g class="cifra late" data-toca="cifra"><text x="58" y="66" fill="'+G+'">16</text></g>'+
+  '<g class="cifra" data-toca="cifra"><text x="142" y="66" fill="'+G+'">21</text></g>'+
+  '<g class="cifra" data-toca="cifra"><text x="58" y="112" fill="'+G+'">25</text></g>'+
+  '<g class="cifra" data-toca="cifra"><text x="142" y="112" fill="'+R+'">28</text></g></g>'+
   '<path d="M58 72q42 6 84 0M58 118q42 6 84 0M72 76v30M128 76v30" stroke="'+O+'" stroke-width="1.4" opacity=".5" fill="none" stroke-dasharray="3 4"/>'
-),
+); },
 
-dos_figuras: marco(
-  estrellitas([[30,26,3],[70,16,2.2],[112,24,2.6],[154,16,2.2],[180,38,2.4],[18,52,2],[190,70,1.8]])+
+dos_figuras: function(){ return marco(
+  '<g class="chispas">'+estrellitas([[30,26,3],[70,16,2.2],[112,24,2.6],[154,16,2.2],[180,38,2.4],[18,52,2],[190,70,1.8]])+'</g>'+
   '<path d="M2 128q50-10 98-2t98-4v26H2z" fill="'+V+'"/>'+
-  '<g>'+
+  '<g class="figura figura--a">'+
   '<path d="M62 128c0-20 8-32 22-32s20 12 20 32z" fill="'+R+'"/>'+
   '<circle cx="84" cy="82" r="13" fill="'+P+'"/>'+
-  '<path d="M71 80a13 13 0 0 1 26 0c0-10-6-14-13-14s-13 4-13 14z" fill="#17407F"/></g>'+
-  '<g>'+
+  '<path d="M71 80a13 13 0 0 1 26 0c0-10-6-14-13-14s-13 4-13 14z" fill="'+V+'"/></g>'+
+  '<g class="figura figura--b">'+
   '<path d="M98 128c0-20 8-32 22-32s20 12 20 32z" fill="'+T+'"/>'+
   '<circle cx="120" cy="82" r="13" fill="'+P+'"/>'+
-  '<path d="M107 80a13 13 0 0 1 26 0c0-10-6-14-13-14s-13 4-13 14z" fill="#0E2A5C"/></g>'+
-  '<path d="M102 108c0-5 8-5 8 0" stroke="'+G+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
-  '<path d="M102 60c-5-4-9-7-9-11a4.5 4.5 0 0 1 9-2.5 4.5 4.5 0 0 1 9 2.5c0 4-4 7-9 11z" fill="'+R+'"/>'
-),
+  '<path d="M107 80a13 13 0 0 1 26 0c0-10-6-14-13-14s-13 4-13 14z" fill="'+N+'"/></g>'+
+  '<path class="corazon" d="M102 60c-5-4-9-7-9-11a4.5 4.5 0 0 1 9-2.5 4.5 4.5 0 0 1 9 2.5c0 4-4 7-9 11z" fill="'+R+'"/>'+
+  '<rect class="late" data-toca="juntar" x="46" y="56" width="110" height="80" fill="transparent"/>'
+); },
 
-escudo: marco(
-  '<path d="M100 18l54 12v44c0 32-24 50-54 60-30-10-54-28-54-60V30z" fill="'+T+'" stroke="'+O+'" stroke-width="3"/>'+
+escudo: function(){ return marco(
+  '<path class="brillo" d="M100 18l54 12v44c0 32-24 50-54 60-30-10-54-28-54-60V30z" fill="'+T+'" stroke="'+O+'" stroke-width="3"/>'+
   '<path d="M100 26l46 10v38c0 27-20 43-46 52-26-9-46-25-46-52V36z" fill="none" stroke="'+OC+'" stroke-width="1.2" opacity=".7"/>'+
   '<g>'+
   '<rect x="80" y="56" width="7" height="30" rx="3" fill="'+C+'"/>'+
-  '<ellipse cx="83.5" cy="49" rx="4" ry="7" fill="'+OC+'"/>'+
+  '<ellipse class="mecha" cx="83.5" cy="49" rx="4" ry="7" fill="'+OC+'" opacity="0"/>'+
   '<rect x="113" y="56" width="7" height="30" rx="3" fill="'+C+'"/>'+
-  '<ellipse cx="116.5" cy="49" rx="4" ry="7" fill="'+OC+'"/></g>'+
+  '<ellipse class="mecha" cx="116.5" cy="49" rx="4" ry="7" fill="'+OC+'" opacity="0"/></g>'+
   '<text x="100" y="110" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="bold" fill="'+OC+'" letter-spacing="1">2026</text>'+
-  estrellitas([[26,34,2.6],[174,34,2.6],[100,140,2.4]])
-)
+  '<g class="chispas">'+estrellitas([[26,34,2.6],[174,34,2.6],[100,140,2.4]])+'</g>'+
+  '<rect class="late" data-toca="encender" x="60" y="30" width="80" height="80" fill="transparent"/>'
+); }
 
 };
 
@@ -562,6 +688,137 @@ var ICONOS = {
   corazon:'<svg viewBox="0 0 24 24"><path d="M12 21c-6.4-5-9.5-8-9.5-12A5 5 0 0 1 12 6.2 5 5 0 0 1 21.5 9c0 4-3.1 7-9.5 12z" fill="'+R+'"/></svg>',
   flor:'<svg viewBox="0 0 24 24"><g fill="'+T+'"><ellipse cx="12" cy="7" rx="3" ry="4.4"/><ellipse cx="7.6" cy="11" rx="4.4" ry="3"/><ellipse cx="16.4" cy="11" rx="4.4" ry="3"/><ellipse cx="12" cy="15" rx="3" ry="4.4"/></g><circle cx="12" cy="11" r="2.4" fill="'+O+'"/></svg>'
 };
+
+
+/* ============ las ilustraciones responden al tacto ============ */
+var INTER = {};
+
+function unir(svg, sel, fn){
+  var nodos = svg.querySelectorAll(sel);
+  for (var k=0; k<nodos.length; k++){
+    (function(el){
+      el.addEventListener("click", function(e){
+        e.stopPropagation();
+        svg.classList.add("tocado");
+        var caja = svg.parentNode;
+        if (caja && caja.classList) caja.classList.add("ya");
+        fn(el, e);
+      });
+    })(nodos[k]);
+  }
+}
+function pulso(svg, clase, ms){
+  svg.classList.remove(clase); void svg.getBoundingClientRect();
+  svg.classList.add(clase);
+  setTimeout(function(){ svg.classList.remove(clase); }, ms);
+}
+function rebote(el, clase, ms){
+  el.classList.remove(clase); void el.getBoundingClientRect();
+  el.classList.add(clase);
+  setTimeout(function(){ el.classList.remove(clase); }, ms);
+}
+function relanzar(el, nombre, dur, retraso){
+  el.style.animation = "none"; void el.getBoundingClientRect();
+  el.style.animation = nombre + " " + dur + " ease-in-out " + retraso + " 1";
+}
+
+INTER.pueblo = function(svg){
+  unir(svg, '[data-toca="sol"]', function(){
+    pulso(svg, "gira", 1500);
+    var vs = svg.querySelectorAll(".ventana");
+    for (var k=0; k<vs.length; k++){
+      (function(v,i){ setTimeout(function(){ v.classList.toggle("encendida"); }, i*170); })(vs[k], k);
+    }
+  });
+};
+
+function soplar(svg){
+  var velas = svg.querySelectorAll(".vela"), apagado = false;
+  unir(svg, '[data-toca="soplar"]', function(){
+    apagado = !apagado;
+    for (var k=0; k<velas.length; k++){
+      (function(v,i){
+        setTimeout(function(){
+          if (apagado) v.classList.add("apagada"); else v.classList.remove("apagada");
+        }, apagado ? i*20 : (velas.length-1-i)*14);
+      })(velas[k], k);
+    }
+  });
+}
+INTER.pastel33 = soplar;
+INTER.pastel30 = soplar;
+INTER.humo = soplar;
+
+INTER.caminos = function(svg){
+  unir(svg, '[data-toca="andar"]', function(){ pulso(svg, "andando", 2400); });
+};
+
+INTER.luna_flor = function(svg){
+  unir(svg, '[data-toca="flor"]', function(){ pulso(svg, "floreciendo", 1200); });
+  unir(svg, '[data-toca="luna"]', function(){ pulso(svg, "brillando", 1700); });
+};
+
+INTER.placa = function(svg){
+  unir(svg, '[data-toca="paz"]', function(){ pulso(svg, "sereno", 2500); });
+};
+
+INTER.hojas = function(svg){
+  unir(svg, '[data-toca="caer"]', function(){
+    var hs = svg.querySelectorAll(".hojita");
+    for (var k=0; k<hs.length; k++) relanzar(hs[k], "caerHoja", "1.7s", (k*0.18)+"s");
+  });
+};
+
+INTER.telefono = function(svg){
+  unir(svg, '[data-toca="mensaje"]', function(){ pulso(svg, "sonando", 2300); });
+};
+
+INTER.calendario = function(svg){
+  unir(svg, '[data-toca="hilar"]', function(){
+    pulso(svg, "hilando", 2000);
+    var ms = svg.querySelectorAll(".marca");
+    for (var k=0; k<ms.length; k++){
+      (function(m){
+        var orden = parseInt(m.getAttribute("data-orden"), 10) || 0;
+        setTimeout(function(){ rebote(m, "salta", 760); }, 350 + orden*430);
+      })(ms[k]);
+    }
+  });
+};
+
+INTER.sol_luna = function(svg){
+  unir(svg, '[data-toca="volar"]', function(){
+    var ps = svg.querySelectorAll(".paloma");
+    for (var k=0; k<ps.length; k++) relanzar(ps[k], "aletear", "2.2s", (k*0.22)+"s");
+  });
+};
+
+INTER.medallones = function(svg){
+  unir(svg, ".medalla", function(el){ rebote(el, "salta", 850); });
+};
+
+INTER.numeros = function(svg){
+  unir(svg, ".cifra", function(el){ rebote(el, "salta", 850); pulso(svg, "titilando", 1300); });
+};
+
+INTER.dos_figuras = function(svg){
+  unir(svg, '[data-toca="juntar"]', function(){ pulso(svg, "juntos", 3000); });
+};
+
+INTER.escudo = function(svg){
+  unir(svg, '[data-toca="encender"]', function(){ svg.classList.toggle("encendido"); });
+};
+
+function activar(clave, caja){
+  var svg = caja.querySelector("svg");
+  if (!svg) return;
+  caja.classList.remove("ya");
+  if (INTER[clave]) INTER[clave](svg);
+  var pista = document.createElement("p");
+  pista.className = "tocar";
+  pista.textContent = en() ? "✦ tap the picture" : "✦ tocá el dibujo";
+  caja.appendChild(pista);
+}
 
 /* ============ el cuento ============ */
 /* El texto en español va exactamente como lo escribió Caro. No se toca. */
@@ -711,7 +968,8 @@ function pintar(animar){
   frase.innerHTML = construir(en() ? p.en : p.es);
   letras = frase.querySelectorAll(".c");
   total = letras.length; puestas = 0;
-  lamD.innerHTML = LAMINAS[p.lam]; lamM.innerHTML = LAMINAS[p.lam];
+  lamD.innerHTML = LAMINAS[p.lam](); lamM.innerHTML = LAMINAS[p.lam]();
+  activar(p.lam, lamD); activar(p.lam, lamM);
   lamD.classList.remove("v"); lamM.classList.remove("v");
   cenefa(p.ico);
   rotulos();
@@ -799,6 +1057,8 @@ btnIdioma.addEventListener("click", function(){
   btnIdioma.textContent = ahoraEn ? "EN" : "ES";
   if (abierto) pintar(false); else rotulos();
 });
+
+[lamD, lamM].forEach(function(c){ c.addEventListener("click", function(e){ e.stopPropagation(); }); });
 
 rotulos();
 btnAtras.disabled = true;

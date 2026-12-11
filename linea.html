@@ -32,6 +32,33 @@
 .hito__fecha{font-size:.88rem;font-weight:800;color:var(--mar);letter-spacing:.03em;text-transform:uppercase}
 .hito__texto{margin-top:.4rem;line-height:1.5}
 
+
+/* ---------- árbol de la familia ---------- */
+.grupo--primero{margin-top:1.6rem}
+.arbol{margin-top:1.3rem}
+.rama{display:flex;gap:.6rem;justify-content:center;align-items:stretch}
+.rama--una{max-width:14rem;margin:0 auto}
+.nodo{
+  flex:1 1 0;min-width:0;background:#fff;border-radius:1.2rem;
+  padding:.85rem .6rem;text-align:center;box-shadow:0 8px 20px rgba(14,42,92,.09);
+  border:2px solid transparent;
+}
+.nodo--el{border-color:var(--cielo)}
+.nodo--ella{border-color:var(--rubor)}
+.nodo__quien{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mar)}
+.nodo__nombre{margin-top:.25rem;font-size:1.02rem;font-weight:800;color:var(--rey);line-height:1.2;text-wrap:balance}
+.nodo__fecha{margin-top:.45rem;font-size:.86rem;font-weight:800;color:var(--tinta)}
+.nodo__nota{margin-top:.3rem;font-size:.78rem;color:var(--mar);line-height:1.35}
+.nodo .hoy{margin:.3rem 0 0}
+.nodo:not(.nodo--hoy) .hoy{display:none}
+.nodo--hoy{border-color:var(--rubor);background:#FFF4F7}
+.tronco{width:3px;height:1.5rem;background:var(--cielo);margin:.45rem auto;border-radius:3px;position:relative}
+.tronco--corazon{height:2.2rem}
+.tronco--corazon span{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:var(--espuma);padding:0 .2rem;font-size:1.15rem;line-height:1;
+}
+
 /* texto de Roberto, tal cual lo escribió */
 .suyo{line-height:1.6;font-size:1.0625rem}
 .hito__punto--num{font-size:.95rem;font-weight:800;color:var(--rey)}
@@ -94,6 +121,59 @@
       </p>
     </header>
 
+    <!-- ===== ÁRBOL DE LA FAMILIA ===== -->
+    <section class="grupo grupo--primero">
+      <h2 class="grupo__titulo"><span data-es>El árbol de la familia 🌳</span><span data-en>The family tree 🌳</span></h2>
+      <p class="grupo__pie"><span data-es>Cada nombre, y debajo su cumpleaños.</span><span data-en>Each name, with their birthday underneath.</span></p>
+
+      <div class="arbol">
+
+        <div class="rama">
+          <article class="nodo" data-dia="12-11">
+            <p class="nodo__quien"><span data-es>Familia</span><span data-en>Family</span></p>
+            <p class="nodo__nombre"><span data-es>La abuela de Roberto</span><span data-en>Roberto's grandmother</span></p>
+            <p class="nodo__fecha"><span data-es>11 de diciembre</span><span data-en>December 11</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
+            <p class="nodo__nota"><span data-es>Para él es como su mamá 💙</span><span data-en>To him she is like his mom 💙</span></p>
+          </article>
+          <article class="nodo" data-dia="08-15">
+            <p class="nodo__quien"><span data-es>Familia</span><span data-en>Family</span></p>
+            <p class="nodo__nombre">Guiselle Rodríguez</p>
+            <p class="nodo__fecha"><span data-es>15 de agosto</span><span data-en>August 15</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
+            <p class="nodo__nota"><span data-es>Cumple el día de la madre 💐</span><span data-en>Her birthday falls on Mother's Day 💐</span></p>
+          </article>
+        </div>
+
+        <div class="tronco" aria-hidden="true"></div>
+
+        <div class="rama">
+          <article class="nodo nodo--el" data-dia="11-16">
+            <p class="nodo__quien"><span data-es>El novio</span><span data-en>Her novio</span></p>
+            <p class="nodo__nombre">Roberto Daniel Román</p>
+            <p class="nodo__fecha"><span data-es>16 de noviembre</span><span data-en>November 16</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
+            <p class="nodo__nota"><span data-es>Cumplió 33 en 2026</span><span data-en>Turned 33 in 2026</span></p>
+          </article>
+          <article class="nodo" data-dia="11-26">
+            <p class="nodo__quien"><span data-es>Hermano de Roberto</span><span data-en>Roberto's brother</span></p>
+            <p class="nodo__nombre">Isaac</p>
+            <p class="nodo__fecha"><span data-es>26 de noviembre</span><span data-en>November 26</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
+            <p class="nodo__nota"><span data-es>10 días después de Roberto</span><span data-en>10 days after Roberto</span></p>
+          </article>
+        </div>
+
+        <div class="tronco tronco--corazon" aria-hidden="true"><span>💙</span></div>
+
+        <div class="rama rama--una">
+          <article class="nodo nodo--ella" data-dia="11-21">
+            <p class="nodo__quien"><span data-es>La novia</span><span data-en>His novia</span></p>
+            <p class="nodo__nombre">Carito</p>
+            <p class="nodo__fecha"><span data-es>21 de noviembre</span><span data-en>November 21</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
+            <p class="nodo__nota"><span data-es>Cumplió 30 en 2026</span><span data-en>Turned 30 in 2026</span></p>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ===== NOVIEMBRE MÁGICO ===== -->
     <!-- El texto de Roberto va TAL CUAL. No se edita, no se corrige, no se traduce encima. -->
     <section class="grupo">
@@ -141,48 +221,6 @@
       </div>
     </section>
 
-    <!-- ===== CUMPLEAÑOS ===== -->
-    <section class="grupo">
-      <h2 class="grupo__titulo"><span data-es>Cumpleaños que no se olvidan 🎂</span><span data-en>Birthdays we do not forget 🎂</span></h2>
-
-      <div class="linea">
-
-        <article class="hito" data-dia="12-11">
-          <div class="hito__punto" aria-hidden="true">👵</div>
-          <div class="hito__caja">
-            <p class="hito__fecha"><span data-es>11 de diciembre</span><span data-en>December 11</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
-            <p class="hito__texto">
-              <span data-es><b>La abuela de Roberto</b>, que para él es como su mamá. 💙</span>
-              <span data-en><b>Roberto's grandmother</b>, who to him is like his mom. 💙</span>
-            </p>
-          </div>
-        </article>
-
-        <article class="hito" data-dia="11-16">
-          <div class="hito__punto" aria-hidden="true">🎂</div>
-          <div class="hito__caja">
-            <p class="hito__fecha"><span data-es>16 de noviembre</span><span data-en>November 16</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
-            <p class="hito__texto">
-              <span data-es><b>Roberto Daniel</b>, cumplió 33 en 2026.</span>
-              <span data-en><b>Roberto Daniel</b>, turned 33 in 2026.</span>
-            </p>
-          </div>
-        </article>
-
-        <article class="hito" data-dia="11-21">
-          <div class="hito__punto" aria-hidden="true">🎈</div>
-          <div class="hito__caja">
-            <p class="hito__fecha"><span data-es>21 de noviembre</span><span data-en>November 21</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
-            <p class="hito__texto">
-              <span data-es><b>Carito</b>, cumplió 30 en 2026.</span>
-              <span data-en><b>Carito</b>, turned 30 in 2026.</span>
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
     <!-- ===== LO QUE VIENE ===== -->
     <section class="grupo">
       <h2 class="grupo__titulo"><span data-es>Lo que viene 💙</span><span data-en>What is coming 💙</span></h2>
@@ -217,9 +255,11 @@
   "use strict";
   var h = new Date();
   var clave = ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
-  var hitos = document.querySelectorAll('.hito[data-dia]');
-  hitos.forEach(function(el){
+  document.querySelectorAll('.hito[data-dia]').forEach(function(el){
     if (el.getAttribute('data-dia') === clave) el.classList.add('hito--hoy');
+  });
+  document.querySelectorAll('.nodo[data-dia]').forEach(function(el){
+    if (el.getAttribute('data-dia') === clave) el.classList.add('nodo--hoy');
   });
 })();
 </script>
