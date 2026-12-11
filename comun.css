@@ -64,6 +64,6 @@ a{color:inherit}
   padding:.85rem 1.4rem; font-weight:800;
 }
 .boton--claro{background:#fff;color:var(--rey);border:3px solid var(--rey)}
-[data-en]{display:none}
-html[lang="en"] [data-es]{display:none}
-html[lang="en"] [data-en]{display:revert}
+/* idioma: oculta el idioma que no toca sin pisar el display propio del elemento */
+html:not([lang="en"]) [data-en],
+html[lang="en"] [data-es]{display:none !important}
