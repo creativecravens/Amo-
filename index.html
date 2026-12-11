@@ -411,6 +411,12 @@ button{font:inherit;color:inherit;cursor:pointer}
   max-width:13.5rem;
 }
 .nodo small{display:block;font-size:.8rem;font-weight:500;margin-top:.1rem}
+.nodo .cumple{
+  margin-top:.3rem;font-size:.76rem;font-weight:700;
+  background:rgba(255,255,255,.22);border-radius:.6rem;padding:.12rem .35rem;
+}
+.nodo--nuestra .cumple,.nodo--peques .cumple{background:rgba(14,42,92,.1)}
+.nodo--hoy{box-shadow:0 0 0 3px var(--espuma), 0 0 0 6px var(--rubor)}
 .nodo--abuelos{background:var(--noche);color:#fff}
 .nodo--mayores{background:var(--rey);color:#fff}
 .nodo--nuestra{background:var(--cielo);color:var(--tinta)}
@@ -1112,7 +1118,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     <section class="bloque">
       <h2 class="titulo">Nuestros arbolitos familiares 🌳</h2>
-      <p class="parrafo">Para llevar el registro y no enredarnos en la primera fiesta familiar. 😅</p>
+      <p class="parrafo">Para llevar el registro y no enredarnos en la primera fiesta familiar. 😅 Debajo de cada nombre va el cumpleaños, los que ya sabemos. <span class="nuevo">nuevo</span></p>
 
       <div class="pestanas" role="tablist" aria-label="Elegir familia">
         <button class="pestana" type="button" role="tab" id="tab-caro" aria-controls="panel-caro" aria-selected="true">Familia de Carito</button>
@@ -1128,7 +1134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           </div>
           <span class="arbol__rama" aria-hidden="true"></span>
           <div class="arbol__fila">
-            <div class="nodo nodo--nuestra nodo--estrella">Carito ⭐<small>30 en 2026</small></div>
+            <div class="nodo nodo--nuestra nodo--estrella" data-dia="11-21">Carito ⭐<small>30 en 2026</small><small class="cumple">🎂 21 de noviembre</small></div>
             <div class="nodo nodo--nuestra">Sophie<small>22+</small></div>
             <div class="nodo nodo--nuestra">Hillary<small>18</small></div>
           </div>
@@ -1187,19 +1193,19 @@ button{font:inherit;color:inherit;cursor:pointer}
         <p class="parrafo">Roberto Daniel Román, mi guapo pretendiente 😍. Lo criaron los abuelitos.</p>
         <div class="arbol" style="margin-top:1.2rem">
           <div class="arbol__fila">
-            <div class="nodo nodo--abuelos">Los abuelitos 👵👴<small>los que lo criaron</small></div>
+            <div class="nodo nodo--abuelos" data-dia="12-11">Los abuelitos 👵👴<small>los que lo criaron</small><small class="cumple">🎂 la abuela: 11 de diciembre</small></div>
           </div>
           <span class="arbol__rama" aria-hidden="true"></span>
           <div class="arbol__fila">
-            <div class="nodo nodo--mayores">Guiselle<small>mamá</small></div>
+            <div class="nodo nodo--mayores" data-dia="08-15">Guiselle Rodríguez<small>mamá</small><small class="cumple">🎂 15 de agosto, día de la madre</small></div>
             <div class="nodo nodo--mayores">Luis Roberto<small>papá</small></div>
             <div class="nodo nodo--mayores">Tío Alonso<small>55?, sin hijos</small></div>
             <div class="nodo nodo--mayores">Tía Roxana<small>tía</small></div>
           </div>
           <span class="arbol__rama" aria-hidden="true"></span>
           <div class="arbol__fila">
-            <div class="nodo nodo--nuestra nodo--estrella">Roberto Daniel ⭐<small>33 en 2026</small></div>
-            <div class="nodo nodo--nuestra">Isaac<small>hermano, 26 en 2026</small></div>
+            <div class="nodo nodo--nuestra nodo--estrella" data-dia="11-16">Roberto Daniel ⭐<small>33 en 2026</small><small class="cumple">🎂 16 de noviembre</small></div>
+            <div class="nodo nodo--nuestra" data-dia="11-26">Isaac<small>hermano, 26 en 2026</small><small class="cumple">🎂 26 de noviembre</small></div>
             <div class="nodo nodo--nuestra">Andrea<small>prima, 40?</small></div>
             <div class="nodo nodo--nuestra">Diego y Nicida<small>primo (45) y su esposa</small></div>
           </div>
@@ -1209,6 +1215,9 @@ button{font:inherit;color:inherit;cursor:pointer}
           </div>
         </div>
         <ul class="ramitas">
+          <li><span>🎂</span><span><b>Isaac</b> cumple el 26 de noviembre, 10 días después de Roberto. <span class="nuevo">nuevo</span></span></li>
+          <li><span>💐</span><span><b>Guiselle,</b> la mamá de Roberto, cumple el 15 de agosto: el día de la madre. <span class="nuevo">nuevo</span></span></li>
+          <li><span>👵</span><span><b>La abuela</b> cumple el 11 de diciembre. Para Roberto es como su mamá. <span class="nuevo">nuevo</span></span></li>
           <li><span>🚪</span><span><b>Papá</b> no vive en la casa, pero aun así llega, jaja.</span></li>
           <li><span>🏡</span><span><b>Tía Roxana y Andrea</b> viven juntas.</span></li>
         </ul>
@@ -1696,6 +1705,17 @@ button{font:inherit;color:inherit;cursor:pointer}
         alViejoEstilo();
       }
     });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var h = new Date();
+  var clave = ('0'+(h.getMonth()+1)).slice(-2)+'-'+('0'+h.getDate()).slice(-2);
+  var ns = document.querySelectorAll('.nodo[data-dia]');
+  for (var i=0;i<ns.length;i++){
+    if (ns[i].getAttribute('data-dia') === clave) ns[i].classList.add('nodo--hoy');
   }
 })();
 </script>
