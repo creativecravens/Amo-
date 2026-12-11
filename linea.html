@@ -31,6 +31,17 @@
 .hito__caja{background:#fff;border-radius:1.4rem;padding:1rem 1.1rem;box-shadow:0 8px 22px rgba(14,42,92,.09)}
 .hito__fecha{font-size:.88rem;font-weight:800;color:var(--mar);letter-spacing:.03em;text-transform:uppercase}
 .hito__texto{margin-top:.4rem;line-height:1.5}
+
+/* texto de Roberto, tal cual lo escribió */
+.suyo{line-height:1.6;font-size:1.0625rem}
+.hito__punto--num{font-size:.95rem;font-weight:800;color:var(--rey)}
+.hito--suave .hito__punto--num{color:#6E80A0}
+.hito--luz .hito__punto--num{color:#B07A12}
+.trad{
+  margin-top:.85rem;padding-top:.7rem;border-top:1px dashed var(--celeste);
+  font-size:.92rem;line-height:1.45;color:var(--mar);font-style:italic;
+}
+.hito--suave .trad{border-top-color:#DCE6F4;color:#6E80A0}
 .hito__texto b{font-weight:800;color:var(--rey)}
 
 /* 25 de noviembre: tono sobrio */
@@ -46,15 +57,11 @@
 /* hoy */
 .hito--hoy .hito__caja{border:3px solid var(--rubor);background:#FFF4F7}
 .hoy{
-  display:inline-block;margin-left:.45rem;background:var(--rubor);color:#5B1526;
+  display:inline-block;margin:0 0 .5rem;background:var(--rubor);color:#5B1526;
   border-radius:.8rem;padding:.08rem .5rem;font-size:.75rem;font-weight:800;letter-spacing:.03em;
 }
 .hito:not(.hito--hoy) .hoy{display:none}
 
-.cita{
-  margin-top:1rem;padding:.9rem 1rem;border-left:4px solid var(--cielo);
-  background:#EFF6FF;border-radius:0 1rem 1rem 0;font-weight:600;color:var(--tinta);line-height:1.45;
-}
 .pendiente{
   margin-top:2.6rem;padding:1.1rem 1.1rem;border-radius:1.4rem;
   border:3px dashed var(--cielo);background:#fff;text-align:center;font-weight:700;line-height:1.45;
@@ -87,62 +94,50 @@
     </header>
 
     <!-- ===== NOVIEMBRE MÁGICO ===== -->
+    <!-- El texto de Roberto va TAL CUAL. No se edita, no se corrige, no se traduce encima. -->
     <section class="grupo">
-      <h2 class="grupo__titulo"><span data-es>Mágico Noviembre ✨</span><span data-en>Magical November ✨</span></h2>
-      <p class="grupo__pie"><span data-es>En palabras de Roberto, 2026.</span><span data-en>In Roberto's own words, 2026.</span></p>
+      <h2 class="grupo__titulo">Mágico Noviembre</h2>
+      <p class="grupo__pie"><span data-es>Escrito por Roberto, noviembre 2026.</span><span data-en>Written by Roberto, November 2026.</span></p>
 
       <div class="linea">
 
         <article class="hito" data-dia="11-16">
-          <div class="hito__punto" aria-hidden="true">🎂</div>
+          <div class="hito__punto hito__punto--num" aria-hidden="true">16</div>
           <div class="hito__caja">
-            <p class="hito__fecha"><span data-es>16 de noviembre</span><span data-en>November 16</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
-            <p class="hito__texto">
-              <span data-es>Cumplí <b>33 años</b> 🎉. Al soplar las velas deseé dejar de buscar a mi persona y mi destino. Que fuera Dios quien me la enviara. No yo.</span>
-              <span data-en>I turned <b>33</b> 🎉. Blowing out the candles, I wished to stop searching for my person and my destiny. That God would send her to me. Not me.</span>
-            </p>
+            <span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span>
+            <p class="suyo">El 16 , cumplí 33 años 🎉, deseé al soplar las velas dejar de buscar a mi persona y mi destino. Que fuera Dios quien me la enviara. No yo</p>
+            <p class="trad" data-en>On the 16th, I turned 33 🎉, and blowing out the candles I wished to stop searching for my person and my destiny. That God would be the one to send her to me. Not me.</p>
           </div>
         </article>
 
         <article class="hito" data-dia="11-21">
-          <div class="hito__punto" aria-hidden="true">🎈</div>
+          <div class="hito__punto hito__punto--num" aria-hidden="true">21</div>
           <div class="hito__caja">
-            <p class="hito__fecha"><span data-es>21 de noviembre</span><span data-en>November 21</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
-            <p class="hito__texto">
-              <span data-es>Sin saberlo, había una persona (<b>Caro</b>) que aún no conocía, cumpliendo sus <b>30 años</b> 🎉.</span>
-              <span data-en>Without knowing it, there was a person (<b>Caro</b>) I had not met yet, turning <b>30</b> 🎉.</span>
-            </p>
+            <span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span>
+            <p class="suyo">21 , sin saber había una persona (Caro) que aún no conocía estaba cumpliendo sus 30 años 🎉.</p>
+            <p class="trad" data-en>On the 21st, without knowing it, there was a person (Caro) I had not met yet who was turning 30 🎉.</p>
           </div>
         </article>
 
         <article class="hito hito--suave" data-dia="11-25">
-          <div class="hito__punto" aria-hidden="true">🕊️</div>
+          <div class="hito__punto hito__punto--num" aria-hidden="true">25</div>
           <div class="hito__caja">
-            <p class="hito__fecha"><span data-es>25 de noviembre</span><span data-en>November 25</span><span class="hoy" data-es>HOY</span><span class="hoy" data-en>TODAY</span></p>
-            <p class="hito__texto">
-              <span data-es>La última persona que había querido y a la que le había demostrado mi ser cumplía 2 años de fallecida. Llorando frente a su placa en el cementerio, le pedí a Dios una señal: si iba a estar solo, y si simplemente tenía que acostumbrarme.</span>
-              <span data-en>The last person I had loved, and shown my whole self to, had been gone two years. Crying in front of her plaque at the cemetery, I asked God for a sign: whether I would be alone, and whether I simply had to get used to it.</span>
-            </p>
+            <span class="hoy" data-es>HOY</span><span class="hoy" data-en>TODAY</span>
+            <p class="suyo">25 , la última persona que le había querido y demostrado mi ser. Cumplía 2 años de fallecida , y llorando le pedía a Dios frente a la placa en el cementerio de ella, que  me dieran una señal , si iba estar solo y si simplemente tenía que acostumbrarme.</p>
+            <p class="trad" data-en>On the 25th, the last person I had loved and shown my true self to. It had been 2 years since she passed, and crying in front of her plaque at her cemetery, I asked God to give me a sign, whether I was going to be alone and whether I simply had to get used to it.</p>
           </div>
         </article>
 
         <article class="hito hito--luz" data-dia="11-28">
-          <div class="hito__punto" aria-hidden="true">✨</div>
+          <div class="hito__punto hito__punto--num" aria-hidden="true">28</div>
           <div class="hito__caja">
-            <p class="hito__fecha"><span data-es>28 de noviembre</span><span data-en>November 28</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
-            <p class="hito__texto">
-              <span data-es>Tres días después de llorar en el cementerio, apareció un <b>destello de luz poderosa</b> en mi vida. Una semana <b>EXACTA</b> después de que ella cumpliera años, me comienza a hablar. Y desde la primera tarde, noche, sacude mi mundo y cambia el ritmo de mi vida ❤️</span>
-              <span data-en>Three days after crying at the cemetery, a <b>powerful flash of light</b> appeared in my life. <b>EXACTLY</b> one week after her birthday, she starts talking to me. And from that first afternoon, that first night, she shakes my world and changes the rhythm of my life ❤️</span>
-            </p>
+            <span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span>
+            <p class="suyo">28 , 3 días después de llorar en el cementerio, apareció un destello de luz poderosa en mi vida , 1 semana EXACTA , de ella haber cumplido años me comienza a hablar y desde el primer tarde/noche sacude mi mundo y cambia el ritmo de mi vida ❤️</p>
+            <p class="trad" data-en>On the 28th, 3 days after crying at the cemetery, a flash of powerful light appeared in my life, EXACTLY 1 week after her birthday she starts talking to me and from that first afternoon/evening she shakes my world and changes the rhythm of my life ❤️</p>
           </div>
         </article>
 
       </div>
-
-      <p class="cita">
-        <span data-es>Pedí una señal el 25. Llegó el 28. 🙏</span>
-        <span data-en>I asked for a sign on the 25th. It came on the 28th. 🙏</span>
-      </p>
     </section>
 
     <!-- ===== CUMPLEAÑOS ===== -->
