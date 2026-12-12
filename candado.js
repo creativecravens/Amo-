@@ -47,27 +47,40 @@
     'background:transparent;border:0;cursor:pointer;text-decoration:underline}',
     '.candado__tiembla{animation:candadoTiembla .3s}',
     '@keyframes candadoTiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}',
+    '.candado__ganado{margin:1.5rem 0 0;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7DB9F3}',
+    '.candado__puntos{display:flex;gap:.38rem;justify-content:center;align-items:center;margin-top:.55rem;flex-wrap:wrap}',
+    '.candado__punto{width:.72rem;height:.72rem;border-radius:50%;background:#E6F0FB;box-shadow:inset 0 0 0 2px #DCEAF9}',
+    '.candado__punto--si{background:#1E50C0;box-shadow:0 2px 6px rgba(30,80,192,.35)}',
+    '.candado__mas{font-weight:800;color:#7DB9F3;font-size:1rem;line-height:1;margin-left:.15rem}',
+    '.candado__nota{margin:1.2rem 0 0;font-size:.86rem;font-weight:600;color:#7DB9F3;text-wrap:balance}',
+    '.candado__premio{font-size:1.5rem;font-weight:800;color:#1E50C0;line-height:1.3;white-space:pre-line;text-wrap:balance;padding:2.4rem .5rem}',
     '@media (prefers-reduced-motion:reduce){.candado__icono,.candado__tiembla{animation:none}}'
   ].join('');
   (document.head || raiz).appendChild(estilo);
 
   var texto = {
     es: {
-      titulo: 'Esta cartica tiene candado',
-      pie: 'Pon\u00e9 mi nombre para entrar, mi amor.',
+      titulo: 'Esta cartica no se abre sola',
+      pie: 'No es que no te quiera, mi amor. Es que todavía no te lo has ganado todo.',
+      ganado: 'lo que llevás ganado',
       campo: 'mi nombre',
-      boton: 'Entrar',
-      error: 'Mmm, ese no es. Prob\u00e1 otra vez. 💙',
+      boton: 'Probá',
+      nota: 'Todo se abre con su tiempo. Y todavía falta mucho por escribir.',
+      error: 'Mmm. Esa no es. Y no te voy a dar pistas. \uD83D\uDC99',
+      premio: 'Abriste esta.\nNo todas.',
       idioma: 'English',
       etiqueta: 'La llave es mi nombre'
     },
     en: {
-      titulo: 'This little letter is locked',
-      pie: 'Type my name to come in, my love.',
+      titulo: 'This letter does not open on its own',
+      pie: 'It is not that I do not want you, my love. You have just not earned all of it yet.',
+      ganado: 'what you have earned so far',
       campo: 'my name',
-      boton: 'Come in',
-      error: 'Mmm, not that one. Try again. 💙',
-      idioma: 'Espa\u00f1ol',
+      boton: 'Try',
+      nota: 'Everything opens in its own time. And there is still so much left to write.',
+      error: 'Mmm. Not that one. And I am not giving you hints. \uD83D\uDC99',
+      premio: 'You opened this one.\nNot all of them.',
+      idioma: 'Español',
       etiqueta: 'The key is my name'
     }
   };
@@ -81,13 +94,22 @@
 
     var capa = document.createElement('div');
     capa.id = 'candado';
+    var puntos = '';
+    for (var i = 0; i < 12; i++){
+      puntos += '<span class="candado__punto' + (i < 4 ? ' candado__punto--si' : '') + '"></span>';
+    }
+    puntos += '<span class="candado__mas">?</span>';
+
     capa.innerHTML = '<form class="candado__caja" novalidate>' +
       '<div class="candado__icono" aria-hidden="true">🔒💙</div>' +
       '<h1 class="candado__titulo"></h1>' +
       '<p class="candado__pie"></p>' +
+      '<p class="candado__ganado"></p>' +
+      '<div class="candado__puntos" aria-hidden="true">' + puntos + '</div>' +
       '<input class="candado__campo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">' +
       '<button class="candado__boton" type="submit"></button>' +
       '<p class="candado__error" role="alert" aria-live="polite"></p>' +
+      '<p class="candado__nota"></p>' +
       '<button class="candado__idioma" type="button"></button>' +
       '</form>';
     raiz.appendChild(capa);
@@ -99,6 +121,8 @@
     var boton  = capa.querySelector('.candado__boton');
     var error  = capa.querySelector('.candado__error');
     var cambio = capa.querySelector('.candado__idioma');
+    var ganado = capa.querySelector('.candado__ganado');
+    var nota   = capa.querySelector('.candado__nota');
 
     function pintar(){
       var t = enIngles() ? texto.en : texto.es;
@@ -106,6 +130,8 @@
       pie.textContent = t.pie;
       campo.placeholder = t.campo;
       campo.setAttribute('aria-label', t.etiqueta);
+      ganado.textContent = t.ganado;
+      nota.textContent = t.nota;
       boton.textContent = t.boton;
       cambio.textContent = t.idioma;
       error.textContent = '';
@@ -124,9 +150,15 @@
       ev.preventDefault();
       if (limpiar(campo.value) === CLAVE){
         try { localStorage.setItem(LLAVE, '1'); } catch(e){}
-        raiz.removeAttribute('data-candado');
-        capa.remove();
-        estilo.remove();
+        var bien = enIngles() ? texto.en : texto.es;
+        forma.innerHTML = '<div class="candado__icono" aria-hidden="true">💙</div>' +
+                          '<p class="candado__premio"></p>';
+        forma.querySelector('.candado__premio').textContent = bien.premio;
+        setTimeout(function(){
+          raiz.removeAttribute('data-candado');
+          capa.remove();
+          estilo.remove();
+        }, 2200);
         return;
       }
       var t = enIngles() ? texto.en : texto.es;
