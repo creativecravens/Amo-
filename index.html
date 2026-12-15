@@ -1283,10 +1283,10 @@ button{font:inherit;color:inherit;cursor:pointer}
         <textarea class="suyo__nota" id="suyo-nota" placeholder="Escriba aquí lo que esté equivocado o lo que quiera que cambie." aria-label="Correcciones para Carito"></textarea>
       </div>
 
-      <button class="suyo__copiar" type="button" id="suyo-copiar">Copiar todo y mandárselo a Carito 💬</button>
+      <button class="suyo__copiar" type="button" id="suyo-copiar">Mandárselo a Carito 💙</button>
       <p class="suyo__aviso" id="suyo-aviso" aria-live="polite"></p>
 
-      <p class="suyo__guardado">🔒 Lo que escriba se queda guardado en este teléfono, en este navegador. Yo no lo veo hasta que usted me lo mande. Toque el botón de arriba y pégueme todo por WhatsApp. 💙</p>
+      <p class="suyo__guardado">🔒 Lo que escriba se guarda en este teléfono mientras tanto. Cuando toque el botón de arriba se abre una pantallita con todo ya escrito: usted solo da Enviar y me llega a mí de una vez. También se le copia, por si acaso. 💙</p>
     </section>
 
   </div>
@@ -1701,32 +1701,39 @@ button{font:inherit;color:inherit;cursor:pointer}
   var aviso = document.getElementById('suyo-aviso');
   function decir(t){ if(aviso){ aviso.textContent = t; setTimeout(function(){ aviso.textContent = ''; }, 4000); } }
 
+  var FORMULARIO = 'https://form.jotform.com/263477941080058';
+
+  function copiarAlPortapapeles(txt, listo){
+    function alViejoEstilo(){
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, txt.length);
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+      listo();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(listo)['catch'](alViejoEstilo);
+    } else {
+      alViejoEstilo();
+    }
+  }
+
   var copiar = document.getElementById('suyo-copiar');
   if(copiar){
     copiar.addEventListener('click', function(){
       var txt = armarTexto();
-      if(txt === 'Lo que le agregu\u00e9 a la cartica \ud83d\udc99'){
-        decir('Primero agregue algo \ud83d\ude0a'); return;
+      if(txt.indexOf('\n') === -1){
+        decir('Primero agregue algo \uD83D\uDE0A'); return;
       }
-      function alViejoEstilo(){
-        var ta = document.createElement('textarea');
-        ta.value = txt;
-        ta.setAttribute('readonly','');
-        ta.style.position = 'fixed'; ta.style.top = '-1000px';
-        document.body.appendChild(ta);
-        ta.select(); ta.setSelectionRange(0, txt.length);
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch(e){}
-        document.body.removeChild(ta);
-        decir(ok ? '\u00a1Copiado! P\u00e9guelo en WhatsApp \ud83d\udcac' : 'No pude copiar. Selecci\u00f3nelo a mano.');
-      }
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(function(){
-          decir('\u00a1Copiado! P\u00e9guelo en WhatsApp \ud83d\udcac');
-        })['catch'](alViejoEstilo);
-      } else {
-        alViejoEstilo();
-      }
+      /* se copia igual, por si el formulario no carga */
+      copiarAlPortapapeles(txt, function(){});
+      decir('Abriendo el formulario\u2026 solo d\u00e9 Enviar \uD83D\uDC99');
+      var destino = FORMULARIO + '?mensaje=' + encodeURIComponent(txt);
+      window.open(destino, '_blank', 'noopener');
     });
   }
 })();
