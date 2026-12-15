@@ -3,13 +3,18 @@
   "use strict";
   var LLAVE = 'amo-abierto';
   var IDIOMA = 'amo-en';
-  var CLAVE = 'carolina';
+  var CLAVES = [
+    'tehamordidounperro', 'teamordidounperro',
+    'tehamordidoelperro', 'teamordidoelperro',
+    'tehamordiounperro',  'teamordiounperro',
+    'tehamordidoalgunperro'
+  ];
 
   function limpiar(t){
     return (t || '')
       .normalize('NFD').replace(/[̀-ͯ]/g, '')
-      .replace(/\s+/g, '')
-      .toLowerCase();
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, '');
   }
 
   var BASE = 4;
@@ -59,6 +64,7 @@
     '@keyframes candadoLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}',
     '.candado__titulo{margin:.9rem 0 0;font-size:1.45rem;font-weight:800;color:#1E50C0;line-height:1.15;text-wrap:balance}',
     '.candado__pie{margin:.6rem 0 0;font-weight:600;color:#2F7FD8;text-wrap:balance}',
+    '.candado__pista{margin:.9rem auto 0;display:inline-block;background:#EFF6FF;border:2px dashed #7DB9F3;border-radius:1rem;padding:.5rem .9rem;font-weight:800;color:#1E50C0;letter-spacing:.06em;font-size:.95rem}',
     '.candado__campo{display:block;width:100%;margin-top:1.4rem;padding:.85rem 1rem;text-align:center;',
     'font:inherit;font-weight:700;color:#0E2A5C;background:#F2F8FF;border:3px solid #CFE7FC;border-radius:1.1rem}',
     '.candado__campo:focus{outline:3px solid #FF8FA8;outline-offset:2px;border-color:#7DB9F3}',
@@ -89,30 +95,32 @@
 
   var texto = {
     es: {
-      titulo: 'Esta cartica no se abre sola',
-      pie: 'No es que no te quiera, mi amor. Es que todavía no te lo has ganado todo.',
+      titulo: '¿Te ha mordido un perro? 🐕',
+      pie: 'Vos sabés cuál es la pregunta. Escribila completa y se abre.',
+      pista: '🐕 🦷 ❓  te ha m_____ un p____',
       ganado: 'lo que llevás ganado',
-      campo: 'mi nombre',
+      campo: 'escribí la pregunta completa',
       boton: 'Probá',
       nota: 'Todo se abre con su tiempo. Y todavía falta mucho por escribir.',
       estrena: 'Se encendió una más desde la última vez que viniste.',
-      error: 'Mmm. Esa no es. Y no te voy a dar pistas. \uD83D\uDC99',
+      error: 'Mmm. Esa no es. Acordate del perro. \uD83D\uDC15',
       premio: 'Abriste esta.\nNo todas.',
       idioma: 'English',
-      etiqueta: 'La llave es mi nombre'
+      etiqueta: 'La llave es la pregunta del perro'
     },
     en: {
-      titulo: 'This letter does not open on its own',
-      pie: 'It is not that I do not want you, my love. You have just not earned all of it yet.',
+      titulo: 'Has a dog bitten you? 🐕',
+      pie: 'You know the question. Type it out in Spanish, whole, and it opens.',
+      pista: '🐕 🦷 ❓  te ha m_____ un p____',
       ganado: 'what you have earned so far',
-      campo: 'my name',
+      campo: 'type the whole question',
       boton: 'Try',
       nota: 'Everything opens in its own time. And there is still so much left to write.',
       estrena: 'One more lit up since the last time you came.',
-      error: 'Mmm. Not that one. And I am not giving you hints. \uD83D\uDC99',
+      error: 'Mmm. Not that one. Remember the dog. \uD83D\uDC15',
       premio: 'You opened this one.\nNot all of them.',
       idioma: 'Español',
-      etiqueta: 'The key is my name'
+      etiqueta: 'The key is the dog question'
     }
   };
 
@@ -138,9 +146,10 @@
       '<div class="candado__icono" aria-hidden="true">🔒💙</div>' +
       '<h1 class="candado__titulo"></h1>' +
       '<p class="candado__pie"></p>' +
+      '<p class="candado__pista" aria-hidden="true"></p>' +
       '<p class="candado__ganado"></p>' +
       '<div class="candado__puntos" aria-hidden="true">' + puntos + '</div>' +
-      '<input class="candado__campo" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">' +
+      '<input class="candado__campo" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
       '<button class="candado__boton" type="submit"></button>' +
       '<p class="candado__error" role="alert" aria-live="polite"></p>' +
       '<p class="candado__estrena"></p>' +
@@ -152,6 +161,7 @@
     var forma  = capa.querySelector('form');
     var titulo = capa.querySelector('.candado__titulo');
     var pie    = capa.querySelector('.candado__pie');
+    var pista  = capa.querySelector('.candado__pista');
     var campo  = capa.querySelector('.candado__campo');
     var boton  = capa.querySelector('.candado__boton');
     var error  = capa.querySelector('.candado__error');
@@ -164,6 +174,7 @@
       var t = enIngles() ? texto.en : texto.es;
       titulo.textContent = t.titulo;
       pie.textContent = t.pie;
+      if (pista) pista.textContent = t.pista;
       campo.placeholder = t.campo;
       campo.setAttribute('aria-label', t.etiqueta);
       ganado.textContent = t.ganado;
@@ -185,7 +196,7 @@
 
     forma.addEventListener('submit', function(ev){
       ev.preventDefault();
-      if (limpiar(campo.value) === CLAVE){
+      if (CLAVES.indexOf(limpiar(campo.value)) !== -1){
         try { localStorage.setItem(LLAVE, HOY); } catch(e){}
         var bien = enIngles() ? texto.en : texto.es;
         forma.innerHTML = '<div class="candado__icono" aria-hidden="true">💙</div>' +
