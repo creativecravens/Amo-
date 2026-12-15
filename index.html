@@ -715,13 +715,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   border-bottom:2px solid var(--celeste);
   padding:.45rem .5rem;
 }
-.navi__col{max-width:34rem;margin:0 auto;display:flex;gap:.2rem;align-items:center}
+.navi__col{max-width:34rem;margin:0 auto;display:flex;gap:.2rem;align-items:center;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.navi__col::-webkit-scrollbar{display:none}
 .navi__link{
-  flex:1 1 0;text-align:center;text-decoration:none;border-radius:1rem;
-  padding:.4rem .12rem;font-weight:700;font-size:.74rem;line-height:1.1;
+  flex:1 0 auto;text-align:center;text-decoration:none;border-radius:1rem;
+  padding:.38rem .34rem;font-weight:700;font-size:.68rem;line-height:1.1;
   color:var(--tinta);white-space:nowrap;
 }
-.navi__link span{display:block;font-size:1rem;line-height:1.35}
+.navi__link span{display:block;font-size:.95rem;line-height:1.3}
 .navi__link[aria-current="page"]{background:var(--rey);color:#fff}
 .navi__link em{font-style:normal}
 
@@ -736,6 +737,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <a class="navi__link" href="cuenta.html"><span aria-hidden="true">🎄</span><em>El 24</em></a>
     <a class="navi__link" href="linea.html"><span aria-hidden="true">⏳</span><em>Línea</em></a>
     <a class="navi__link" href="cuento.html"><span aria-hidden="true">📖</span><em>Cuento</em></a>
+    <a class="navi__link" href="test.html"><span aria-hidden="true">💘</span><em>Test</em></a>
   </div>
 </nav>
 

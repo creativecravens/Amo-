@@ -44,10 +44,11 @@ html[lang="en"] [data-es]{display:none !important}
   background:rgba(7,26,61,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-bottom:2px solid #0E2A5C;padding:.4rem .45rem;
 }
-.navi__col{max-width:34rem;margin:0 auto;display:flex;gap:.2rem;align-items:center}
+.navi__col{max-width:34rem;margin:0 auto;display:flex;gap:.2rem;align-items:center;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.navi__col::-webkit-scrollbar{display:none}
 .navi__link{
-  flex:1 1 0;text-align:center;text-decoration:none;border-radius:.9rem;
-  padding:.38rem .12rem;font-size:.74rem;font-weight:600;line-height:1.1;
+  flex:1 0 auto;text-align:center;text-decoration:none;border-radius:.9rem;
+  padding:.38rem .34rem;font-size:.74rem;font-weight:600;line-height:1.1;
   color:var(--hoja-1);white-space:nowrap;
 }
 .navi__link span{display:block;font-size:1rem;line-height:1.35}
@@ -349,6 +350,7 @@ html[lang="en"] [data-es]{display:none !important}
     <a class="navi__link" href="cuenta.html"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
     <a class="navi__link" href="linea.html"><span aria-hidden="true">⏳</span><em data-es>Línea</em><em data-en>Timeline</em></a>
     <a class="navi__link" href="cuento.html" aria-current="page"><span aria-hidden="true">📖</span><em data-es>Cuento</em><em data-en>Story</em></a>
+    <a class="navi__link" href="test.html"><span aria-hidden="true">💘</span><em data-es>Test</em><em data-en>Test</em></a>
     <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
   </div>
 </nav>
