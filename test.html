@@ -80,46 +80,6 @@
 }
 .traduccion b{color:var(--celeste)}
 
-/* ---- el juego de sliders ---- */
-.juego{
-  margin-top:1.2rem;background:#fff;border-radius:1.6rem;padding:1.2rem 1rem;
-  box-shadow:0 12px 30px rgba(14,42,92,.12);
-}
-.marcador{text-align:center}
-.marcador svg{width:min(100%,10rem);height:auto;display:block;margin:0 auto}
-.marcador__num{font-size:2.3rem;font-weight:800;fill:var(--rey)}
-.marcador__frase{
-  margin-top:.7rem;font-size:1rem;font-weight:800;color:var(--rey);line-height:1.3;
-  min-height:2.6rem;text-wrap:balance;
-}
-.mandos{margin-top:1.3rem;display:grid;gap:1.1rem}
-.mando__t{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-weight:700;font-size:.9rem;color:var(--tinta)}
-.mando__v{font-weight:800;color:var(--rey);font-variant-numeric:tabular-nums;font-size:.9rem}
-input[type="range"]{
-  -webkit-appearance:none;appearance:none;width:100%;margin-top:.45rem;
-  height:1.5rem;background:transparent;cursor:pointer;
-}
-input[type="range"]::-webkit-slider-runnable-track{
-  height:.8rem;border-radius:1rem;
-  background:linear-gradient(90deg,var(--rubor) 0%,var(--cielo) 50%,var(--rey) 100%);
-}
-input[type="range"]::-moz-range-track{
-  height:.8rem;border-radius:1rem;
-  background:linear-gradient(90deg,var(--rubor) 0%,var(--cielo) 50%,var(--rey) 100%);
-}
-input[type="range"]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:1.75rem;height:1.75rem;margin-top:-.48rem;
-  border-radius:50%;background:#fff;border:4px solid var(--rey);box-shadow:0 3px 8px rgba(14,42,92,.3);
-}
-input[type="range"]::-moz-range-thumb{
-  width:1.6rem;height:1.6rem;border-radius:50%;background:#fff;
-  border:4px solid var(--rey);box-shadow:0 3px 8px rgba(14,42,92,.3);
-}
-.otravez{
-  display:block;margin:1.2rem auto 0;background:var(--celeste);color:var(--rey);
-  border-radius:1.2rem;padding:.65rem 1.3rem;font-weight:800;font-size:.9rem;
-}
-
 /* ---- conversaciones pendientes ---- */
 .charlas{margin-top:1.2rem;display:grid;gap:.7rem}
 .charla{background:#fff;border-radius:1.3rem;padding:1rem;box-shadow:0 8px 20px rgba(14,42,92,.08);border-left:5px solid var(--cielo)}
@@ -286,48 +246,6 @@ input[type="range"]::-moz-range-thumb{
       </p>
     </section>
 
-    <!-- ===== EL JUEGO ===== -->
-    <section class="seccion">
-      <h2 class="seccion__h"><span data-es>El test de hoy 🎚️</span><span data-en>Today's test 🎚️</span></h2>
-      <p class="seccion__p"><span data-es>Mueva las barritas y dígame cómo anda hoy. Esto sí que no es ciencia, es puro coqueteo.</span><span data-en>Move the sliders and tell me how you are today. This one is definitely not science, it is pure flirting.</span></p>
-
-      <div class="juego">
-        <div class="marcador">
-          <svg viewBox="0 0 100 100" role="img" aria-labelledby="marcador-txt">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#E7F0FB" stroke-width="11"/>
-            <circle id="aro-juego" cx="50" cy="50" r="42" fill="none" stroke="#1E50C0" stroke-width="11" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="264" stroke-dashoffset="66"/>
-            <text class="marcador__num" id="marcador-num" x="50" y="58" text-anchor="middle">75</text>
-          </svg>
-          <p class="marcador__frase" id="marcador-txt"></p>
-        </div>
-
-        <div class="mandos">
-          <div>
-            <p class="mando__t"><span><span data-es>¿Qué tanto me extraña hoy?</span><span data-en>How much do you miss me today?</span></span><span class="mando__v" data-salida="s1">80</span></p>
-            <input type="range" id="s1" min="0" max="100" value="80" aria-label="Qué tanto me extraña hoy">
-          </div>
-          <div>
-            <p class="mando__t"><span><span data-es>¿Cuántos mensajitos quiere hoy?</span><span data-en>How many messages do you want today?</span></span><span class="mando__v" data-salida="s2">70</span></p>
-            <input type="range" id="s2" min="0" max="100" value="70" aria-label="Cuántos mensajes quiere hoy">
-          </div>
-          <div>
-            <p class="mando__t"><span><span data-es>¿Qué tantas ganas de pasta trae?</span><span data-en>How badly do you want pasta?</span></span><span class="mando__v" data-salida="s3">60</span></p>
-            <input type="range" id="s3" min="0" max="100" value="60" aria-label="Qué tantas ganas de pasta trae">
-          </div>
-          <div>
-            <p class="mando__t"><span><span data-es>Si peleamos, ¿qué tan rápido quiere hablar?</span><span data-en>If we argue, how soon do you want to talk?</span></span><span class="mando__v" data-salida="s4">50</span></p>
-            <input type="range" id="s4" min="0" max="100" value="50" aria-label="Si peleamos qué tan rápido quiere hablar">
-          </div>
-          <div>
-            <p class="mando__t"><span><span data-es>¿Cuántos besos me debe?</span><span data-en>How many kisses do you owe me?</span></span><span class="mando__v" data-salida="s5">90</span></p>
-            <input type="range" id="s5" min="0" max="100" value="90" aria-label="Cuántos besos me debe">
-          </div>
-        </div>
-
-        <button class="otravez" type="button" id="otravez"><span data-es>Volver a empezar 🔄</span><span data-en>Start over 🔄</span></button>
-      </div>
-    </section>
-
     <!-- ===== LAS TRES CONVERSACIONES ===== -->
     <section class="seccion">
       <h2 class="seccion__h"><span data-es>Las tres conversaciones que nos faltan 🗣️</span><span data-en>The three conversations we still owe each other 🗣️</span></h2>
@@ -386,64 +304,6 @@ input[type="range"]::-moz-range-thumb{
   }
   setTimeout(llenar, 250);
 
-  /* ---- el juego ---- */
-  var ids = ["s1","s2","s3","s4","s5"];
-  var base = {s1:80, s2:70, s3:60, s4:50, s5:90};
-  var aro = document.getElementById("aro-juego");
-  var num = document.getElementById("marcador-num");
-  var txt = document.getElementById("marcador-txt");
-
-  var frases = {
-    es:[
-      {min:0,  t:"Hoy andamos secos, mi amor. Mándeme algo. 🙃"},
-      {min:30, t:"Vamos tibios. Se arregla con un audio. 🎙️"},
-      {min:50, t:"Vamos bien. Usted sabe lo que hace. 😌"},
-      {min:70, t:"Uy, esto va caliente. Me gusta. 🔥"},
-      {min:85, t:"Esto ya no es test, esto es declaración. 💙"},
-      {min:96, t:"Pare, pare. Ya me puso roja. 😳💋"}
-    ],
-    en:[
-      {min:0,  t:"We are a little dry today, my love. Send me something. 🙃"},
-      {min:30, t:"Lukewarm. A voice note would fix it. 🎙️"},
-      {min:50, t:"Going well. You know what you are doing. 😌"},
-      {min:70, t:"Oh, this is heating up. I like it. 🔥"},
-      {min:85, t:"This is not a test any more, this is a declaration. 💙"},
-      {min:96, t:"Stop, stop. You have me blushing. 😳💋"}
-    ]
-  };
-
-  function frase(p){
-    var lista = frases[en() ? "en" : "es"], salida = lista[0].t;
-    for (var i = 0; i < lista.length; i++) if (p >= lista[i].min) salida = lista[i].t;
-    return salida;
-  }
-
-  function recalcular(){
-    var suma = 0;
-    ids.forEach(function(id){
-      var v = parseInt(document.getElementById(id).value, 10);
-      suma += v;
-      var salida = document.querySelector('[data-salida="' + id + '"]');
-      if (salida) salida.textContent = v;
-    });
-    var p = Math.round(suma / ids.length);
-    num.textContent = p;
-    aro.style.strokeDashoffset = (VUELTA - VUELTA * p / 100).toFixed(1);
-    aro.setAttribute("stroke", p >= 70 ? "#1E50C0" : p >= 40 ? "#7DB9F3" : "#FF8FA8");
-    txt.textContent = frase(p);
-  }
-
-  ids.forEach(function(id){
-    document.getElementById(id).addEventListener("input", recalcular);
-  });
-
-  document.getElementById("otravez").addEventListener("click", function(){
-    ids.forEach(function(id){ document.getElementById(id).value = base[id]; });
-    recalcular();
-  });
-
-  document.addEventListener("idioma", recalcular);
-  recalcular();
 })();
 </script>
 </body>
