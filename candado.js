@@ -96,28 +96,28 @@
   var texto = {
     es: {
       titulo: '¿Te ha mordido un perro? 🐕',
-      pie: 'Vos sabés cuál es la pregunta. Escribila completa y se abre.',
+      pie: '',
       pista: '🐕 🦷 ❓  te ha m_____ un p____',
       ganado: 'lo que llevás ganado',
-      campo: 'escribí la pregunta completa',
-      boton: 'Probá',
-      nota: 'Todo se abre con su tiempo. Y todavía falta mucho por escribir.',
-      estrena: 'Se encendió una más desde la última vez que viniste.',
-      error: 'Mmm. Esa no es. Acordate del perro. \uD83D\uDC15',
+      campo: 'la pregunta completa',
+      boton: 'Abrir',
+      nota: '',
+      estrena: 'Se encendió una más. ✨',
+      error: 'Esa no es. 🐕',
       premio: 'Abriste esta.\nNo todas.',
       idioma: 'English',
       etiqueta: 'La llave es la pregunta del perro'
     },
     en: {
       titulo: 'Has a dog bitten you? 🐕',
-      pie: 'You know the question. Type it out in Spanish, whole, and it opens.',
+      pie: '',
       pista: '🐕 🦷 ❓  te ha m_____ un p____',
-      ganado: 'what you have earned so far',
-      campo: 'type the whole question',
-      boton: 'Try',
-      nota: 'Everything opens in its own time. And there is still so much left to write.',
-      estrena: 'One more lit up since the last time you came.',
-      error: 'Mmm. Not that one. Remember the dog. \uD83D\uDC15',
+      ganado: 'what you have earned',
+      campo: 'the whole question',
+      boton: 'Open',
+      nota: '',
+      estrena: 'One more lit up. ✨',
+      error: 'Not that one. 🐕',
       premio: 'You opened this one.\nNot all of them.',
       idioma: 'Español',
       etiqueta: 'The key is the dog question'
@@ -174,11 +174,13 @@
       var t = enIngles() ? texto.en : texto.es;
       titulo.textContent = t.titulo;
       pie.textContent = t.pie;
+      pie.style.display = t.pie ? '' : 'none';
       if (pista) pista.textContent = t.pista;
       campo.placeholder = t.campo;
       campo.setAttribute('aria-label', t.etiqueta);
       ganado.textContent = t.ganado;
       nota.textContent = t.nota;
+      nota.style.display = t.nota ? '' : 'none';
       brote.textContent = estrena ? t.estrena : '';
       boton.textContent = t.boton;
       cambio.textContent = t.idioma;
