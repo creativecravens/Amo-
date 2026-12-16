@@ -53,6 +53,10 @@ html[lang="en"] [data-es]{display:none !important}
 }
 .navi__link span{display:block;font-size:1rem;line-height:1.35}
 .navi__link[aria-current="page"]{background:var(--cielo);color:#071A3D;font-weight:700}
+.navi__link--nuevo{position:relative}
+.navi__link--nuevo::after{content:"";position:absolute;top:.22rem;right:.42rem;width:.46rem;height:.46rem;border-radius:50%;background:#E5262B;box-shadow:0 0 0 2px rgba(7,26,61,.95)}
+.navi__link--nuevo[aria-current="page"]::after{box-shadow:0 0 0 2px #7DB9F3}
+
 .navi__link em{font-style:normal}
 .idioma{
   flex:0 0 auto;background:#0E2A5C;color:var(--celeste);
@@ -346,7 +350,7 @@ html[lang="en"] [data-es]{display:none !important}
 <nav class="navi" aria-label="Secciones">
   <div class="navi__col">
     <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
-    <a class="navi__link" href="ququi.html"><span aria-hidden="true">🍫</span><em data-es>Choco QuQi</em><em data-en>Choco QuQi</em></a>
+    <a class="navi__link navi__link--nuevo" href="ququi.html"><span aria-hidden="true">🍫</span><em data-es>Choco QuQi</em><em data-en>Choco QuQi</em></a>
     <a class="navi__link" href="cuenta.html"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
     <a class="navi__link" href="linea.html"><span aria-hidden="true">⏳</span><em data-es>Línea</em><em data-en>Timeline</em></a>
     <a class="navi__link" href="cuento.html" aria-current="page"><span aria-hidden="true">📖</span><em data-es>Cuento</em><em data-en>Story</em></a>

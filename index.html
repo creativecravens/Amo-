@@ -724,6 +724,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .navi__link span{display:block;font-size:.95rem;line-height:1.3}
 .navi__link[aria-current="page"]{background:var(--rey);color:#fff}
+.navi__link--nuevo{position:relative}
+.navi__link--nuevo::after{content:"";position:absolute;top:.22rem;right:.42rem;width:.46rem;height:.46rem;border-radius:50%;background:#E5262B;box-shadow:0 0 0 2px rgba(242,248,255,.95)}
+.navi__link--nuevo[aria-current="page"]::after{box-shadow:0 0 0 2px #1E50C0}
+
 .navi__link em{font-style:normal}
 
 </style>
@@ -733,7 +737,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <nav class="navi" aria-label="Secciones">
   <div class="navi__col">
     <a class="navi__link" href="index.html" aria-current="page"><span aria-hidden="true">💌</span><em>Cartica</em></a>
-    <a class="navi__link" href="ququi.html"><span aria-hidden="true">🍫</span><em>Choco QuQi</em></a>
+    <a class="navi__link navi__link--nuevo" href="ququi.html"><span aria-hidden="true">🍫</span><em>Choco QuQi</em></a>
     <a class="navi__link" href="cuenta.html"><span aria-hidden="true">🎄</span><em>El 24</em></a>
     <a class="navi__link" href="linea.html"><span aria-hidden="true">⏳</span><em>Línea</em></a>
     <a class="navi__link" href="cuento.html"><span aria-hidden="true">📖</span><em>Cuento</em></a>
@@ -748,7 +752,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h1 class="portada__nombre">Roberto Daniel</h1>
     <svg class="portada__raya" viewBox="0 0 320 22" fill="none" aria-hidden="true"><path d="M4 13c28-9 52 7 80 0s50-10 78-2 54 8 80 1 48-7 74 1" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
     <p class="portada__firma">de su Carito, en todos los tonos de azul 💙</p>
-    <p class="portada__nuevo">Lo que tenga la etiqueta <span class="nuevo">nuevo</span> es lo último que le agregué. 👀</p>
+    <p class="portada__nuevo">Lo nuevo es la pestaña <span class="nuevo">Choco QuQi</span> 🍫 Ábrala. 👀</p>
   </div>
   <p class="portada__pista">Deslice despacito 👇</p>
   <svg class="olas" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
@@ -1121,7 +1125,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     <section class="bloque">
       <h2 class="titulo">Nuestros arbolitos familiares 🌳</h2>
-      <p class="parrafo">Para llevar el registro y no enredarnos en la primera fiesta familiar. 😅 Debajo de cada nombre va el cumpleaños, los que ya sabemos. <span class="nuevo">nuevo</span></p>
+      <p class="parrafo">Para llevar el registro y no enredarnos en la primera fiesta familiar. 😅 Debajo de cada nombre va el cumpleaños, los que ya sabemos.</p>
 
       <div class="pestanas" role="tablist" aria-label="Elegir familia">
         <button class="pestana" type="button" role="tab" id="tab-caro" aria-controls="panel-caro" aria-selected="true">Familia de Carito</button>
@@ -1218,9 +1222,9 @@ button{font:inherit;color:inherit;cursor:pointer}
           </div>
         </div>
         <ul class="ramitas">
-          <li><span>🎂</span><span><b>Isaac</b> cumple el 26 de noviembre, 10 días después de Roberto. <span class="nuevo">nuevo</span></span></li>
-          <li><span>💐</span><span><b>Guiselle,</b> la mamá de Roberto, cumple el 15 de agosto: el día de la madre. <span class="nuevo">nuevo</span></span></li>
-          <li><span>👵</span><span><b>Doña Ana,</b> la abuela mamá de Roberto, cumple el 11 de diciembre. Ella es la que lo crió y para él es su mamá. <span class="nuevo">nuevo</span></span></li>
+          <li><span>🎂</span><span><b>Isaac</b> cumple el 26 de noviembre, 10 días después de Roberto.</span></li>
+          <li><span>💐</span><span><b>Guiselle,</b> la mamá de Roberto, cumple el 15 de agosto: el día de la madre.</span></li>
+          <li><span>👵</span><span><b>Doña Ana,</b> la abuela mamá de Roberto, cumple el 11 de diciembre. Ella es la que lo crió y para él es su mamá.</span></li>
           <li><span>🚪</span><span><b>Papá</b> no vive en la casa, pero aun así llega, jaja.</span></li>
           <li><span>🏡</span><span><b>Tía Roxana y Andrea</b> viven juntas.</span></li>
         </ul>
@@ -1228,7 +1232,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     </section>
 
     <section class="bloque">
-      <h2 class="titulo">TQM 💙<span class="nuevo">nuevo</span></h2>
+      <h2 class="titulo">TQM 💙</h2>
 
       <p class="parrafo">Roberto, quiero que esto le quede clarito: <b>ya no está solo.</b> Ya no más. Ahora me tiene a mí. Un poquito lejos, sí, pero aquí estoy. 💙</p>
 
@@ -1238,7 +1242,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
       <p class="parrafo">Lo más duro es manejar el extrañarlo y la soledad de no tenerlo aquí junto a mí. Pero eso lo vamos viendo juntos, de a poquitos. 💙</p>
 
-      <h3 class="titulo titulo--chico">Expresión 🌊<span class="nuevo">nuevo</span></h3>
+      <h3 class="titulo titulo--chico">Expresión 🌊</h3>
       <p class="parrafo">Aquí no se corta nada a seco. Dejemos que la situación fluya, hasta que usted diga «ya no más».</p>
       <ul class="ramitas">
         <li><span>🚦</span><span><b>No hay que frenar el amor.</b> Si sale, que salga.</span></li>

@@ -65,3 +65,7 @@ a{color:inherit}
 /* idioma: oculta el idioma que no toca sin pisar el display propio del elemento */
 html:not([lang="en"]) [data-en],
 html[lang="en"] [data-es]{display:none !important}
+
+.navi__link--nuevo{position:relative}
+.navi__link--nuevo::after{content:"";position:absolute;top:.22rem;right:.42rem;width:.46rem;height:.46rem;border-radius:50%;background:#E5262B;box-shadow:0 0 0 2px rgba(242,248,255,.95)}
+.navi__link--nuevo[aria-current="page"]::after{box-shadow:0 0 0 2px #1E50C0}
