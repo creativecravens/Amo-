@@ -69,3 +69,10 @@ html[lang="en"] [data-es]{display:none !important}
 .navi__link--nuevo{position:relative}
 .navi__link--nuevo::after{content:"";position:absolute;top:.22rem;right:.42rem;width:.46rem;height:.46rem;border-radius:50%;background:#E5262B;box-shadow:0 0 0 2px rgba(242,248,255,.95)}
 .navi__link--nuevo[aria-current="page"]::after{box-shadow:0 0 0 2px #1E50C0}
+
+/* etiqueta de lo recién agregado */
+.nuevo{
+  display:inline-block;margin-left:.4rem;vertical-align:middle;
+  padding:.16rem .5rem;border-radius:1rem;background:#E5262B;color:#fff;
+  font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+}
