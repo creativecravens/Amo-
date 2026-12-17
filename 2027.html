@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F8FF">
+<script src="candado.js"></script>
+<title>2027: nos vemos cada mes ✈️</title>
+<link rel="stylesheet" href="comun.css">
+<script src="comun.js"></script>
+<style>
+.cabeza{text-align:center;margin-bottom:1.4rem}
+.cabeza h1{font-size:clamp(3.2rem,16vw,5rem);font-weight:800;color:var(--rey);line-height:.9;letter-spacing:-.02em}
+.cabeza .sub{margin-top:.5rem;font-size:clamp(1.1rem,5vw,1.4rem);font-weight:800;color:var(--tinta);text-wrap:balance}
+.cuenta{
+  margin:1rem auto 0;display:inline-block;background:var(--rey);color:#fff;
+  border-radius:1.2rem;padding:.65rem 1.1rem;font-weight:800;font-size:.95rem;line-height:1.3;
+}
+.donde{margin-top:.6rem;font-size:.85rem;color:var(--mar);font-weight:600}
+
+/* ---- lo más importante ---- */
+.grandes{display:grid;gap:.8rem;margin:2rem 0 0}
+.grande{
+  position:relative;border-radius:1.5rem;padding:1.1rem 1.1rem 1.2rem;
+  background:linear-gradient(160deg,#1E50C0,#123C96);color:#fff;
+  box-shadow:0 14px 32px rgba(14,42,92,.25);
+}
+.grande--rosa{background:linear-gradient(160deg,#FF8FA8,#E35C7E)}
+.grande__q{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.grande__t{margin-top:.3rem;font-size:clamp(1.3rem,6vw,1.7rem);font-weight:800;line-height:1.15;text-wrap:balance}
+.grande__f{
+  margin-top:.6rem;display:inline-block;background:rgba(255,255,255,.22);
+  border-radius:.8rem;padding:.25rem .7rem;font-weight:800;font-size:.9rem;
+}
+.grande__p{margin-top:.7rem;line-height:1.45;font-size:.92rem}
+.grande__p b{color:#fff}
+
+/* ---- la rejilla del año ---- */
+.rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:1.2rem}
+@media (min-width:34rem){.rejilla{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:52rem){.rejilla{grid-template-columns:repeat(6,1fr)}}
+.mes{
+  display:flex;flex-direction:column;justify-content:space-between;gap:.4rem;
+  min-height:5.2rem;padding:.55rem .55rem .6rem;border-radius:.8rem;
+  text-decoration:none;border:2px solid transparent;
+}
+.mes__n{font-size:1.1rem;font-weight:800;line-height:1}
+.mes__q{font-size:.72rem;font-weight:700;line-height:1.15}
+.mes--listo{background:var(--rey);color:#fff}
+.mes--idea{border:2px dashed var(--rubor);background:#FFF4F7;color:#B4335A}
+.mes--idea .mes__n{color:#C2365A}
+.mes--estrella{background:linear-gradient(160deg,#FFB3C6,#FF8FA8);color:#5B1526;border:2px solid #E35C7E}
+.mes--estrella .mes__n{color:#5B1526}
+.leyenda{display:flex;flex-wrap:wrap;gap:.4rem .9rem;list-style:none;padding:0;margin-top:.8rem;font-size:.8rem;color:var(--mar);font-weight:600}
+.leyenda li{display:flex;align-items:center;gap:.35rem}
+.mu{width:1.1rem;height:.85rem;border-radius:.25rem;flex:none}
+.mu--listo{background:var(--rey)}
+.mu--idea{border:2px dashed var(--rubor);background:#FFF4F7}
+.mu--estrella{background:#FF8FA8;border:2px solid #E35C7E}
+
+/* ---- secciones ---- */
+.seccion{margin-top:2.6rem}
+.seccion__h{font-size:1.35rem;font-weight:800;color:var(--rey);line-height:1.2;text-wrap:balance}
+.seccion__p{margin-top:.4rem;color:var(--mar);font-weight:600;font-size:.92rem;line-height:1.45}
+
+/* ---- los meses ---- */
+.tira{margin-top:1.2rem;padding-left:1.3rem;border-left:4px solid var(--celeste)}
+.bloque{position:relative;margin-bottom:1.6rem;scroll-margin-top:4.5rem}
+.bloque::before{
+  content:"";position:absolute;left:-1.72rem;top:.35rem;width:.85rem;height:.85rem;
+  border-radius:50%;background:var(--rey);border:3px solid var(--espuma);
+}
+.bloque--idea::before{background:#fff;border-color:var(--rubor)}
+.bloque--estrella::before{background:var(--rubor);border-color:var(--espuma);box-shadow:0 0 0 3px rgba(255,143,168,.4)}
+.bloque__h{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.bloque__h h3{font-size:1.45rem;font-weight:800;color:var(--tinta);line-height:1}
+.sello{font-size:.68rem;font-weight:800;padding:.18rem .55rem;border-radius:1rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.sello--listo{background:var(--rey);color:#fff}
+.sello--idea{border:2px dashed var(--rubor);color:#C2365A}
+.sello--estrella{background:var(--rubor);color:#5B1526}
+
+/* ---- tiquete ---- */
+.tiquete{
+  margin-top:.7rem;background:#fff;border:2px solid var(--celeste);
+  border-radius:.4rem 1.2rem 1.2rem .4rem;padding:.9rem 1rem 1rem;
+  box-shadow:5px 5px 0 var(--celeste);
+}
+.tiquete__h{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;flex-wrap:wrap}
+.tiquete__h h4{font-size:1.05rem;font-weight:800;color:var(--rey);line-height:1.2}
+.tiquete__d{margin-top:.2rem;font-size:.85rem;font-weight:700;color:var(--tinta)}
+.codigo{font-size:.66rem;color:var(--mar);font-weight:700;text-align:right;line-height:1.2}
+.codigo b{display:block;margin-top:.15rem;font-size:.95rem;letter-spacing:.12em;color:var(--rey);border:2px dashed var(--cielo);border-radius:.4rem;padding:.05rem .4rem}
+.vuelo{margin-top:.7rem;padding-top:.7rem;border-top:2px dashed var(--celeste)}
+.vuelo__d{font-size:.78rem;font-weight:800;color:var(--mar);text-transform:uppercase;letter-spacing:.05em}
+.ruta{display:flex;align-items:flex-end;gap:.5rem;margin-top:.25rem}
+.pt{display:flex;flex-direction:column;line-height:1.05}
+.pt small{font-size:.7rem;font-weight:800;color:var(--mar)}
+.pt b{font-size:1.15rem;font-weight:800;color:var(--tinta);white-space:nowrap}
+.pt--fin{align-items:flex-end}
+.ala{flex:1;min-width:1rem;height:2px;background:var(--cielo);position:relative;margin-bottom:.5rem}
+.ala::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--cielo);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.datos{display:flex;flex-wrap:wrap;gap:.1rem .9rem;margin-top:.35rem;font-size:.82rem}
+.datos span{display:flex;gap:.3rem}
+.datos i{font-style:normal;color:var(--mar)}
+.datos b{color:var(--tinta)}
+.revisar{
+  margin-top:.8rem;background:#EFF6FF;border-left:4px solid var(--mar);
+  border-radius:0 .7rem .7rem 0;padding:.55rem .7rem;font-size:.84rem;line-height:1.45;color:#3A4C70;
+}
+.revisar b{color:var(--rey)}
+
+/* ---- idea ---- */
+.plan{margin-top:.7rem;border:2px dashed var(--rubor);border-radius:1.1rem;padding:.9rem 1rem 1rem;background:#FFF9FB}
+.plan__t{font-size:1.15rem;font-weight:800;color:#C2365A;line-height:1.2;text-wrap:balance}
+.plan__f{margin-top:.4rem;font-size:.9rem;font-weight:800;color:var(--tinta)}
+.plan__p{margin-top:.4rem;font-size:.86rem;line-height:1.45;color:var(--tinta)}
+.dos{display:grid;gap:.5rem;margin-top:.7rem}
+@media (min-width:30rem){.dos{grid-template-columns:1fr 1fr}}
+.dos div{border-top:2px solid var(--celeste);padding-top:.35rem;font-size:.8rem;line-height:1.35;color:var(--tinta)}
+.dos b{display:block;color:var(--rey);font-size:.85rem}
+.planb{margin-top:.6rem;font-size:.82rem;color:var(--mar);font-weight:600}
+.planb b{color:var(--tinta)}
+
+/* ---- lugares y precios ---- */
+.lugares{display:grid;gap:1rem;margin-top:1.1rem;list-style:none;padding:0}
+.lugar{display:grid;grid-template-columns:1.7rem 1fr;column-gap:.7rem}
+.lugar__n{width:1.7rem;height:1.7rem;border-radius:50%;background:var(--rubor);color:#5B1526;font-weight:800;font-size:.9rem;display:grid;place-items:center}
+.lugar h3{font-size:1.1rem;font-weight:800;color:var(--rey);line-height:1.2}
+.lugar__p{margin-top:.2rem;font-size:.84rem;color:var(--mar);line-height:1.4}
+.barra2{position:relative;height:.75rem;background:#E7F0FB;border-radius:1rem;margin-top:.55rem}
+.barra2 i{position:absolute;top:0;bottom:0;border-radius:1rem;background:linear-gradient(90deg,var(--cielo),var(--rey))}
+.eje{display:flex;justify-content:space-between;font-size:.68rem;color:var(--mar);margin-top:.2rem;font-weight:600}
+.juntos{margin-top:.35rem;font-weight:800;font-size:.88rem;color:var(--tinta)}
+.cadauno{margin-top:.2rem;font-size:.78rem;color:var(--mar);line-height:1.4}
+.cadauno b{color:var(--rey)}
+
+/* ---- reglas ---- */
+.reglas{display:grid;gap:.9rem;margin-top:1.1rem;list-style:none;padding:0}
+.reglas li{border-top:3px solid var(--rey);padding-top:.5rem;font-size:.86rem;line-height:1.45;color:var(--tinta)}
+.reglas b{display:block;font-size:.95rem;color:var(--rey);margin-bottom:.15rem}
+.pie{
+  margin-top:1.6rem;background:#fff;border:1px solid #C9D9EE;border-left:4px solid var(--cielo);
+  border-radius:.55rem;padding:.9rem 1rem;font-size:.76rem;line-height:1.6;color:#54688C;
+}
+.pie b{display:block;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mar);margin-bottom:.35rem}
+.pie p + p{margin-top:.5rem}
+</style>
+</head>
+<body>
+
+<nav class="navi" aria-label="Secciones">
+  <div class="navi__col">
+    <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
+    <a class="navi__link navi__link--nuevo" href="ququi.html"><span aria-hidden="true">🍫</span><em data-es>Choco QuQi</em><em data-en>Choco QuQi</em></a>
+    <a class="navi__link" href="cuenta.html"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
+    <a class="navi__link" href="linea.html"><span aria-hidden="true">⏳</span><em data-es>Línea</em><em data-en>Timeline</em></a>
+    <a class="navi__link" href="cuento.html"><span aria-hidden="true">📖</span><em data-es>Cuento</em><em data-en>Story</em></a>
+    <a class="navi__link" href="test.html"><span aria-hidden="true">💘</span><em data-es>Test</em><em data-en>Test</em></a>
+    <a class="navi__link" href="2027.html" aria-current="page"><span aria-hidden="true">✈️</span><em>2027</em></a>
+    <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
+  </div>
+</nav>
+
+<main class="hoja">
+  <div class="col">
+
+    <header class="cabeza">
+      <h1>2027</h1>
+      <p class="sub"><span data-es>Nos vemos cada mes.</span><span data-en>We see each other every month.</span></p>
+      <p class="cuenta" id="cuenta"></p>
+      <p class="donde"><span data-es>Carito en Dallas. Roberto en San José.</span><span data-en>Carito in Dallas. Roberto in San José.</span></p>
+    </header>
+
+    <!-- ===== LO MÁS IMPORTANTE ===== -->
+    <section class="grandes">
+      <article class="grande">
+        <p class="grande__q"><span data-es>Lo más importante del año</span><span data-en>The biggest day of the year</span></p>
+        <p class="grande__t"><span data-es>El bautizo de baby Mía ⛪</span><span data-en>Baby Mía's baptism ⛪</span></p>
+        <p class="grande__f"><span data-es>Sábado 30 de enero</span><span data-en>Saturday, January 30</span></p>
+        <p class="grande__p"><span data-es>Carito es la <b>madrina</b>. Es en Costa Rica, y cae justo dentro del viaje del 28 al 31 de enero, que ya está comprado. No hay que mover nada. 💙</span><span data-en>Carito is the <b>godmother</b>. It is in Costa Rica, and it falls inside the January 28 to 31 trip, which is already booked. Nothing to move. 💙</span></p>
+      </article>
+      <article class="grande grande--rosa">
+        <p class="grande__q"><span data-es>El viaje grande</span><span data-en>The big trip</span></p>
+        <p class="grande__t"><span data-es>Los dos cumpleaños, en Costa Rica 🎂</span><span data-en>Both birthdays, in Costa Rica 🎂</span></p>
+        <p class="grande__f"><span data-es>12 al 22 de noviembre</span><span data-en>November 12 to 22</span></p>
+        <p class="grande__p"><span data-es>Diez noches. El <b>16</b> cumple Roberto y el <b>21</b> cumple Carito, los dos en el mismo viaje. 🎉</span><span data-en>Ten nights. Roberto's birthday on the <b>16th</b>, Carito's on the <b>21st</b>, both on the same trip. 🎉</span></p>
+      </article>
+    </section>
+
+    <!-- ===== EL AÑO ===== -->
+    <section class="seccion">
+      <h2 class="seccion__h"><span data-es>El año entero 📅</span><span data-en>The whole year 📅</span></h2>
+      <nav class="rejilla" aria-label="2027">
+        <a class="mes mes--listo" href="#m-ene"><span class="mes__n">Ene</span><span class="mes__q"><span data-es>Bautizo + 2 viajes</span><span data-en>Baptism + 2 trips</span></span></a>
+        <a class="mes mes--idea" href="#m-feb"><span class="mes__n">Feb</span><span class="mes__q">Cancún</span></a>
+        <a class="mes mes--idea" href="#m-mar"><span class="mes__n">Mar</span><span class="mes__q">Cd. de México</span></a>
+        <a class="mes mes--idea" href="#m-abr"><span class="mes__n">Abr</span><span class="mes__q">Playa del Carmen</span></a>
+        <a class="mes mes--listo" href="#m-may"><span class="mes__n">May</span><span class="mes__q"><span data-es>27 may a 1 jun</span><span data-en>May 27 to Jun 1</span></span></a>
+        <a class="mes mes--idea" href="#m-jun"><span class="mes__n">Jun</span><span class="mes__q">Cd. de México</span></a>
+        <a class="mes mes--idea" href="#m-jul"><span class="mes__n">Jul</span><span class="mes__q">El Salvador</span></a>
+        <a class="mes mes--idea" href="#m-ago"><span class="mes__n">Ago</span><span class="mes__q">Cd. de México</span></a>
+        <a class="mes mes--listo" href="#m-set"><span class="mes__n">Set</span><span class="mes__q"><span data-es>3 a 7 set</span><span data-en>Sep 3 to 7</span></span></a>
+        <a class="mes mes--idea" href="#m-oct"><span class="mes__n">Oct</span><span class="mes__q"><span data-es>Día de Muertos</span><span data-en>Day of the Dead</span></span></a>
+        <a class="mes mes--estrella" href="#m-nov"><span class="mes__n">Nov ⭐</span><span class="mes__q"><span data-es>Los dos cumpleaños</span><span data-en>Both birthdays</span></span></a>
+        <a class="mes mes--idea" href="#m-dic"><span class="mes__n">Dic</span><span class="mes__q">Tulum</span></a>
+      </nav>
+      <ul class="leyenda">
+        <li><i class="mu mu--listo"></i><span data-es>Comprado</span><span data-en>Booked</span></li>
+        <li><i class="mu mu--idea"></i><span data-es>Idea</span><span data-en>Idea</span></li>
+        <li><i class="mu mu--estrella"></i><span data-es>El viaje grande</span><span data-en>The big one</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== MES A MES ===== -->
+    <section class="seccion">
+      <h2 class="seccion__h"><span data-es>Mes a mes ✈️</span><span data-en>Month by month ✈️</span></h2>
+      <p class="seccion__p"><span data-es>Cada hora es la del aeropuerto de ese lugar.</span><span data-en>Every time is local to its airport.</span></p>
+      <div class="tira">
+
+      <article class="bloque bloque--listo" id="m-dic26">
+        <header class="bloque__h"><h3><span data-es>Diciembre 2026</span><span data-en>December 2026</span></h3><span class="sello sello--listo"><span data-es>Comprado</span><span data-en>Booked</span></span></header>
+        <section class="tiquete">
+          <div class="tiquete__h">
+            <div><h4><span data-es>Navidad en Costa Rica</span><span data-en>Christmas in Costa Rica</span></h4><p class="tiquete__d"><span data-es>jue 24 a dom 27 dic. 3 noches.</span><span data-en>Thu Dec 24 to Sun Dec 27. 3 nights.</span></p></div>
+            <p class="codigo"><span data-es>Reserva</span><span data-en>Code</span><b>OIXMFV</b></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>jue 24 dic</span><span data-en>Thu Dec 24</span></p>
+            <div class="ruta"><span class="pt"><small>DFW</small><b>6:55 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>SJO</small><b>11:01 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 395</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>12F</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>ninguna</span><span data-en>none</span></b></span></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>dom 27 dic</span><span data-en>Sun Dec 27</span></p>
+            <div class="ruta"><span class="pt"><small>SJO</small><b>3:08 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>DFW</small><b>7:50 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 1080</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>19F</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>ninguna</span><span data-en>none</span></b></span></p>
+          </div>
+          <p class="revisar"><span data-es><b>Revisar:</b> no aparece maleta facturada en ninguno de los dos vuelos.</span><span data-en><b>Check:</b> no checked bag listed on either flight.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--estrella" id="m-ene">
+        <header class="bloque__h"><h3><span data-es>Enero</span><span data-en>January</span></h3><span class="sello sello--estrella"><span data-es>Bautizo + 2 viajes</span><span data-en>Baptism + 2 trips</span></span></header>
+        <section class="tiquete">
+          <div class="tiquete__h">
+            <div><h4><span data-es>Año Nuevo en Costa Rica</span><span data-en>New Year in Costa Rica</span></h4><p class="tiquete__d"><span data-es>jue 31 dic a dom 3 ene. 3 noches.</span><span data-en>Thu Dec 31 to Sun Jan 3. 3 nights.</span></p></div>
+            <p class="codigo"><span data-es>Reserva</span><span data-en>Code</span><b>FPKMHK</b></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>jue 31 dic</span><span data-en>Thu Dec 31</span></p>
+            <div class="ruta"><span class="pt"><small>DFW</small><b>6:55 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>SJO</small><b>11:01 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 395</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>10F</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>1</span><span data-en>1</span></b></span></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>dom 3 ene</span><span data-en>Sun Jan 3</span></p>
+            <div class="ruta"><span class="pt"><small>SJO</small><b>3:08 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>DFW</small><b>7:50 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 1080</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>21A</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>1</span><span data-en>1</span></b></span></p>
+          </div>
+          <p class="revisar"><span data-es><b>Ojo:</b> aterriza 11:01 PM del 31, 59 minutos antes de medianoche. Coordinen quién la recoge.</span><span data-en><b>Heads up:</b> lands 11:01 PM on the 31st, 59 minutes before midnight. Sort out the pickup.</span></p>
+        </section>
+        <section class="tiquete">
+          <div class="tiquete__h">
+            <div><h4><span data-es>El bautizo de Mía</span><span data-en>Mía's baptism</span></h4><p class="tiquete__d"><span data-es>jue 28 a dom 31 ene. 3 noches.</span><span data-en>Thu Jan 28 to Sun Jan 31. 3 nights.</span></p></div>
+            <p class="codigo"><span data-es>Reserva</span><span data-en>Code</span><b>DOVIYI</b></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>jue 28 ene</span><span data-en>Thu Jan 28</span></p>
+            <div class="ruta"><span class="pt"><small>DFW</small><b>3:50 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>SJO</small><b>7:54 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 395</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>11A</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>1</span><span data-en>1</span></b></span></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>dom 31 ene</span><span data-en>Sun Jan 31</span></p>
+            <div class="ruta"><span class="pt"><small>SJO</small><b>3:00 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>DFW</small><b>7:45 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 1080</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b><span data-es>ver en la app</span><span data-en>see the app</span></b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>ver en la app</span><span data-en>see the app</span></b></span></p>
+          </div>
+          <p class="revisar"><span data-es><b>El sábado 30 es el bautizo.</b> Carito es la madrina. El vuelo sale a las 3:50 PM, tres horas antes que los de diciembre. El asiento y la maleta del regreso no se veían en la captura.</span><span data-en><b>Saturday the 30th is the baptism.</b> Carito is the godmother. This flight leaves 3:50 PM, three hours earlier than the December ones. The return seat and bag were hidden in the screenshot.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--idea" id="m-feb">
+        <header class="bloque__h"><h3><span data-es>Febrero</span><span data-en>February</span></h3><span class="sello sello--idea"><span data-es>Idea</span><span data-en>Idea</span></span></header>
+        <section class="plan">
+          <p class="plan__t"><span data-es>Cancún e Isla Mujeres para San Valentín</span><span data-en>Cancún and Isla Mujeres for Valentine's</span></p>
+          <p class="plan__f"><span data-es>vie 12 a lun 15 de febrero</span><span data-en>Fri Feb 12 to Mon Feb 15</span></p>
+          <p class="plan__p"><span data-es>San Valentín cae domingo y el lunes es feriado en EE. UU. Febrero suele ser el mes más barato a Cancún. Isla Mujeres: 20 minutos en ferry.</span><span data-en>Valentine's falls on Sunday and Monday is a US holiday. February is usually the cheapest month to Cancún. Isla Mujeres is a 20-minute ferry.</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a Cancún, 2 h 50 sin escalas. $345 a $620.</span><span data-en>Dallas to Cancún, 2 h 50 nonstop. $345 to $620.</span></div>
+            <div><b>Roberto</b><span data-es>San José a Cancún, 2 h 15 sin escalas. $200 a $320.</span><span data-en>San José to Cancún, 2 h 15 nonstop. $200 to $320.</span></div>
+          </div>
+          <p class="planb"><span data-es><b>Plan B:</b> Cd. de México, más barato sumando los dos tiquetes.</span><span data-en><b>Plan B:</b> Mexico City, cheaper for the two tickets together.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--idea" id="m-mar">
+        <header class="bloque__h"><h3><span data-es>Marzo</span><span data-en>March</span></h3><span class="sello sello--idea"><span data-es>Idea</span><span data-en>Idea</span></span></header>
+        <section class="plan">
+          <p class="plan__t"><span data-es>Cd. de México bajo las jacarandas</span><span data-en>Mexico City under the jacarandas</span></p>
+          <p class="plan__f"><span data-es>vie 5 a dom 7 de marzo</span><span data-en>Fri Mar 5 to Sun Mar 7</span></p>
+          <p class="plan__p"><span data-es>En marzo las jacarandas pintan avenidas enteras de morado. Es el par de tiquetes más barato del año.</span><span data-en>In March the jacarandas turn whole avenues purple. It is the cheapest pair of tickets of the year.</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a Cd. de México, 2 h 40 sin escalas. $225 a $330.</span><span data-en>Dallas to Mexico City, 2 h 40 nonstop. $225 to $330.</span></div>
+            <div><b>Roberto</b><span data-es>San José a Cd. de México, 3 h sin escalas. $180 a $280.</span><span data-en>San José to Mexico City, 3 h nonstop. $180 to $280.</span></div>
+          </div>
+          <p class="planb"><span data-es><b>Plan B:</b> Semana Santa, 25 al 28. Feriado en Costa Rica, pero todo carísimo.</span><span data-en><b>Plan B:</b> Holy Week, 25 to 28. A holiday in Costa Rica, but fares peak.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--idea" id="m-abr">
+        <header class="bloque__h"><h3><span data-es>Abril</span><span data-en>April</span></h3><span class="sello sello--idea"><span data-es>Idea</span><span data-en>Idea</span></span></header>
+        <section class="plan">
+          <p class="plan__t"><span data-es>Playa del Carmen después de Semana Santa</span><span data-en>Playa del Carmen after Easter</span></p>
+          <p class="plan__f"><span data-es>vie 9 a dom 11 de abril</span><span data-en>Fri Apr 9 to Sun Apr 11</span></p>
+          <p class="plan__p"><span data-es>La Pascua fue el 28 de marzo, así que ya no hay gentío. Abril es de los meses más baratos a Cancún.</span><span data-en>Easter was March 28, so the crowds are gone. April is one of the cheapest months to Cancún.</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a Cancún, 2 h 50 sin escalas. $345 a $620.</span><span data-en>Dallas to Cancún, 2 h 50 nonstop. $345 to $620.</span></div>
+            <div><b>Roberto</b><span data-es>San José a Cancún, 2 h 15 sin escalas. $200 a $320.</span><span data-en>San José to Cancún, 2 h 15 nonstop. $200 to $320.</span></div>
+          </div>
+          <p class="planb"><span data-es><b>Plan B:</b> el fin de semana siguiente, 16 al 18.</span><span data-en><b>Plan B:</b> the weekend after, 16 to 18.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--listo" id="m-may">
+        <header class="bloque__h"><h3><span data-es>Mayo</span><span data-en>May</span></h3><span class="sello sello--listo"><span data-es>Comprado</span><span data-en>Booked</span></span></header>
+        <section class="tiquete">
+          <div class="tiquete__h">
+            <div><h4><span data-es>Cinco noches con el feriado</span><span data-en>Five nights over the long weekend</span></h4><p class="tiquete__d"><span data-es>jue 27 may a mar 1 jun. 5 noches.</span><span data-en>Thu May 27 to Tue Jun 1. 5 nights.</span></p></div>
+            <p class="codigo"><span data-es>Reserva</span><span data-en>Code</span><b>ULSHLD</b></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>jue 27 may</span><span data-en>Thu May 27</span></p>
+            <div class="ruta"><span class="pt"><small>DFW</small><b>7:26 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>SJO</small><b>10:40 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 2731</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>10F</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>1</span><span data-en>1</span></b></span></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>mar 1 jun</span><span data-en>Tue Jun 1</span></p>
+            <div class="ruta"><span class="pt"><small>SJO</small><b>2:08 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>DFW</small><b>7:50 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 476</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>10F</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>ninguna</span><span data-en>none</span></b></span></p>
+          </div>
+          <p class="revisar"><span data-es><b>Revisar:</b> no aparece maleta en el regreso. De marzo a noviembre Costa Rica va una hora detrás de Dallas.</span><span data-en><b>Check:</b> no bag listed on the return. From March to November Costa Rica is an hour behind Dallas.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--idea" id="m-jun">
+        <header class="bloque__h"><h3><span data-es>Junio</span><span data-en>June</span></h3><span class="sello sello--idea"><span data-es>Ya tiene 1 día</span><span data-en>Has 1 day</span></span></header>
+        <p class="plan__p" style="margin:0 0 .3rem"><span data-es>El viaje de mayo termina el martes 1 de junio, así que junio ya arranca con un día juntos. Si quieren un fin de semana completo:</span><span data-en>The May trip ends Tuesday June 1, so June already starts with a day together. If you want a full weekend too:</span></p>
+        <section class="plan">
+          <p class="plan__t"><span data-es>Un fin de semana rápido en Cd. de México</span><span data-en>A quick Mexico City weekend</span></p>
+          <p class="plan__f"><span data-es>vie 18 a dom 20 de junio</span><span data-en>Fri Jun 18 to Sun Jun 20</span></p>
+          <p class="plan__p"><span data-es>El viernes 18 es feriado en EE. UU., así que Carito podría tener el día libre. Mañanas para Coyoacán y las trajineras.</span><span data-en>Friday the 18th is a US holiday, so Carito may have the day off. Mornings for Coyoacán and the Xochimilco boats.</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a Cd. de México, 2 h 40 sin escalas. $225 a $330.</span><span data-en>Dallas to Mexico City, 2 h 40 nonstop. $225 to $330.</span></div>
+            <div><b>Roberto</b><span data-es>San José a Cd. de México, 3 h sin escalas. $180 a $280.</span><span data-en>San José to Mexico City, 3 h nonstop. $180 to $280.</span></div>
+          </div>
+        </section>
+      </article>
+
+      <article class="bloque bloque--idea" id="m-jul">
+        <header class="bloque__h"><h3><span data-es>Julio</span><span data-en>July</span></h3><span class="sello sello--idea"><span data-es>Idea</span><span data-en>Idea</span></span></header>
+        <section class="plan">
+          <p class="plan__t"><span data-es>La costa de surf de El Salvador</span><span data-en>El Salvador's surf coast</span></p>
+          <p class="plan__f"><span data-es>vie 2 a lun 5 de julio</span><span data-en>Fri Jul 2 to Mon Jul 5</span></p>
+          <p class="plan__p"><span data-es>El 4 de julio cae domingo y el feriado pasa al lunes. El vuelo de Roberto dura 1 h 20. El Tunco queda a menos de una hora del aeropuerto. Es época lluviosa.</span><span data-en>July 4 falls on Sunday so the holiday moves to Monday. Roberto's flight is 1 h 20. El Tunco is under an hour from the airport. It is rainy season.</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a San Salvador, 3 h 30 sin escalas. Desde $499.</span><span data-en>Dallas to San Salvador, 3 h 30 nonstop. From $499.</span></div>
+            <div><b>Roberto</b><span data-es>San José a San Salvador, 1 h 20 sin escalas. $160 a $220.</span><span data-en>San José to San Salvador, 1 h 20 nonstop. $160 to $220.</span></div>
+          </div>
+          <p class="planb"><span data-es><b>Plan B:</b> Cd. de México, si el tiquete de Carito sale caro.</span><span data-en><b>Plan B:</b> Mexico City, if Carito's fare runs high.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--idea" id="m-ago">
+        <header class="bloque__h"><h3><span data-es>Agosto</span><span data-en>August</span></h3><span class="sello sello--idea"><span data-es>Idea</span><span data-en>Idea</span></span></header>
+        <section class="plan">
+          <p class="plan__t"><span data-es>Cd. de México, lejos del calor de Texas</span><span data-en>Mexico City, out of the Texas heat</span></p>
+          <p class="plan__f"><span data-es>vie 30 jul a lun 2 de agosto</span><span data-en>Fri Jul 30 to Mon Aug 2</span></p>
+          <p class="plan__p"><span data-es>El lunes 2 es feriado en Costa Rica, así que Roberto tiene fin de semana largo. Allá se mantiene en 23 °C mientras Dallas se cocina.</span><span data-en>Monday the 2nd is a holiday in Costa Rica, so Roberto gets a long weekend. It stays around 23 °C there while Dallas bakes.</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a Cd. de México, 2 h 40 sin escalas. $225 a $330.</span><span data-en>Dallas to Mexico City, 2 h 40 nonstop. $225 to $330.</span></div>
+            <div><b>Roberto</b><span data-es>San José a Cd. de México, 3 h sin escalas. $180 a $280.</span><span data-en>San José to Mexico City, 3 h nonstop. $180 to $280.</span></div>
+          </div>
+          <p class="planb"><span data-es><b>Plan B:</b> Cancún, donde en verano se nada con tiburones ballena.</span><span data-en><b>Plan B:</b> Cancún, where you can swim with whale sharks in summer.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--listo" id="m-set">
+        <header class="bloque__h"><h3><span data-es>Setiembre</span><span data-en>September</span></h3><span class="sello sello--listo"><span data-es>Comprado</span><span data-en>Booked</span></span></header>
+        <section class="tiquete">
+          <div class="tiquete__h">
+            <div><h4><span data-es>Cuatro noches en Costa Rica</span><span data-en>Four nights in Costa Rica</span></h4><p class="tiquete__d"><span data-es>vie 3 a mar 7 set. 4 noches.</span><span data-en>Fri Sep 3 to Tue Sep 7. 4 nights.</span></p></div>
+            <p class="codigo"><span data-es>Reserva</span><span data-en>Code</span><b>EYSSZQ</b></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>vie 3 set</span><span data-en>Fri Sep 3</span></p>
+            <div class="ruta"><span class="pt"><small>DFW</small><b>10:41 AM</b></span><span class="ala"></span><span class="pt pt--fin"><small>SJO</small><b>1:52 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 1053</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>10A</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>1</span><span data-en>1</span></b></span></p>
+          </div>
+          <div class="vuelo">
+            <p class="vuelo__d"><span data-es>mar 7 set</span><span data-en>Tue Sep 7</span></p>
+            <div class="ruta"><span class="pt"><small>SJO</small><b>12:59 PM</b></span><span class="ala"></span><span class="pt pt--fin"><small>DFW</small><b>6:30 PM</b></span></div>
+            <p class="datos"><span><i data-es>Vuelo</i><i data-en>Flight</i><b>AA 476</b></span><span><i data-es>Asiento</i><i data-en>Seat</i><b>10A</b></span><span><i data-es>Maleta</i><i data-en>Bag</i><b><span data-es>1</span><span data-en>1</span></b></span></p>
+          </div>
+          <p class="revisar"><span data-es><b>Ojo:</b> es la única salida de mañana del año, 10:41 AM.</span><span data-en><b>Heads up:</b> the only morning departure of the year, 10:41 AM.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--idea" id="m-oct">
+        <header class="bloque__h"><h3><span data-es>Octubre</span><span data-en>October</span></h3><span class="sello sello--idea"><span data-es>Idea</span><span data-en>Idea</span></span></header>
+        <section class="plan">
+          <p class="plan__t"><span data-es>Día de Muertos en Cd. de México</span><span data-en>Day of the Dead in Mexico City</span></p>
+          <p class="plan__f"><span data-es>vie 29 oct a lun 1 de noviembre</span><span data-en>Fri Oct 29 to Mon Nov 1</span></p>
+          <p class="plan__p"><span data-es>El Día de Muertos es el 1 y 2 de noviembre, y el fin de semana antes la ciudad se llena de cempasúchil y altares. Los hoteles se agotan: reserven este primero.</span><span data-en>Day of the Dead is November 1 and 2, and the weekend before the city fills with marigolds and altars. Hotels sell out, so book this one first.</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a Cd. de México, 2 h 40 sin escalas. $225 a $330.</span><span data-en>Dallas to Mexico City, 2 h 40 nonstop. $225 to $330.</span></div>
+            <div><b>Roberto</b><span data-es>San José a Cd. de México, 3 h sin escalas. $180 a $280.</span><span data-en>San José to Mexico City, 3 h nonstop. $180 to $280.</span></div>
+          </div>
+          <p class="planb"><span data-es><b>Plan B:</b> un fin de semana más tranquilo, 8 al 11 de octubre.</span><span data-en><b>Plan B:</b> a quieter weekend, October 8 to 11.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--estrella" id="m-nov">
+        <header class="bloque__h"><h3><span data-es>Noviembre</span><span data-en>November</span></h3><span class="sello sello--estrella"><span data-es>El viaje grande</span><span data-en>The big one</span></span></header>
+        <section class="plan" style="border-color:#E35C7E;background:#FFF1F5">
+          <p class="plan__t"><span data-es>Los dos cumpleaños, en Costa Rica 🎂</span><span data-en>Both birthdays, in Costa Rica 🎂</span></p>
+          <p class="plan__f"><span data-es>12 al 22 de noviembre. Diez noches.</span><span data-en>November 12 to 22. Ten nights.</span></p>
+          <p class="plan__p"><span data-es>Una semana larga allá, los dos cumpleaños adentro: el <b>16</b> el de Roberto y el <b>21</b> el de Carito. Es el viaje más largo del año y el que más ilusión le hace. 🎉</span><span data-en>A long week there with both birthdays inside it: Roberto's on the <b>16th</b> and Carito's on the <b>21st</b>. The longest trip of the year, and the one she is most excited about. 🎉</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a San José, 4 h sin escalas. Noviembre es temporada alta: reserven temprano.</span><span data-en>Dallas to San José, 4 h nonstop. November is high season, so book early.</span></div>
+            <div><b>Roberto</b><span data-es>En casa. Le toca organizar el cumpleaños sorpresa. 😏</span><span data-en>At home. His job is the surprise birthday. 😏</span></div>
+          </div>
+          <p class="planb"><span data-es><b>Pendiente:</b> todavía no hay vuelos comprados para este. Es el primero que hay que asegurar.</span><span data-en><b>Pending:</b> no flights bought for this one yet. It is the first to lock in.</span></p>
+        </section>
+      </article>
+
+      <article class="bloque bloque--idea" id="m-dic">
+        <header class="bloque__h"><h3><span data-es>Diciembre</span><span data-en>December</span></h3><span class="sello sello--idea"><span data-es>Idea</span><span data-en>Idea</span></span></header>
+        <section class="plan">
+          <p class="plan__t"><span data-es>Tulum antes de las fiestas</span><span data-en>Tulum before the holidays</span></p>
+          <p class="plan__f"><span data-es>vie 10 a dom 12 de diciembre</span><span data-en>Fri Dec 10 to Sun Dec 12</span></p>
+          <p class="plan__p"><span data-es>Inicios de diciembre es época seca en el Caribe y todavía no llegan los precios de Navidad. Se vuela a Cancún; Tulum queda a dos horas.</span><span data-en>Early December is dry season on the Caribbean and Christmas prices have not hit yet. Fly to Cancún; Tulum is two hours south.</span></p>
+          <div class="dos">
+            <div><b>Carito</b><span data-es>Dallas a Cancún, 2 h 50 sin escalas. $345 a $620.</span><span data-en>Dallas to Cancún, 2 h 50 nonstop. $345 to $620.</span></div>
+            <div><b>Roberto</b><span data-es>San José a Cancún, 2 h 15 sin escalas. $200 a $320.</span><span data-en>San José to Cancún, 2 h 15 nonstop. $200 to $320.</span></div>
+          </div>
+          <p class="planb"><span data-es><b>Plan B:</b> Navidad en Costa Rica otra vez, como este año.</span><span data-en><b>Plan B:</b> Christmas in Costa Rica again, like this year.</span></p>
+        </section>
+      </article>
+
+      </div>
+    </section>
+
+    <!-- ===== LUGARES A MEDIO CAMINO ===== -->
+    <section class="seccion">
+      <h2 class="seccion__h"><span data-es>Cuatro lugares a medio camino 🗺️</span><span data-en>Four places in the middle 🗺️</span></h2>
+      <p class="seccion__p"><span data-es>Ninguno de los dos necesita visa para estos. Las barras son los dos tiquetes sumados, de $0 a $1,000.</span><span data-en>Neither of you needs a visa for these. Bars show both tickets together, $0 to $1,000.</span></p>
+      <ol class="lugares">
+        <li class="lugar"><span class="lugar__n">1</span><div>
+          <h3><span data-es>Cd. de México</span><span data-en>Mexico City</span></h3>
+          <p class="lugar__p"><span data-es>Sin escalas para los dos, y el par más barato.</span><span data-en>Nonstop for both, and the cheapest pair.</span></p>
+          <div class="barra2"><i style="left:40%;width:21%"></i></div>
+          <div class="eje"><span>$0</span><span>$500</span><span>$1,000</span></div>
+          <p class="juntos"><span data-es>Juntos: $400 a $610</span><span data-en>Together: $400 to $610</span></p>
+          <p class="cadauno"><b>Carito</b> 2 h 40, $225 a $330. <b>Roberto</b> 3 h, $180 a $280.</p>
+        </div></li>
+        <li class="lugar"><span class="lugar__n">2</span><div>
+          <h3>Cancún</h3>
+          <p class="lugar__p"><span data-es>Un solo aeropuerto para Isla Mujeres, Playa del Carmen y Tulum.</span><span data-en>One airport for Isla Mujeres, Playa del Carmen and Tulum.</span></p>
+          <div class="barra2"><i style="left:54.5%;width:39.5%"></i></div>
+          <div class="eje"><span>$0</span><span>$500</span><span>$1,000</span></div>
+          <p class="juntos"><span data-es>Juntos: $545 a $940</span><span data-en>Together: $545 to $940</span></p>
+          <p class="cadauno"><b>Carito</b> 2 h 50, $345 a $620. <b>Roberto</b> 2 h 15, $200 a $320.</p>
+        </div></li>
+        <li class="lugar"><span class="lugar__n">3</span><div>
+          <h3>Antigua, Guatemala</h3>
+          <p class="lugar__p"><span data-es>Se vuela a Ciudad de Guatemala. Antigua queda a una hora.</span><span data-en>Fly to Guatemala City. Antigua is an hour away.</span></p>
+          <div class="barra2"><i style="left:57%;width:36%"></i></div>
+          <div class="eje"><span>$0</span><span>$500</span><span>$1,000</span></div>
+          <p class="juntos"><span data-es>Juntos: $570 a $930</span><span data-en>Together: $570 to $930</span></p>
+          <p class="cadauno"><b>Carito</b> <span data-es>$416 a $719, con escala en San Salvador.</span><span data-en>$416 to $719, with a stop in San Salvador.</span> <b>Roberto</b> 1 h 30, $150 a $210.</p>
+        </div></li>
+        <li class="lugar"><span class="lugar__n">4</span><div>
+          <h3><span data-es>La costa de El Salvador</span><span data-en>El Salvador's coast</span></h3>
+          <p class="lugar__p"><span data-es>Se vuela a San Salvador. El Tunco queda a menos de una hora.</span><span data-en>Fly to San Salvador. El Tunco is under an hour away.</span></p>
+          <div class="barra2"><i style="left:66%;width:6%"></i></div>
+          <div class="eje"><span>$0</span><span>$500</span><span>$1,000</span></div>
+          <p class="juntos"><span data-es>Juntos: $660 a $720</span><span data-en>Together: $660 to $720</span></p>
+          <p class="cadauno"><b>Carito</b> 3 h 30, <span data-es>desde $499.</span><span data-en>from $499.</span> <b>Roberto</b> 1 h 20, $160 a $220.</p>
+        </div></li>
+      </ol>
+    </section>
+
+    <!-- ===== ANTES DE RESERVAR ===== -->
+    <section class="seccion">
+      <h2 class="seccion__h"><span data-es>Antes de reservar ⚠️</span><span data-en>Before booking ⚠️</span></h2>
+      <ul class="reglas">
+        <li><span data-es><b>Nada de escalas en Estados Unidos para Roberto.</b>Resérvenle sin escalas, o con escala en México o Centroamérica.</span><span data-en><b>No US connections for Roberto.</b>Book him nonstop, or with a stop in Mexico or Central America.</span></li>
+        <li><span data-es><b>Las tarifas baratas no traen maleta ni asiento.</b>Volaris, Viva, Spirit y Frontier cobran aparte. Sumen eso antes de comparar.</span><span data-en><b>Budget fares exclude bags and seats.</b>Volaris, Viva, Spirit and Frontier charge extra. Add it before comparing.</span></li>
+        <li><span data-es><b>Roberto lleva el tiquete de regreso y la reserva del hotel.</b>Migración en México puede pedir los dos. Para México, Guatemala y El Salvador basta el pasaporte.</span><span data-en><b>Roberto carries his return ticket and hotel booking.</b>Mexican immigration can ask for both. A passport is enough for Mexico, Guatemala and El Salvador.</span></li>
+        <li><span data-es><b>Revisen los dos calendarios de trabajo.</b>Los fines de semana sugeridos se apoyan en feriados. Cámbienlos si no coinciden.</span><span data-en><b>Check both work calendars.</b>The suggested weekends lean on holidays. Move them if they do not line up.</span></li>
+      </ul>
+    </section>
+
+    <div class="pie">
+      <p data-es><b>De dónde salen los datos</b>Los vuelos comprados vienen de las capturas de American Airlines del 17 de diciembre de 2026. Los precios son tarifas típicas de ida y vuelta vistas ese día en Kayak, Skyscanner, Google Flights, Momondo y Trip.com: no son cotizaciones para estos fines de semana.</p>
+      <p data-en><b>Where the data comes from</b>Booked flights come from the American Airlines screenshots of December 17, 2026. Prices are typical round trips seen that day on Kayak, Skyscanner, Google Flights, Momondo and Trip.com: they are not quotes for these weekends.</p>
+      <p data-es>Esta página muestra códigos de reserva. No compartan el enlace con nadie más.</p>
+      <p data-en>This page shows booking codes. Keep the link between the two of you.</p>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var VIAJES = [
+    [2026,12,24,2026,12,27],[2026,12,31,2027,1,3],[2027,1,28,2027,1,31],
+    [2027,5,27,2027,6,1],[2027,9,3,2027,9,7],[2027,11,12,2027,11,22]
+  ];
+  var caja = document.getElementById('cuenta');
+  function en(){ return document.documentElement.lang === 'en'; }
+  function fecha(t){
+    return new Intl.DateTimeFormat(en() ? 'en-US' : 'es-CR',
+      {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'}).format(new Date(t));
+  }
+  function pintar(){
+    var hoy = Date.now(), h = new Date();
+    hoy = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate());
+    for (var i=0;i<VIAJES.length;i++){
+      var v = VIAJES[i];
+      var ini = Date.UTC(v[0], v[1]-1, v[2]), fin = Date.UTC(v[3], v[4]-1, v[5]);
+      if (hoy > fin) continue;
+      if (hoy >= ini){
+        caja.textContent = en() ? ('Together right now, until ' + fecha(fin) + '. 💙')
+                                : ('Juntos ahora mismo, hasta el ' + fecha(fin) + '. 💙');
+      } else {
+        var d = Math.round((ini - hoy) / 86400000);
+        caja.textContent = en()
+          ? ('Next time together: ' + fecha(ini) + (d === 1 ? ', tomorrow.' : ', in ' + d + ' days.'))
+          : ('Próximo reencuentro: ' + fecha(ini) + (d === 1 ? ', mañana.' : ', en ' + d + ' días.'));
+      }
+      return;
+    }
+    caja.textContent = en() ? 'Time to book the next one.' : 'Hora de reservar el siguiente.';
+  }
+  pintar();
+  document.addEventListener('idioma', pintar);
+})();
+</script>
+</body>
+</html>
