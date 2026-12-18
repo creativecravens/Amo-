@@ -120,6 +120,15 @@
 @media (min-width:30rem){.dos{grid-template-columns:1fr 1fr}}
 .dos div{border-top:2px solid var(--celeste);padding-top:.35rem;font-size:.8rem;line-height:1.35;color:var(--tinta)}
 .dos b{display:block;color:var(--rey);font-size:.85rem}
+.reto{margin-top:1.1rem;padding:.95rem 1rem;border-radius:1rem;background:linear-gradient(180deg,#FFF1F4,#FFE6EC);border:2px dashed var(--rubor)}
+.reto__t{font-weight:800;font-size:1rem;color:#C2185B;margin-bottom:.4rem}
+.reto p{font-size:.88rem;color:var(--tinta);line-height:1.5}
+.reto__f{margin-top:.5rem;font-weight:800;color:#C2185B}
+.gastos{list-style:none;display:grid;gap:.55rem;margin-top:.8rem}
+.gastos li{display:grid;grid-template-columns:1.9rem 1fr;gap:.1rem .6rem;align-items:start;padding:.65rem .8rem;border-radius:.9rem;background:#fff;border:2px solid var(--celeste)}
+.gastos__e{grid-row:1/3;font-size:1.3rem;line-height:1}
+.gastos b{font-size:.92rem;color:var(--tinta)}
+.gastos li > span:not(.gastos__e){grid-column:2;font-size:.8rem;color:var(--mar);line-height:1.4}
 .planb{margin-top:.6rem;font-size:.82rem;color:var(--mar);font-weight:600}
 .planb b{color:var(--tinta)}
 
@@ -454,7 +463,7 @@
     <!-- ===== DÓNDE ENCONTRARSE ===== -->
     <section class="seccion">
       <h2 class="seccion__h"><span data-es>Dónde encontrarse 🗺️</span><span data-en>Where to meet 🗺️</span></h2>
-      <p class="seccion__p"><span data-es>Sin visa para ninguno de los dos, y directo para los dos. Las barras son los dos tiquetes sumados, de $0 a $1,000.</span><span data-en>No visa for either of you, and nonstop for both. Bars show the two tickets together, $0 to $1,000.</span></p>
+      <p class="seccion__p"><span data-es><b>Roberto no puede entrar a Estados Unidos.</b> Entonces quedan dos lugares, y nada más. Los dos son sin visa y directos para los dos. Las barras son los dos tiquetes sumados, de $0 a $1,000.</span><span data-en><b>Roberto cannot enter the United States.</b> So there are two places, and no more. Both are visa-free and nonstop for both of you. Bars show the two tickets together, $0 to $1,000.</span></p>
       <ol class="lugares">
         <li class="lugar"><span class="lugar__n">1</span><div>
           <h3><span data-es>Cd. de México</span><span data-en>Mexico City</span></h3>
@@ -465,14 +474,6 @@
           <p class="cadauno"><b>Carito</b> 2 h 40, $225 a $330. <b>Roberto</b> 3 h, $180 a $280.</p>
         </div></li>
         <li class="lugar"><span class="lugar__n">2</span><div>
-          <h3><span data-es>Costa Rica</span><span data-en>Costa Rica</span></h3>
-          <p class="lugar__p"><span data-es>Lo más barato de todo: él no compra tiquete. San José directo, y Liberia también de diciembre a abril.</span><span data-en>The cheapest of all: he buys no ticket. San José nonstop, and Liberia too from December to April.</span></p>
-          <div class="barra2"><i style="left:28%;width:17%"></i></div>
-          <div class="eje"><span>$0</span><span>$500</span><span>$1,000</span></div>
-          <p class="juntos"><span data-es>Juntos: solo el tiquete de ella</span><span data-en>Together: just her ticket</span></p>
-          <p class="cadauno"><b>Carito</b> <span data-es>4 h sin escalas, unos $280 a $450 según la fecha.</span><span data-en>4 h nonstop, about $280 to $450 depending on the date.</span> <b>Roberto</b> <span data-es>en su casa.</span><span data-en>at home.</span></p>
-        </div></li>
-        <li class="lugar"><span class="lugar__n">3</span><div>
           <h3><span data-es>San Salvador</span><span data-en>San Salvador</span></h3>
           <p class="lugar__p"><span data-es>Directo para los dos. El Tunco, playa de surf de arena negra, queda a menos de una hora.</span><span data-en>Nonstop for both. El Tunco, a black-sand surf beach, is under an hour away.</span></p>
           <div class="barra2"><i style="left:66%;width:6%"></i></div>
@@ -481,6 +482,25 @@
           <p class="cadauno"><b>Carito</b> 3 h 30, <span data-es>desde $499.</span><span data-en>from $499.</span> <b>Roberto</b> 1 h 20, $160 a $220.</p>
         </div></li>
       </ol>
+
+      <div class="reto">
+        <p class="reto__t"><span data-es>Estos dos le tocan a usted 😏</span><span data-en>These two are on you 😏</span></p>
+        <p><span data-es>Yo ya hice mi parte del año. Estos dos viajes los arma usted, Roberto: la fecha, el tiquete, el lugar. Quiero ver la iniciativa.</span><span data-en>I already did my part of the year. These two trips are yours to put together, Roberto: the date, the ticket, the place. I want to see the initiative.</span></p>
+        <p class="reto__f"><span data-es>Si de verdad quiere, se ve. ❤️</span><span data-en>If you really want to, it shows. ❤️</span></p>
+      </div>
+    </section>
+
+    <!-- ===== EN QUÉ SE GASTA ===== -->
+    <section class="seccion">
+      <h2 class="seccion__h"><span data-es>En qué se gasta 💸</span><span data-en>What you spend on 💸</span></h2>
+      <p class="seccion__p"><span data-es>Viajar puede ser caro o puede ser barato. Depende de estas cuatro cosas.</span><span data-en>A trip can be expensive or cheap. It comes down to these four things.</span></p>
+      <ul class="gastos">
+        <li><span class="gastos__e">✈️</span><b data-es>Tiquete de avión</b><b data-en>Plane ticket</b><span data-es>Lo más caro. Baja mucho si se compra con meses.</span><span data-en>The big one. Much cheaper bought months ahead.</span></li>
+        <li><span class="gastos__e">🏨</span><b data-es>Hotel</b><b data-en>Hotel</b><span data-es>Por noche. Entre más noches, más pesa.</span><span data-en>Per night. The more nights, the more it adds up.</span></li>
+        <li><span class="gastos__e">🍽️</span><b data-es>Comida</b><b data-en>Food</b><span data-es>Todos los días, tres veces al día.</span><span data-en>Every day, three times a day.</span></li>
+        <li><span class="gastos__e">🎟️</span><b data-es>Actividades</b><b data-en>Activities</b><span data-es>Taxis, entradas, paseos. Lo que uno no cuenta.</span><span data-en>Taxis, tickets, outings. The part nobody counts.</span></li>
+      </ul>
+      <p class="planb"><span data-es>Cada cosa por aparte parece poquito. Todas juntas son mucho. Por eso se planea con tiempo.</span><span data-en>Each one alone looks small. All of them together are a lot. That is why you plan early.</span></p>
     </section>
 
     <!-- ===== DIRECTOS DESDE DALLAS ===== -->
@@ -507,12 +527,6 @@
       </ul>
     </section>
 
-    <div class="pie">
-      <p data-es><b>De dónde salen los datos</b>Los vuelos comprados vienen de las capturas de American Airlines del 17 de diciembre de 2026. Los precios son tarifas típicas de ida y vuelta vistas ese día en Kayak, Skyscanner, Google Flights, Momondo y Trip.com: no son cotizaciones para estos fines de semana.</p>
-      <p data-en><b>Where the data comes from</b>Booked flights come from the American Airlines screenshots of December 17, 2026. Prices are typical round trips seen that day on Kayak, Skyscanner, Google Flights, Momondo and Trip.com: they are not quotes for these weekends.</p>
-      <p data-es>Esta página muestra códigos de reserva. No compartan el enlace con nadie más.</p>
-      <p data-en>This page shows booking codes. Keep the link between the two of you.</p>
-    </div>
 
   </div>
 </main>
