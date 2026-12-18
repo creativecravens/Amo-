@@ -60,6 +60,26 @@
 .mu--idea{border:2px dashed var(--rubor);background:#FFF4F7}
 .mu--estrella{background:#FF8FA8;border:2px solid #E35C7E}
 
+/* ---- alerta: la realidad ---- */
+.real{margin:0 0 2.2rem;padding:1.1rem 1.05rem 1.2rem;border-radius:1.3rem;background:linear-gradient(180deg,#FFFFFF,#F2F8FF);border:2px solid var(--cielo);box-shadow:0 6px 22px rgba(30,80,192,.10)}
+.real__q{display:inline-block;padding:.2rem .6rem;border-radius:999px;background:#FFE6EC;color:#C2185B;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.real__h{margin-top:.5rem;font-size:1.5rem;font-weight:800;color:var(--rey);line-height:1.1}
+.real__i{margin-top:.3rem;font-size:.92rem;font-weight:700;color:var(--mar);line-height:1.45}
+.real__dos{display:grid;gap:.6rem;margin-top:.9rem}
+.fac{display:grid;grid-template-columns:2rem 1fr;gap:.1rem .6rem;padding:.75rem .85rem;border-radius:1rem;background:#fff;border:2px solid var(--celeste)}
+.fac__e{grid-row:1/3;font-size:1.4rem;line-height:1}
+.fac b{font-size:.95rem;color:var(--tinta)}
+.fac p{grid-column:2;margin-top:.15rem;font-size:.84rem;color:var(--mar);line-height:1.45}
+.real__clave{margin-top:.95rem;padding:.7rem .85rem;border-radius:.9rem;background:#EAF4FF;border-left:4px solid var(--mar);font-size:.9rem;font-weight:700;color:var(--tinta);line-height:1.45}
+.carta{margin-top:1rem;padding-top:.9rem;border-top:2px dashed var(--celeste)}
+.carta p{font-size:.92rem;color:var(--tinta);line-height:1.65}
+.carta p + p{margin-top:.75rem}
+.real__resto{margin-top:1rem;text-align:center;font-size:1.02rem;font-weight:800;color:var(--rey);line-height:1.35;text-wrap:balance}
+.gracias{margin-top:.9rem;padding:.9rem .9rem;border-radius:1rem;background:linear-gradient(180deg,#FFF9EC,#FFF3DC);border:2px solid #F0D9A8}
+.gracias p{font-size:.88rem;color:#5B4420;line-height:1.6}
+.gracias__f{margin-top:.6rem;font-weight:800;color:#8A5A12}
+@media(min-width:40rem){.real__dos{grid-template-columns:1fr 1fr}.real{padding:1.5rem}}
+
 /* ---- secciones ---- */
 .seccion{margin-top:2.6rem}
 .seccion__h{font-size:1.35rem;font-weight:800;color:var(--rey);line-height:1.2;text-wrap:balance}
@@ -174,6 +194,49 @@
 
 <main class="hoja">
   <div class="col">
+
+    <!-- ===== ALERTA: LA REALIDAD ===== -->
+    <section class="real">
+      <p class="real__q"><span data-es>Alerta ⚠️</span><span data-en>Heads up ⚠️</span></p>
+      <h2 class="real__h"><span data-es>La realidad</span><span data-en>The reality</span></h2>
+      <p class="real__i"><span data-es>Solo tenemos dos factores para que esta relación no funcione.</span><span data-en>There are only two things that could keep this from working.</span></p>
+
+      <div class="real__dos">
+        <div class="fac">
+          <span class="fac__e">💸</span>
+          <b><span data-es>El dinero</span><span data-en>Money</span></b>
+          <p><span data-es>Yo tengo todo el peso encima, como siempre, porque hay un desbalance.</span><span data-en>I carry all the weight, like always, because there is an imbalance.</span></p>
+        </div>
+        <div class="fac">
+          <span class="fac__e">⏳</span>
+          <b><span data-es>Mis metas</span><span data-en>My goals</span></b>
+          <p><span data-es>Yo me quiero casar y tener hijos pronto. Mi tiempo es limitado, súper limitado: solo tengo <b>cuatro años</b> para casarme y tener niños.</span><span data-en>I want to get married and have children soon. My time is limited, very limited: I have only <b>four years</b> to marry and have kids.</span></p>
+        </div>
+      </div>
+
+      <p class="real__clave"><span data-es>Si esto no funciona, no es que no haya amor, ni lealtad, ni ninguna otra cosa que pienses.</span><span data-en>If this does not work, it is not for lack of love, or loyalty, or anything else you might think.</span></p>
+
+      <div class="carta">
+        <p data-es>Quiero aclarar que la razón por la que tal vez no funcionaría esto sería solamente por las opciones de arriba, pero el resto lo tenemos. Y espero que siempre me recuerdes en tu vida como una persona que te dio todo desde el principio, que se abrió y se encantó con cada detalle tuyo, que se enamoró profundamente, súper rápido, de ti, y que realmente te valora no solamente como humano, sino como persona. Y que las historias que tú compartiste, que me enamoré de ti, de tus historias, de ti como persona, completamente todo. Y sin contacto físico y solamente por voz, yo he logrado crear una conexión. No lo puedo creer: fue una conexión como virtual, pero especial. Entonces me siento súper agradecida por eso y me siento bendecida.</p>
+        <p data-en>I want to be clear that the reason this might not work would be only the two things above, because the rest we have. And I hope you always remember me in your life as a person who gave you everything from the start, who opened up and was delighted by every detail of you, who fell deeply in love with you, very fast, and who truly values you not only as a human but as a person. And that the stories you shared, that I fell in love with you, with your stories, with you as a person, completely everything. And with no physical contact, only by voice, I managed to build a connection. I cannot believe it: it was a virtual connection, but a special one. So I feel so grateful for that, and I feel blessed.</p>
+
+        <p data-es>Y para que sepas, yo jamás lo lastimaría a propósito. Y sí, espero que tengamos el mismo contacto siempre. Y espero no perderte realmente. Espero estar en las diferentes etapas de tu vida siempre, aunque no funcionemos. Pero realmente sí quiero que funcione. Entonces esperemos que Dios, y que nosotros como adultos, tomemos decisiones, y las correctas.</p>
+        <p data-en>And so you know, I would never hurt you on purpose. And yes, I hope we always keep this same contact. And I really hope not to lose you. I hope to be in the different stages of your life always, even if we do not work out. But I really do want it to work. So let us hope that God, and that we as adults, make decisions, and the right ones.</p>
+
+        <p data-es>Pero yo quiero vivir este amor a lo máximo que yo puedo vivirlo con usted, porque lo valoro, lo aprecio, y esto es una bendición de Dios. Muchas gracias por existir. Usted me da ganas de vivir, en serio. Usted me salvó.</p>
+        <p data-en>But I want to live this love as fully as I can live it with you, because I value you, I appreciate you, and this is a blessing from God. Thank you so much for existing. You make me want to live, truly. You saved me.</p>
+      </div>
+
+      <p class="real__resto"><span data-es>El resto lo tenemos. Todo, absolutamente todo el resto lo tenemos. 💙</span><span data-en>The rest we have. All of it, absolutely all the rest, we have. 💙</span></p>
+
+      <div class="gracias">
+        <p data-es>Gracias, Dios, por darme el regalo de Roberto: por lo que he aprendido de él, por lo que he crecido, y porque me siento mejor humano. Él me da ganas de vivir. Muchísimas gracias por poner a Roberto en mi vida. Qué regalo. Qué bendición.</p>
+        <p data-en>Thank you, God, for giving me the gift of Roberto: for what I have learned from him, for how I have grown, and because I feel like a better human. He makes me want to live. Thank you so much for putting Roberto in my life. What a gift. What a blessing.</p>
+        <p class="gracias__f" data-es>Yo sé que amo a Roberto. Muchísimas gracias por el placer de vivir lo que vivo con él. 🙏</p>
+        <p class="gracias__f" data-en>I know that I love Roberto. Thank you so much for the joy of living what I live with him. 🙏</p>
+      </div>
+    </section>
+
 
     <header class="cabeza">
       <h1>2027</h1>
