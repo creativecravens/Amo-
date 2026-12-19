@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E1116">
+<title>Error de proyecto</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:1.6rem;
+background:#0E1116;color:#C9D1D9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+font-size:1rem;line-height:1.6;text-align:center}
+.caja{width:100%;max-width:30rem}
+.codigo{font-size:clamp(2.6rem,14vw,4rem);font-weight:800;letter-spacing:-.02em;color:#F0F6FC;line-height:1}
+.estado{margin-top:.4rem;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F0883E}
+h1{margin:1.4rem 0 0;font-size:clamp(1.25rem,5.5vw,1.6rem);font-weight:700;color:#F0F6FC;line-height:1.2;text-wrap:balance}
+p{margin:.9rem 0 0;color:#8B949E;text-wrap:balance}
+.plazo{margin-top:1.4rem;display:inline-block;border:1px solid #30363D;border-radius:.6rem;padding:.5rem .9rem;
+font-size:.9rem;font-weight:700;color:#C9D1D9}
+.registro{margin-top:1.6rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;
+color:#484F58;letter-spacing:.02em}
+.idioma{margin-top:1.8rem;font:inherit;font-size:.85rem;font-weight:700;color:#8B949E;background:transparent;
+border:1px solid #30363D;border-radius:.5rem;padding:.45rem .9rem;cursor:pointer}
+.idioma[hidden]{display:none}
+</style>
+</head>
+<body>
+<main class="caja">
+  <div class="codigo">503</div>
+  <div class="estado" id="estado">Error de proyecto</div>
+  <h1 id="titulo">Sitio en construcción</h1>
+  <p id="cuerpo">El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Varias partes del sitio estaban intercambiando información de forma incorrecta, así que el contenido se tiene que reconstruir y verificar antes de volver a publicarse.</p>
+  <p class="plazo" id="plazo">Entre 5 y 6 días</p>
+  <p class="registro">data processing: fault detected / deploy halted</p>
+  <button class="idioma" id="idioma" type="button" hidden>English</button>
+</main>
+<script>
+(function(){
+  "use strict";
+  var LL = 'amo-en';
+  var t = {
+    es: {estado:'Error de proyecto', titulo:'Sitio en construcción', cuerpo:'El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Varias partes del sitio estaban intercambiando información de forma incorrecta, así que el contenido se tiene que reconstruir y verificar antes de volver a publicarse.', plazo:'Entre 5 y 6 días', idioma:'English'},
+    en: {estado:'Project error', titulo:'Site under construction', cuerpo:'This site is temporarily offline while a fault in data processing is corrected. Several parts of the site were passing information between each other incorrectly, so the content has to be rebuilt and verified before it is published again.', plazo:'5 to 6 days', idioma:'Español'}
+  };
+  function en(){ try { return localStorage.getItem(LL) === '1'; } catch(e){ return false; } }
+  function pintar(){
+    var x = en() ? t.en : t.es;
+    document.documentElement.lang = en() ? 'en' : 'es-CR';
+    document.getElementById('estado').textContent = x.estado;
+    document.getElementById('titulo').textContent = x.titulo;
+    document.getElementById('cuerpo').textContent = x.cuerpo;
+    document.getElementById('plazo').textContent = x.plazo;
+    document.getElementById('idioma').textContent = x.idioma;
+  }
+  var bot = document.getElementById('idioma');
+  bot.hidden = false;
+  bot.addEventListener('click', function(){
+    try { localStorage.setItem(LL, en() ? '0' : '1'); } catch(e){}
+    pintar();
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>

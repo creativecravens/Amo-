@@ -4,186 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F2F8FF">
-<script src="candado.js"></script>
-<noscript><style>body>*{display:none!important}body>noscript{display:block!important}</style></noscript>
-<title>Nuestra línea del tiempo ⏳</title>
-<link rel="stylesheet" href="comun.css">
-<script src="comun.js"></script>
+<meta name="theme-color" content="#0E1116">
+<title>Error de proyecto</title>
 <style>
-.cabeza{text-align:center;margin-bottom:2.2rem}
-.cabeza h1{font-size:clamp(1.8rem,8vw,2.4rem);font-weight:800;color:var(--rey);line-height:1.12;text-wrap:balance}
-.cabeza p{margin-top:.7rem;color:var(--mar);font-weight:600;text-wrap:balance}
-
-.grupo{margin-top:2.6rem}
-.grupo__titulo{font-size:1.35rem;font-weight:800;color:var(--rey);line-height:1.2;text-wrap:balance}
-.grupo__pie{margin-top:.35rem;font-size:.95rem;color:var(--mar);font-weight:600}
-
-.linea{position:relative;margin-top:1.4rem;padding-left:2.9rem}
-.linea::before{
-  content:"";position:absolute;left:1.05rem;top:.6rem;bottom:.6rem;width:3px;
-  background:linear-gradient(180deg,var(--cielo),var(--celeste));border-radius:3px;
-}
-.hito{position:relative;margin-bottom:1.1rem}
-.hito__punto{
-  position:absolute;left:-2.9rem;top:.55rem;width:2.15rem;height:2.15rem;
-  display:grid;place-items:center;border-radius:50%;
-  background:#fff;border:3px solid var(--cielo);font-size:1rem;line-height:1;
-}
-.hito__caja{background:#fff;border-radius:1.4rem;padding:1rem 1.1rem;box-shadow:0 8px 22px rgba(14,42,92,.09)}
-.hito__fecha{font-size:.88rem;font-weight:800;color:var(--mar);letter-spacing:.03em;text-transform:uppercase}
-.hito__texto{margin-top:.4rem;line-height:1.5}
-
-
-/* texto de Roberto, tal cual lo escribió */
-.suyo{line-height:1.6;font-size:1.0625rem}
-.hito__punto--num{font-size:.95rem;font-weight:800;color:var(--rey)}
-.hito--suave .hito__punto--num{color:#6E80A0}
-.hito--luz .hito__punto--num{color:#B07A12}
-.trad{
-  margin-top:.85rem;padding-top:.7rem;border-top:1px dashed var(--celeste);
-  font-size:.92rem;line-height:1.45;color:var(--mar);font-style:italic;
-}
-.hito--suave .trad{border-top-color:#DCE6F4;color:#6E80A0}
-.hito__texto b{font-weight:800;color:var(--rey)}
-
-/* 25 de noviembre: tono sobrio */
-.hito--suave .hito__punto{border-color:#B9C7DE;background:#F6F9FD}
-.hito--suave .hito__caja{background:#F6F9FD;border:2px solid #DCE6F4;box-shadow:none}
-.hito--suave .hito__fecha{color:#6E80A0}
-.hito--suave .hito__texto{color:#3A4C70}
-
-/* destello del 28 */
-.hito--luz .hito__punto{border-color:#FFC94D;background:#FFF8E6}
-.hito--luz .hito__caja{background:linear-gradient(180deg,#FFF9EC,#fff);border:2px solid #FFE2A3}
-
-/* hoy */
-.hito--hoy .hito__caja{border:3px solid var(--rubor);background:#FFF4F7}
-.hoy{
-  display:inline-block;margin:0 0 .5rem;background:var(--rubor);color:#5B1526;
-  border-radius:.8rem;padding:.08rem .5rem;font-size:.75rem;font-weight:800;letter-spacing:.03em;
-}
-.hito:not(.hito--hoy) .hoy{display:none}
-
-.pendiente{
-  margin-top:2.6rem;padding:1.1rem 1.1rem;border-radius:1.4rem;
-  border:3px dashed var(--cielo);background:#fff;text-align:center;font-weight:700;line-height:1.45;
-}
-.pendiente span{display:block;margin-top:.4rem;font-weight:600;color:var(--mar);font-size:.95rem}
-.ira{display:inline-block;margin-top:1rem;text-decoration:none;background:var(--rey);color:#fff;border-radius:1.1rem;padding:.6rem 1.1rem;font-weight:800;font-size:.95rem}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:1.6rem;
+background:#0E1116;color:#C9D1D9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+font-size:1rem;line-height:1.6;text-align:center}
+.caja{width:100%;max-width:30rem}
+.codigo{font-size:clamp(2.6rem,14vw,4rem);font-weight:800;letter-spacing:-.02em;color:#F0F6FC;line-height:1}
+.estado{margin-top:.4rem;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F0883E}
+h1{margin:1.4rem 0 0;font-size:clamp(1.25rem,5.5vw,1.6rem);font-weight:700;color:#F0F6FC;line-height:1.2;text-wrap:balance}
+p{margin:.9rem 0 0;color:#8B949E;text-wrap:balance}
+.plazo{margin-top:1.4rem;display:inline-block;border:1px solid #30363D;border-radius:.6rem;padding:.5rem .9rem;
+font-size:.9rem;font-weight:700;color:#C9D1D9}
+.registro{margin-top:1.6rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;
+color:#484F58;letter-spacing:.02em}
+.idioma{margin-top:1.8rem;font:inherit;font-size:.85rem;font-weight:700;color:#8B949E;background:transparent;
+border:1px solid #30363D;border-radius:.5rem;padding:.45rem .9rem;cursor:pointer}
+.idioma[hidden]{display:none}
 </style>
 </head>
 <body>
-<noscript><div style="position:fixed;inset:0;display:grid;place-items:center;padding:1.6rem;background:#0E1116;color:#C9D1D9;font-family:system-ui,-apple-system,sans-serif;font-size:1rem;line-height:1.6;text-align:center;z-index:2147483647"><div style="max-width:30rem"><div style="font-size:3rem;font-weight:800;color:#F0F6FC;line-height:1">503</div><div style="margin-top:.4rem;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F0883E">Error de proyecto / Project error</div><h1 style="margin:1.2rem 0 0;font-size:1.35rem;font-weight:700;color:#F0F6FC;line-height:1.2">Sitio en construcción<br>Site under construction</h1><p style="margin:.9rem 0 0;color:#8B949E">El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Entre 5 y 6 días.</p><p style="margin:.7rem 0 0;color:#8B949E">This site is temporarily offline while a fault in data processing is corrected. 5 to 6 days.</p></div></div></noscript>
-
-<nav class="navi" aria-label="Secciones">
-  <div class="navi__col">
-    <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
-    <a class="navi__link" href="ququi.html"><span aria-hidden="true">🍫</span><em data-es>Choco QuQi</em><em data-en>Choco QuQi</em></a>
-    <a class="navi__link" href="cuenta.html"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
-    <a class="navi__link" href="linea.html" aria-current="page"><span aria-hidden="true">⏳</span><em data-es>Línea</em><em data-en>Timeline</em></a>
-    <a class="navi__link" href="cuento.html"><span aria-hidden="true">📖</span><em data-es>Cuento</em><em data-en>Story</em></a>
-    <a class="navi__link" href="test.html"><span aria-hidden="true">💘</span><em data-es>Test</em><em data-en>Test</em></a>
-    <a class="navi__link navi__link--nuevo" href="2027.html"><span aria-hidden="true">✈️</span><em>2027</em></a>
-    <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
-  </div>
-</nav>
-
-<main class="hoja">
-  <div class="col">
-
-    <header class="cabeza">
-      <h1><span data-es>Nuestra línea del tiempo ⏳</span><span data-en>Our timeline ⏳</span></h1>
-      <p>
-        <span data-es>Solo la historia de nosotros dos. Las fechas que no se nos olvidan, y las que todavía faltan. 💙</span>
-        <span data-en>Just the story of the two of us. The dates we do not forget, and the ones still ahead. 💙</span>
-      </p>
-    </header>
-
-    <!-- ===== NOVIEMBRE MÁGICO ===== -->
-    <!-- El texto de Roberto va TAL CUAL. No se edita, no se corrige, no se traduce encima. -->
-    <section class="grupo">
-      <h2 class="grupo__titulo">Mágico Noviembre</h2>
-      <p class="grupo__pie"><span data-es>Escrito por Roberto, noviembre 2026.</span><span data-en>Written by Roberto, November 2026.</span></p>
-
-      <div class="linea">
-
-        <article class="hito" data-dia="11-16">
-          <div class="hito__punto hito__punto--num" aria-hidden="true">16</div>
-          <div class="hito__caja">
-            <span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span>
-            <p class="suyo">El 16 , cumplí 33 años 🎉, deseé al soplar las velas dejar de buscar a mi persona y mi destino. Que fuera Dios quien me la enviara. No yo</p>
-            <p class="trad" data-en>On the 16th, I turned 33 🎉, and blowing out the candles I wished to stop searching for my person and my destiny. That God would be the one to send her to me. Not me.</p>
-          </div>
-        </article>
-
-        <article class="hito" data-dia="11-21">
-          <div class="hito__punto hito__punto--num" aria-hidden="true">21</div>
-          <div class="hito__caja">
-            <span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span>
-            <p class="suyo">21 , sin saber había una persona (Caro) que aún no conocía estaba cumpliendo sus 30 años 🎉.</p>
-            <p class="trad" data-en>On the 21st, without knowing it, there was a person (Caro) I had not met yet who was turning 30 🎉.</p>
-          </div>
-        </article>
-
-        <article class="hito hito--suave" data-dia="11-25">
-          <div class="hito__punto hito__punto--num" aria-hidden="true">25</div>
-          <div class="hito__caja">
-            <span class="hoy" data-es>HOY</span><span class="hoy" data-en>TODAY</span>
-            <p class="suyo">25 , la última persona que le había querido y demostrado mi ser. Cumplía 2 años de fallecida , y llorando le pedía a Dios frente a la placa en el cementerio de ella, que  me dieran una señal , si iba estar solo y si simplemente tenía que acostumbrarme.</p>
-            <p class="trad" data-en>On the 25th, the last person I had loved and shown my true self to. It had been 2 years since she passed, and crying in front of her plaque at her cemetery, I asked God to give me a sign, whether I was going to be alone and whether I simply had to get used to it.</p>
-          </div>
-        </article>
-
-        <article class="hito hito--luz" data-dia="11-28">
-          <div class="hito__punto hito__punto--num" aria-hidden="true">28</div>
-          <div class="hito__caja">
-            <span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span>
-            <p class="suyo">28 , 3 días después de llorar en el cementerio, apareció un destello de luz poderosa en mi vida , 1 semana EXACTA , de ella haber cumplido años me comienza a hablar y desde el primer tarde/noche sacude mi mundo y cambia el ritmo de mi vida ❤️</p>
-            <p class="trad" data-en>On the 28th, 3 days after crying at the cemetery, a flash of powerful light appeared in my life, EXACTLY 1 week after her birthday she starts talking to me and from that first afternoon/evening she shakes my world and changes the rhythm of my life ❤️</p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ===== LO QUE VIENE ===== -->
-    <section class="grupo">
-      <h2 class="grupo__titulo"><span data-es>Lo que viene 💙</span><span data-en>What is coming 💙</span></h2>
-
-      <div class="linea">
-        <article class="hito hito--luz" data-dia="12-24">
-          <div class="hito__punto" aria-hidden="true">🎄</div>
-          <div class="hito__caja">
-            <p class="hito__fecha"><span data-es>24 de diciembre de 2026</span><span data-en>December 24, 2026</span><span class="hoy" data-es>¡HOY!</span><span class="hoy" data-en>TODAY!</span></p>
-            <p class="hito__texto">
-              <span data-es>En la noche. El primer beso de verdad, y por fin sin pantallas de por medio. 💋</span>
-              <span data-en>At night. The first real kiss, and finally no screens in between. 💋</span>
-            </p>
-            <a class="ira" href="cuenta.html"><span data-es>Ver la cuenta regresiva 🎄</span><span data-en>See the countdown 🎄</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <p class="pendiente">
-      <span data-es>Esta línea va creciendo. 📝</span>
-      <span data-en>This timeline keeps growing. 📝</span>
-      <span data-es>Mándeme más fechas importantes y se las voy agregando aquí.</span>
-      <span data-en>Send me more important dates and I will keep adding them here.</span>
-    </p>
-
-  </div>
+<main class="caja">
+  <div class="codigo">503</div>
+  <div class="estado" id="estado">Error de proyecto</div>
+  <h1 id="titulo">Sitio en construcción</h1>
+  <p id="cuerpo">El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Varias partes del sitio estaban intercambiando información de forma incorrecta, así que el contenido se tiene que reconstruir y verificar antes de volver a publicarse.</p>
+  <p class="plazo" id="plazo">Entre 5 y 6 días</p>
+  <p class="registro">data processing: fault detected / deploy halted</p>
+  <button class="idioma" id="idioma" type="button" hidden>English</button>
 </main>
-
 <script>
 (function(){
   "use strict";
-  var h = new Date();
-  var clave = ('0' + (h.getMonth() + 1)).slice(-2) + '-' + ('0' + h.getDate()).slice(-2);
-  document.querySelectorAll('.hito[data-dia]').forEach(function(el){
-    if (el.getAttribute('data-dia') === clave) el.classList.add('hito--hoy');
+  var LL = 'amo-en';
+  var t = {
+    es: {estado:'Error de proyecto', titulo:'Sitio en construcción', cuerpo:'El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Varias partes del sitio estaban intercambiando información de forma incorrecta, así que el contenido se tiene que reconstruir y verificar antes de volver a publicarse.', plazo:'Entre 5 y 6 días', idioma:'English'},
+    en: {estado:'Project error', titulo:'Site under construction', cuerpo:'This site is temporarily offline while a fault in data processing is corrected. Several parts of the site were passing information between each other incorrectly, so the content has to be rebuilt and verified before it is published again.', plazo:'5 to 6 days', idioma:'Español'}
+  };
+  function en(){ try { return localStorage.getItem(LL) === '1'; } catch(e){ return false; } }
+  function pintar(){
+    var x = en() ? t.en : t.es;
+    document.documentElement.lang = en() ? 'en' : 'es-CR';
+    document.getElementById('estado').textContent = x.estado;
+    document.getElementById('titulo').textContent = x.titulo;
+    document.getElementById('cuerpo').textContent = x.cuerpo;
+    document.getElementById('plazo').textContent = x.plazo;
+    document.getElementById('idioma').textContent = x.idioma;
+  }
+  var bot = document.getElementById('idioma');
+  bot.hidden = false;
+  bot.addEventListener('click', function(){
+    try { localStorage.setItem(LL, en() ? '0' : '1'); } catch(e){}
+    pintar();
   });
+  pintar();
 })();
 </script>
 </body>

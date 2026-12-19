@@ -4,290 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F2F8FF">
-<script src="candado.js"></script>
-<noscript><style>body>*{display:none!important}body>noscript{display:block!important}</style></noscript>
-<title>El test de nosotros 💘 (puro juego)</title>
-<link rel="stylesheet" href="comun.css">
-<script src="comun.js"></script>
+<meta name="theme-color" content="#0E1116">
+<title>Error de proyecto</title>
 <style>
-.aviso{
-  background:#fff;border:1px solid #C9D9EE;border-left:4px solid var(--mar);
-  border-radius:.55rem;padding:.95rem 1.05rem;margin-bottom:1.8rem;
-  font-size:.83rem;line-height:1.6;color:#3A4C70;
-}
-.aviso b{
-  display:block;margin-bottom:.4rem;font-size:.68rem;font-weight:800;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--mar);
-}
-
-.cabeza{text-align:center;margin-bottom:1.6rem}
-.cabeza h1{font-size:clamp(1.7rem,7.5vw,2.3rem);font-weight:800;color:var(--rey);line-height:1.12;text-wrap:balance}
-.cabeza p{margin-top:.6rem;color:var(--mar);font-weight:600;text-wrap:balance}
-
-.seccion{margin-top:2.4rem}
-.seccion__h{font-size:1.3rem;font-weight:800;color:var(--rey);line-height:1.2;text-wrap:balance}
-.seccion__p{margin-top:.45rem;color:var(--mar);font-weight:600;font-size:.95rem;line-height:1.45}
-
-/* ---- anillos ---- */
-.anillos{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1.2rem}
-.anillo{background:#fff;border-radius:1.4rem;padding:1rem .7rem;text-align:center;box-shadow:0 10px 24px rgba(14,42,92,.1)}
-.anillo svg{width:min(100%,8.5rem);height:auto;display:block;margin:0 auto}
-.anillo__num{font-size:1.9rem;font-weight:800;fill:var(--rey)}
-.anillo__de{font-size:.62rem;font-weight:700;fill:var(--mar);letter-spacing:.06em}
-.anillo__t{margin-top:.5rem;font-size:.95rem;font-weight:800;color:var(--tinta);line-height:1.2}
-.anillo__s{margin-top:.25rem;font-size:.8rem;color:var(--mar);line-height:1.35}
-.aro{stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.5s cubic-bezier(.2,.8,.3,1)}
-
-/* ---- fichas de lo que coincide ---- */
-.fichas{display:grid;grid-template-columns:repeat(2,1fr);gap:.55rem;margin-top:1.1rem}
-.ficha{
-  background:var(--celeste);border-radius:1.1rem;padding:.7rem .6rem;text-align:center;
-  font-weight:700;font-size:.84rem;line-height:1.25;color:var(--tinta);
-}
-.ficha span{display:block;font-size:1.4rem;line-height:1.5}
-
-/* ---- barras ella vs él ---- */
-.duelo{margin-top:1.2rem;display:grid;gap:1.1rem}
-.fila{background:#fff;border-radius:1.3rem;padding:.9rem 1rem;box-shadow:0 8px 20px rgba(14,42,92,.08)}
-.fila__t{font-weight:800;color:var(--tinta);font-size:.95rem}
-.fila__lee{margin-top:.5rem;font-size:.83rem;color:var(--mar);line-height:1.4}
-.barra{display:grid;grid-template-columns:4.2rem 1fr 2.3rem;gap:.5rem;align-items:center;margin-top:.55rem}
-.barra__q{font-size:.78rem;font-weight:800;letter-spacing:.03em}
-.barra__p{height:.85rem;background:#E7F0FB;border-radius:1rem;overflow:hidden}
-.barra__p i{display:block;height:100%;width:0;border-radius:1rem;transition:width 1.3s cubic-bezier(.2,.8,.3,1)}
-.barra__n{font-size:.85rem;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
-.ella .barra__q,.ella .barra__n{color:#C2365A}
-.ella .barra__p i{background:linear-gradient(90deg,#FFB3C6,var(--rubor))}
-.el .barra__q,.el .barra__n{color:var(--rey)}
-.el .barra__p i{background:linear-gradient(90deg,var(--cielo),var(--rey))}
-
-/* ---- idiomas del cariño ---- */
-.idiomas{display:grid;gap:.7rem;margin-top:1.2rem}
-@media (min-width:34rem){.idiomas{grid-template-columns:1fr 1fr}}
-.carta{border-radius:1.4rem;padding:1.1rem 1rem;box-shadow:0 10px 24px rgba(14,42,92,.1)}
-.carta--ella{background:#FFF4F7;border:2px solid var(--rubor)}
-.carta--el{background:#EFF6FF;border:2px solid var(--cielo)}
-.carta__q{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.carta--ella .carta__q{color:#C2365A}
-.carta--el .carta__q{color:var(--rey)}
-.carta__n{margin-top:.15rem;font-size:1.1rem;font-weight:800;color:var(--tinta)}
-.puntos{margin-top:.8rem;display:grid;gap:.5rem}
-.punto{display:grid;grid-template-columns:1fr 2.6rem;gap:.5rem;align-items:center;font-size:.86rem;font-weight:600;color:var(--tinta)}
-.punto b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
-.punto--cero{opacity:.55}
-.traduccion{
-  margin-top:1.1rem;background:var(--rey);color:#fff;border-radius:1.4rem;padding:1.1rem 1rem;line-height:1.5;
-}
-.traduccion b{color:var(--celeste)}
-
-/* ---- conversaciones pendientes ---- */
-.charlas{margin-top:1.2rem;display:grid;gap:.7rem}
-.charla{background:#fff;border-radius:1.3rem;padding:1rem;box-shadow:0 8px 20px rgba(14,42,92,.08);border-left:5px solid var(--cielo)}
-.charla h3{font-size:1rem;font-weight:800;color:var(--rey);line-height:1.25}
-.charla p{margin-top:.4rem;font-size:.88rem;line-height:1.5;color:var(--tinta)}
-.charla .arreglo{margin-top:.55rem;background:var(--espuma);border-radius:.9rem;padding:.6rem .7rem;font-size:.84rem;color:var(--mar);font-weight:600;line-height:1.4}
-
-/* ---- cierre ---- */
-.cierre{
-  margin-top:2.4rem;background:var(--rey);color:#fff;border-radius:1.6rem;
-  padding:1.4rem 1.1rem;text-align:center;line-height:1.55;
-}
-.cierre b{color:var(--celeste)}
-.letrachica{
-  margin-top:1.6rem;background:#fff;border:1px solid #C9D9EE;border-left:4px solid var(--cielo);
-  border-radius:.55rem;padding:.95rem 1.05rem;
-  font-size:.78rem;line-height:1.6;color:#54688C;text-align:left;
-}
-.letrachica b{
-  display:block;margin-bottom:.4rem;font-size:.66rem;font-weight:800;
-  letter-spacing:.14em;text-transform:uppercase;color:var(--mar);
-}
-@media (prefers-reduced-motion:reduce){
-  .aro,.barra__p i{transition:none}
-}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:1.6rem;
+background:#0E1116;color:#C9D1D9;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+font-size:1rem;line-height:1.6;text-align:center}
+.caja{width:100%;max-width:30rem}
+.codigo{font-size:clamp(2.6rem,14vw,4rem);font-weight:800;letter-spacing:-.02em;color:#F0F6FC;line-height:1}
+.estado{margin-top:.4rem;font-size:.8rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F0883E}
+h1{margin:1.4rem 0 0;font-size:clamp(1.25rem,5.5vw,1.6rem);font-weight:700;color:#F0F6FC;line-height:1.2;text-wrap:balance}
+p{margin:.9rem 0 0;color:#8B949E;text-wrap:balance}
+.plazo{margin-top:1.4rem;display:inline-block;border:1px solid #30363D;border-radius:.6rem;padding:.5rem .9rem;
+font-size:.9rem;font-weight:700;color:#C9D1D9}
+.registro{margin-top:1.6rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;
+color:#484F58;letter-spacing:.02em}
+.idioma{margin-top:1.8rem;font:inherit;font-size:.85rem;font-weight:700;color:#8B949E;background:transparent;
+border:1px solid #30363D;border-radius:.5rem;padding:.45rem .9rem;cursor:pointer}
+.idioma[hidden]{display:none}
 </style>
 </head>
 <body>
-<noscript><div style="position:fixed;inset:0;display:grid;place-items:center;padding:1.6rem;background:#0E1116;color:#C9D1D9;font-family:system-ui,-apple-system,sans-serif;font-size:1rem;line-height:1.6;text-align:center;z-index:2147483647"><div style="max-width:30rem"><div style="font-size:3rem;font-weight:800;color:#F0F6FC;line-height:1">503</div><div style="margin-top:.4rem;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F0883E">Error de proyecto / Project error</div><h1 style="margin:1.2rem 0 0;font-size:1.35rem;font-weight:700;color:#F0F6FC;line-height:1.2">Sitio en construcción<br>Site under construction</h1><p style="margin:.9rem 0 0;color:#8B949E">El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Entre 5 y 6 días.</p><p style="margin:.7rem 0 0;color:#8B949E">This site is temporarily offline while a fault in data processing is corrected. 5 to 6 days.</p></div></div></noscript>
-
-<nav class="navi" aria-label="Secciones">
-  <div class="navi__col">
-    <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
-    <a class="navi__link" href="ququi.html"><span aria-hidden="true">🍫</span><em data-es>Choco QuQi</em><em data-en>Choco QuQi</em></a>
-    <a class="navi__link" href="cuenta.html"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
-    <a class="navi__link" href="linea.html"><span aria-hidden="true">⏳</span><em data-es>Línea</em><em data-en>Timeline</em></a>
-    <a class="navi__link" href="cuento.html"><span aria-hidden="true">📖</span><em data-es>Cuento</em><em data-en>Story</em></a>
-    <a class="navi__link" href="test.html" aria-current="page"><span aria-hidden="true">💘</span><em data-es>Test</em><em data-en>Test</em></a>
-    <a class="navi__link navi__link--nuevo" href="2027.html"><span aria-hidden="true">✈️</span><em>2027</em></a>
-    <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
-  </div>
-</nav>
-
-<main class="hoja">
-  <div class="col">
-
-    <header class="cabeza">
-      <h1><span data-es>El test de nosotros 💘</span><span data-en>Our little test 💘</span></h1>
-    </header>
-
-    <div class="aviso" role="note">
-      <p data-es><b>Aviso</b>Cuestionario de entretenimiento. No es evaluación psicológica ni diagnóstico.</p>
-      <p data-en><b>Disclaimer</b>Entertainment questionnaire. Not a psychological assessment or a diagnosis.</p>
-    </div>
-
-    <section class="seccion">
-      <h2 class="seccion__h"><span data-es>Los dos números 📊</span><span data-en>The two numbers 📊</span></h2>
-      <div class="anillos">
-        <div class="anillo">
-          <svg viewBox="0 0 100 100" role="img" aria-label="Vida diaria: 81 de 100">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#E7F0FB" stroke-width="11"/>
-            <circle class="aro" data-valor="81" cx="50" cy="50" r="42" fill="none" stroke="#1E50C0" stroke-width="11" stroke-linecap="round" transform="rotate(-90 50 50)"/>
-            <text class="anillo__num" x="50" y="52" text-anchor="middle">81</text>
-            <text class="anillo__de" x="50" y="66" text-anchor="middle">DE 100</text>
-          </svg>
-          <p class="anillo__t"><span data-es>Vida diaria</span><span data-en>Daily life</span></p>
-          <p class="anillo__s"><span data-es>Lo más alto del test.</span><span data-en>Highest in the test.</span></p>
-        </div>
-        <div class="anillo">
-          <svg viewBox="0 0 100 100" role="img" aria-label="Cercanía: 63 de 100">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#FFE4EB" stroke-width="11"/>
-            <circle class="aro" data-valor="63" cx="50" cy="50" r="42" fill="none" stroke="#FF8FA8" stroke-width="11" stroke-linecap="round" transform="rotate(-90 50 50)"/>
-            <text class="anillo__num" x="50" y="52" text-anchor="middle" style="fill:#C2365A">63</text>
-            <text class="anillo__de" x="50" y="66" text-anchor="middle" style="fill:#C2365A">DE 100</text>
-          </svg>
-          <p class="anillo__t"><span data-es>Cercanía</span><span data-en>Closeness</span></p>
-          <p class="anillo__s"><span data-es>Faltan tres conversaciones.</span><span data-en>Three conversations missing.</span></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion">
-      <h2 class="seccion__h"><span data-es>En esto ya coincidimos 🏆</span><span data-en>Already agreed 🏆</span></h2>
-      <div class="fichas">
-        <p class="ficha"><span aria-hidden="true">🏠</span><span data-es>Casa tranquila</span><span data-en>Quiet home</span></p>
-        <p class="ficha"><span aria-hidden="true">🧹</span><span data-es>Oficios 50/50</span><span data-en>Chores 50/50</span></p>
-        <p class="ficha"><span aria-hidden="true">💰</span><span data-es>Plata con balance</span><span data-en>Money with balance</span></p>
-        <p class="ficha"><span aria-hidden="true">🏞️</span><span data-es>Aventura y naturaleza</span><span data-en>Adventure and nature</span></p>
-        <p class="ficha"><span aria-hidden="true">👶</span><span data-es>Queremos chiquitos</span><span data-en>We both want kids</span></p>
-        <p class="ficha"><span aria-hidden="true">🔉</span><span data-es>Mismo ruido en casa</span><span data-en>Same noise at home</span></p>
-      </div>
-    </section>
-
-    <section class="seccion">
-      <h2 class="seccion__h"><span data-es>Usted y yo 📈</span><span data-en>You and me 📈</span></h2>
-      <p class="seccion__p"><span data-es>Rosado yo, azul usted.</span><span data-en>Pink me, blue you.</span></p>
-
-      <div class="duelo">
-        <article class="fila">
-          <p class="fila__t"><span data-es>Honestidad</span><span data-en>Honesty</span></p>
-          <div class="barra ella"><span class="barra__q">Carito</span><span class="barra__p"><i data-valor="53"></i></span><span class="barra__n">53</span></div>
-          <div class="barra el"><span class="barra__q">Roberto</span><span class="barra__p"><i data-valor="69"></i></span><span class="barra__n">69</span></div>
-          <p class="fila__lee"><span data-es>Usted es más derecho. 💙</span><span data-en>You are straighter. 💙</span></p>
-        </article>
-
-        <article class="fila">
-          <p class="fila__t"><span data-es>Nos sacude el estrés</span><span data-en>Stress shakes us</span></p>
-          <div class="barra ella"><span class="barra__q">Carito</span><span class="barra__p"><i data-valor="60"></i></span><span class="barra__n">60</span></div>
-          <div class="barra el"><span class="barra__q">Roberto</span><span class="barra__p"><i data-valor="41"></i></span><span class="barra__n">41</span></div>
-          <p class="fila__lee"><span data-es>Usted es el tranquilo. 😌</span><span data-en>You are the calm one. 😌</span></p>
-        </article>
-
-        <article class="fila">
-          <p class="fila__t"><span data-es>Nos pesa el silencio</span><span data-en>Silence weighs on us</span></p>
-          <div class="barra ella"><span class="barra__q">Carito</span><span class="barra__p"><i data-valor="88"></i></span><span class="barra__n">88</span></div>
-          <div class="barra el"><span class="barra__q">Roberto</span><span class="barra__p"><i data-valor="59"></i></span><span class="barra__n">59</span></div>
-          <p class="fila__lee"><span data-es>A los dos, a mí más. 📱</span><span data-en>Both of us, me more. 📱</span></p>
-        </article>
-
-        <article class="fila">
-          <p class="fila__t"><span data-es>Planeamos</span><span data-en>We plan</span></p>
-          <div class="barra ella"><span class="barra__q">Carito</span><span class="barra__p"><i data-valor="91"></i></span><span class="barra__n">91</span></div>
-          <div class="barra el"><span class="barra__q">Roberto</span><span class="barra__p"><i data-valor="66"></i></span><span class="barra__n">66</span></div>
-          <p class="fila__lee"><span data-es>Yo planeo, usted improvisa. 📝</span><span data-en>I plan, you improvise. 📝</span></p>
-        </article>
-      </div>
-    </section>
-
-    <section class="seccion">
-      <h2 class="seccion__h"><span data-es>Idiomas del cariño 💞</span><span data-en>Love languages 💞</span></h2>
-      <p class="seccion__p"><span data-es>Están al revés.</span><span data-en>They are inverted.</span></p>
-
-      <div class="idiomas">
-        <article class="carta carta--ella">
-          <p class="carta__n">Carito 💕</p>
-          <div class="puntos">
-            <p class="punto"><span data-es>Abrazo</span><span data-en>Touch</span><b>100</b></p>
-            <p class="punto"><span data-es>Que me resuelvan</span><span data-en>Practical help</span><b>75</b></p>
-          </div>
-        </article>
-        <article class="carta carta--el">
-          <p class="carta__n">Roberto 💙</p>
-          <div class="puntos">
-            <p class="punto"><span data-es>Detalles y regalitos</span><span data-en>Gifts and details</span><b>100</b></p>
-            <p class="punto"><span data-es>Palabras bonitas</span><span data-en>Kind words</span><b>75</b></p>
-            <p class="punto punto--cero"><span data-es>Resolver cosas</span><span data-en>Practical help</span><b>0</b></p>
-          </div>
-        </article>
-      </div>
-
-      <p class="traduccion">
-        <span data-es>Usted da detalles. Yo necesito abrazo. <b>No es falta de amor, es idioma distinto.</b> 💙</span>
-        <span data-en>You give details. I need touch. <b>Not a lack of love, just a different language.</b> 💙</span>
-      </p>
-    </section>
-
-    <section class="seccion">
-      <h2 class="seccion__h"><span data-es>Nos faltan tres charlas 🗣️</span><span data-en>Three talks pending 🗣️</span></h2>
-
-      <div class="charlas">
-        <article class="charla">
-          <h3><span data-es>1. Idiomas distintos</span><span data-en>1. Different languages</span></h3>
-          <p class="arreglo"><span data-es>💡 Pedirlo sin pena: «hoy necesito un abrazo».</span><span data-en>💡 Just ask: "today I need a hug".</span></p>
-        </article>
-        <article class="charla">
-          <h3><span data-es>2. Peleamos a destiempo</span><span data-en>2. Different clocks</span></h3>
-          <p class="arreglo"><span data-es>💡 Veinte minutos con reloj, y hablamos.</span><span data-en>💡 Twenty minutes on the clock, then we talk.</span></p>
-        </article>
-        <article class="charla">
-          <h3><span data-es>3. La plata</span><span data-en>3. Money</span></h3>
-          <p class="arreglo"><span data-es>💡 Decirlo antes de que sea reclamo.</span><span data-en>💡 Say it before it becomes a complaint.</span></p>
-        </article>
-      </div>
-    </section>
-
-    <p class="cierre">
-      <span data-es>Coincidimos en lo que <b>cuesta cambiar</b>. Fallamos en lo que <b>se aprende</b>. Está al derecho, guapo. 💙</span>
-      <span data-en>We match on what is <b>hard to change</b>. We differ on what <b>can be learned</b>. Right way round, handsome. 💙</span>
-    </p>
-
-    <div class="letrachica" role="note">
-      <p data-es><b>Nota sobre los datos</b>Cada quien contestó por su cuenta. Las respuestas de Roberto salieron con calidad 80 de 100, así que sus cifras son las menos firmes. Punto de partida para conversar, no conclusión.</p>
-      <p data-en><b>Note on the data</b>Each person answered separately. Roberto's answers were rated 80 out of 100 for quality, so his figures are the least firm. A starting point for conversation, not a conclusion.</p>
-    </div>
-
-  </div>
+<main class="caja">
+  <div class="codigo">503</div>
+  <div class="estado" id="estado">Error de proyecto</div>
+  <h1 id="titulo">Sitio en construcción</h1>
+  <p id="cuerpo">El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Varias partes del sitio estaban intercambiando información de forma incorrecta, así que el contenido se tiene que reconstruir y verificar antes de volver a publicarse.</p>
+  <p class="plazo" id="plazo">Entre 5 y 6 días</p>
+  <p class="registro">data processing: fault detected / deploy halted</p>
+  <button class="idioma" id="idioma" type="button" hidden>English</button>
 </main>
-
 <script>
 (function(){
   "use strict";
-  var VUELTA = 2 * Math.PI * 42; /* 263.9 */
-
-  function en(){ return document.documentElement.lang === "en"; }
-
-  /* ---- anillos y barritas se llenan solos ---- */
-  function llenar(){
-    document.querySelectorAll(".aro").forEach(function(a){
-      var v = parseInt(a.getAttribute("data-valor"), 10) || 0;
-      a.style.strokeDashoffset = (VUELTA - VUELTA * v / 100).toFixed(1);
-    });
-    document.querySelectorAll(".barra__p i").forEach(function(b){
-      b.style.width = (parseInt(b.getAttribute("data-valor"), 10) || 0) + "%";
-    });
+  var LL = 'amo-en';
+  var t = {
+    es: {estado:'Error de proyecto', titulo:'Sitio en construcción', cuerpo:'El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Varias partes del sitio estaban intercambiando información de forma incorrecta, así que el contenido se tiene que reconstruir y verificar antes de volver a publicarse.', plazo:'Entre 5 y 6 días', idioma:'English'},
+    en: {estado:'Project error', titulo:'Site under construction', cuerpo:'This site is temporarily offline while a fault in data processing is corrected. Several parts of the site were passing information between each other incorrectly, so the content has to be rebuilt and verified before it is published again.', plazo:'5 to 6 days', idioma:'Español'}
+  };
+  function en(){ try { return localStorage.getItem(LL) === '1'; } catch(e){ return false; } }
+  function pintar(){
+    var x = en() ? t.en : t.es;
+    document.documentElement.lang = en() ? 'en' : 'es-CR';
+    document.getElementById('estado').textContent = x.estado;
+    document.getElementById('titulo').textContent = x.titulo;
+    document.getElementById('cuerpo').textContent = x.cuerpo;
+    document.getElementById('plazo').textContent = x.plazo;
+    document.getElementById('idioma').textContent = x.idioma;
   }
-  setTimeout(llenar, 250);
-
+  var bot = document.getElementById('idioma');
+  bot.hidden = false;
+  bot.addEventListener('click', function(){
+    try { localStorage.setItem(LL, en() ? '0' : '1'); } catch(e){}
+    pintar();
+  });
+  pintar();
 })();
 </script>
 </body>
