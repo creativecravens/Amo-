@@ -41,6 +41,7 @@
     '.candado__caja{width:100%;max-width:23rem;background:#fff;border:3px solid #CFE7FC;border-radius:1.6rem;',
     'padding:2rem 1.3rem 1.6rem;box-shadow:0 14px 34px rgba(14,42,92,.16)}',
     '.candado__icono{font-size:3.1rem;line-height:1;cursor:default;user-select:none;-webkit-user-select:none}',
+    '.candado__estado{margin:.6rem 0 0;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#FF8FA8}',
     '.candado__titulo{margin:.9rem 0 0;font-size:1.45rem;font-weight:800;color:#1E50C0;line-height:1.15;text-wrap:balance}',
     '.candado__texto{margin:.9rem 0 0;font-weight:600;color:#2F7FD8;text-wrap:balance}',
     '.candado__plazo{margin:1rem auto 0;display:inline-block;background:#EFF6FF;border:2px dashed #7DB9F3;border-radius:1rem;',
@@ -66,6 +67,7 @@
 
   var texto = {
     es: {
+      estado: 'Error de proyecto',
       titulo: 'Sitio en construcción',
       cuerpo: 'Estoy analizando el sitio completo. Varias páginas se estaban conectando entre ellas y el complemento nuevo hay que corregirlo antes de volver a subir la información correcta.',
       plazo: 'Entre 5 y 6 días',
@@ -76,6 +78,7 @@
       idioma: 'English'
     },
     en: {
+      estado: 'Project error',
       titulo: 'Site under construction',
       cuerpo: 'The whole site is being analyzed. Several pages were linking into each other and the new add-in has to be corrected before the right information goes back up.',
       plazo: '5 to 6 days',
@@ -98,6 +101,7 @@
     capa.id = 'candado';
     capa.innerHTML = '<form class="candado__caja" novalidate>' +
       '<div class="candado__icono" aria-hidden="true">🚧</div>' +
+      '<p class="candado__estado"></p>' +
       '<h1 class="candado__titulo"></h1>' +
       '<p class="candado__texto"></p>' +
       '<p class="candado__plazo"></p>' +
@@ -113,6 +117,7 @@
 
     var forma  = capa.querySelector('form');
     var icono  = capa.querySelector('.candado__icono');
+    var estado = capa.querySelector('.candado__estado');
     var titulo = capa.querySelector('.candado__titulo');
     var cuerpo = capa.querySelector('.candado__texto');
     var plazo  = capa.querySelector('.candado__plazo');
@@ -125,6 +130,7 @@
 
     function pintar(){
       var t = enIngles() ? texto.en : texto.es;
+      estado.textContent = t.estado;
       titulo.textContent = t.titulo;
       cuerpo.textContent = t.cuerpo;
       plazo.textContent = t.plazo;
