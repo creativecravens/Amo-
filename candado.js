@@ -1,24 +1,18 @@
-/* candado compartido: pide el nombre antes de mostrar la cartica */
+/* candado compartido: aviso de sitio en construcción sobre todas las páginas.
+   Puerta escondida: 5 toques en el 🚧 muestran el campo.
+   CLAVES va vacío a propósito: así no abre nadie hasta que Caro ponga la llave nueva. */
 (function(){
   "use strict";
   var LLAVE = 'amo-abierto';
   var IDIOMA = 'amo-en';
-  var CLAVES = [
-    'tehamordidounperro', 'teamordidounperro',
-    'tehamordidoelperro', 'teamordidoelperro',
-    'tehamordiounperro',  'teamordiounperro',
-    'tehamordidoalgunperro'
-  ];
+  var CLAVES = [];
 
   function limpiar(t){
     return (t || '')
-      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .replace(/[^a-z0-9]/g, '');
   }
-
-  var BASE = 4;
-  var TOPE = 12;
 
   function hoyTexto(){
     var d = new Date();
@@ -26,24 +20,10 @@
   }
   var HOY = hoyTexto();
 
-  var dias = 0, ultimo = '', estrena = false;
-  try {
-    dias = parseInt(localStorage.getItem('amo-dias'), 10) || 0;
-    ultimo = localStorage.getItem('amo-ultimo') || '';
-  } catch(e){}
-  if (ultimo !== HOY){
-    estrena = dias > 0;
-    dias = dias + 1;
-    try {
-      localStorage.setItem('amo-dias', String(dias));
-      localStorage.setItem('amo-ultimo', HOY);
-    } catch(e){}
-  }
-  var GANADAS = Math.min(BASE + (dias - 1), TOPE);
-
-  var abierto = false;
-  try { abierto = localStorage.getItem(LLAVE) === HOY; } catch(e){}
-  if (abierto) return;
+  /* se borra cualquier apertura vieja: nadie entra con lo de antes */
+  try { localStorage.removeItem(LLAVE); } catch(e){}
+  try { localStorage.removeItem('amo-dias'); } catch(e){}
+  try { localStorage.removeItem('amo-ultimo'); } catch(e){}
 
   var raiz = document.documentElement;
   raiz.setAttribute('data-candado', '1');
@@ -60,67 +40,50 @@
     '#candado *{box-sizing:border-box}',
     '.candado__caja{width:100%;max-width:23rem;background:#fff;border:3px solid #CFE7FC;border-radius:1.6rem;',
     'padding:2rem 1.3rem 1.6rem;box-shadow:0 14px 34px rgba(14,42,92,.16)}',
-    '.candado__icono{font-size:3.1rem;line-height:1;animation:candadoLatido 2.4s ease-in-out infinite}',
-    '@keyframes candadoLatido{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}',
+    '.candado__icono{font-size:3.1rem;line-height:1;cursor:default;user-select:none;-webkit-user-select:none}',
     '.candado__titulo{margin:.9rem 0 0;font-size:1.45rem;font-weight:800;color:#1E50C0;line-height:1.15;text-wrap:balance}',
-    '.candado__pie{margin:.6rem 0 0;font-weight:600;color:#2F7FD8;text-wrap:balance}',
-    '.candado__pista{margin:.9rem auto 0;display:inline-block;background:#EFF6FF;border:2px dashed #7DB9F3;border-radius:1rem;padding:.5rem .9rem;font-weight:800;color:#1E50C0;letter-spacing:.06em;font-size:.95rem}',
-    '.candado__campo{display:block;width:100%;margin-top:1.4rem;padding:.85rem 1rem;text-align:center;',
+    '.candado__texto{margin:.9rem 0 0;font-weight:600;color:#2F7FD8;text-wrap:balance}',
+    '.candado__plazo{margin:1rem auto 0;display:inline-block;background:#EFF6FF;border:2px dashed #7DB9F3;border-radius:1rem;',
+    'padding:.5rem .9rem;font-weight:800;color:#1E50C0;font-size:.95rem}',
+    '.candado__firma{margin:1.2rem 0 0;font-size:.9rem;font-weight:700;color:#7DB9F3}',
+    '.candado__puerta{display:none}',
+    '.candado__puerta.visible{display:block}',
+    '.candado__campo{display:block;width:100%;margin-top:1.3rem;padding:.85rem 1rem;text-align:center;',
     'font:inherit;font-weight:700;color:#0E2A5C;background:#F2F8FF;border:3px solid #CFE7FC;border-radius:1.1rem}',
     '.candado__campo:focus{outline:3px solid #FF8FA8;outline-offset:2px;border-color:#7DB9F3}',
-    '.candado__boton{width:100%;margin-top:.8rem;padding:.9rem 1rem;font:inherit;font-weight:800;font-size:1.1rem;',
+    '.candado__boton{width:100%;margin-top:.7rem;padding:.9rem 1rem;font:inherit;font-weight:800;font-size:1.1rem;',
     'color:#fff;background:#1E50C0;border:0;border-radius:1.2rem;cursor:pointer;box-shadow:0 8px 18px rgba(14,42,92,.18);',
     'transition:transform .18s ease}',
     '.candado__boton:hover{transform:scale(1.03)}',
-    '.candado__error{margin:.8rem 0 0;min-height:1.4rem;font-weight:700;color:#FF8FA8}',
+    '.candado__error{margin:.7rem 0 0;min-height:1.4rem;font-weight:700;color:#FF8FA8}',
     '.candado__idioma{margin-top:1.1rem;font:inherit;font-weight:700;font-size:.9rem;color:#2F7FD8;',
     'background:transparent;border:0;cursor:pointer;text-decoration:underline}',
     '.candado__tiembla{animation:candadoTiembla .3s}',
     '@keyframes candadoTiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}',
-    '.candado__ganado{margin:1.5rem 0 0;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7DB9F3}',
-    '.candado__puntos{display:flex;gap:.38rem;justify-content:center;align-items:center;margin-top:.55rem;flex-wrap:wrap}',
-    '.candado__punto{width:.72rem;height:.72rem;border-radius:50%;background:#E6F0FB;box-shadow:inset 0 0 0 2px #DCEAF9}',
-    '.candado__punto--si{background:#1E50C0;box-shadow:0 2px 6px rgba(30,80,192,.35)}',
-    '.candado__punto--nuevo{animation:candadoEnciende 1.6s ease-out 1}',
-    '@keyframes candadoEnciende{0%{transform:scale(.3);background:#E6F0FB;box-shadow:0 0 0 0 rgba(30,80,192,.55)}',
-    '45%{transform:scale(1.45);background:#1E50C0;box-shadow:0 0 0 .55rem rgba(30,80,192,0)}',
-    '100%{transform:scale(1);background:#1E50C0}}',
-    '.candado__mas{font-weight:800;color:#7DB9F3;font-size:1rem;line-height:1;margin-left:.15rem}',
-    '.candado__estrena{margin:.9rem 0 0;font-size:.92rem;font-weight:800;color:#1E50C0;text-wrap:balance}',
-    '.candado__nota{margin:1.2rem 0 0;font-size:.86rem;font-weight:600;color:#7DB9F3;text-wrap:balance}',
-    '.candado__premio{font-size:1.5rem;font-weight:800;color:#1E50C0;line-height:1.3;white-space:pre-line;text-wrap:balance;padding:2.4rem .5rem}',
-    '@media (prefers-reduced-motion:reduce){.candado__icono,.candado__tiembla{animation:none}}'
+    '@media (prefers-reduced-motion:reduce){.candado__tiembla{animation:none}}'
   ].join('');
   (document.head || raiz).appendChild(estilo);
 
   var texto = {
     es: {
-      titulo: '¿Te ha mordido un perro? 🐕',
-      pie: '',
-      pista: '🐕 🦷 ❓  te ha m_____ un p____',
-      ganado: 'lo que llevás ganado',
-      campo: 'la pregunta completa',
+      titulo: 'Sitio en construcción',
+      cuerpo: 'Estoy analizando el sitio completo. Varias páginas se estaban conectando entre ellas y el complemento nuevo hay que corregirlo antes de volver a subir la información correcta.',
+      plazo: 'Entre 5 y 6 días',
+      firma: 'Gracias por la paciencia. 💙',
+      campo: 'la llave',
       boton: 'Abrir',
-      nota: '',
-      estrena: 'Se encendió una más. ✨',
-      error: 'Esa no es. 🐕',
-      premio: 'Abriste esta.\nNo todas.',
-      idioma: 'English',
-      etiqueta: 'La llave es la pregunta del perro'
+      error: 'Esa no es.',
+      idioma: 'English'
     },
     en: {
-      titulo: 'Has a dog bitten you? 🐕',
-      pie: '',
-      pista: '🐕 🦷 ❓  te ha m_____ un p____',
-      ganado: 'what you have earned',
-      campo: 'the whole question',
+      titulo: 'Site under construction',
+      cuerpo: 'The whole site is being analyzed. Several pages were linking into each other and the new add-in has to be corrected before the right information goes back up.',
+      plazo: '5 to 6 days',
+      firma: 'Thanks for your patience. 💙',
+      campo: 'the key',
       boton: 'Open',
-      nota: '',
-      estrena: 'One more lit up. ✨',
-      error: 'Not that one. 🐕',
-      premio: 'You opened this one.\nNot all of them.',
-      idioma: 'Español',
-      etiqueta: 'The key is the dog question'
+      error: 'Not that one.',
+      idioma: 'Español'
     }
   };
 
@@ -133,82 +96,74 @@
 
     var capa = document.createElement('div');
     capa.id = 'candado';
-    var puntos = '';
-    for (var i = 0; i < 12; i++){
-      var cls = 'candado__punto';
-      if (i < GANADAS) cls += ' candado__punto--si';
-      if (estrena && i === GANADAS - 1) cls += ' candado__punto--nuevo';
-      puntos += '<span class="' + cls + '"></span>';
-    }
-    puntos += '<span class="candado__mas">?</span>';
-
     capa.innerHTML = '<form class="candado__caja" novalidate>' +
-      '<div class="candado__icono" aria-hidden="true">🔒💙</div>' +
+      '<div class="candado__icono" aria-hidden="true">🚧</div>' +
       '<h1 class="candado__titulo"></h1>' +
-      '<p class="candado__pie"></p>' +
-      '<p class="candado__pista" aria-hidden="true"></p>' +
-      '<p class="candado__ganado"></p>' +
-      '<div class="candado__puntos" aria-hidden="true">' + puntos + '</div>' +
+      '<p class="candado__texto"></p>' +
+      '<p class="candado__plazo"></p>' +
+      '<p class="candado__firma"></p>' +
+      '<div class="candado__puerta">' +
       '<input class="candado__campo" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
       '<button class="candado__boton" type="submit"></button>' +
       '<p class="candado__error" role="alert" aria-live="polite"></p>' +
-      '<p class="candado__estrena"></p>' +
-      '<p class="candado__nota"></p>' +
+      '</div>' +
       '<button class="candado__idioma" type="button"></button>' +
       '</form>';
     raiz.appendChild(capa);
 
     var forma  = capa.querySelector('form');
+    var icono  = capa.querySelector('.candado__icono');
     var titulo = capa.querySelector('.candado__titulo');
-    var pie    = capa.querySelector('.candado__pie');
-    var pista  = capa.querySelector('.candado__pista');
+    var cuerpo = capa.querySelector('.candado__texto');
+    var plazo  = capa.querySelector('.candado__plazo');
+    var firma  = capa.querySelector('.candado__firma');
+    var puerta = capa.querySelector('.candado__puerta');
     var campo  = capa.querySelector('.candado__campo');
     var boton  = capa.querySelector('.candado__boton');
     var error  = capa.querySelector('.candado__error');
     var cambio = capa.querySelector('.candado__idioma');
-    var ganado = capa.querySelector('.candado__ganado');
-    var nota   = capa.querySelector('.candado__nota');
-    var brote  = capa.querySelector('.candado__estrena');
 
     function pintar(){
       var t = enIngles() ? texto.en : texto.es;
       titulo.textContent = t.titulo;
-      pie.textContent = t.pie;
-      pie.style.display = t.pie ? '' : 'none';
-      if (pista) pista.textContent = t.pista;
+      cuerpo.textContent = t.cuerpo;
+      plazo.textContent = t.plazo;
+      firma.textContent = t.firma;
       campo.placeholder = t.campo;
-      campo.setAttribute('aria-label', t.etiqueta);
-      ganado.textContent = t.ganado;
-      nota.textContent = t.nota;
-      nota.style.display = t.nota ? '' : 'none';
-      brote.textContent = estrena ? t.estrena : '';
+      campo.setAttribute('aria-label', t.campo);
       boton.textContent = t.boton;
       cambio.textContent = t.idioma;
       error.textContent = '';
     }
     pintar();
 
+    /* puerta escondida: 5 toques seguidos en el 🚧 */
+    var toques = 0, reloj = null;
+    icono.addEventListener('click', function(){
+      toques++;
+      clearTimeout(reloj);
+      reloj = setTimeout(function(){ toques = 0; }, 1600);
+      if (toques >= 5){
+        toques = 0;
+        puerta.classList.add('visible');
+        campo.focus();
+      }
+    });
+
     cambio.addEventListener('click', function(){
       var en = enIngles();
       try { localStorage.setItem(IDIOMA, en ? '0' : '1'); } catch(e){}
       raiz.lang = en ? 'es-CR' : 'en';
       pintar();
-      campo.focus();
     });
 
     forma.addEventListener('submit', function(ev){
       ev.preventDefault();
-      if (CLAVES.indexOf(limpiar(campo.value)) !== -1){
+      if (CLAVES.length && CLAVES.indexOf(limpiar(campo.value)) !== -1){
         try { localStorage.setItem(LLAVE, HOY); } catch(e){}
-        var bien = enIngles() ? texto.en : texto.es;
-        forma.innerHTML = '<div class="candado__icono" aria-hidden="true">💙</div>' +
-                          '<p class="candado__premio"></p>';
-        forma.querySelector('.candado__premio').textContent = bien.premio;
-        setTimeout(function(){
-          raiz.removeAttribute('data-candado');
-          capa.remove();
-          estilo.remove();
-        }, 2200);
+        raiz.removeAttribute('data-candado');
+        capa.remove();
+        estilo.remove();
         return;
       }
       var t = enIngles() ? texto.en : texto.es;
@@ -219,8 +174,6 @@
       void forma.offsetWidth;
       forma.classList.add('candado__tiembla');
     });
-
-    campo.focus();
   }
 
   if (document.readyState === 'loading'){
