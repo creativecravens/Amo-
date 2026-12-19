@@ -69,7 +69,7 @@
     es: {
       estado: 'Error de proyecto',
       titulo: 'Sitio en construcción',
-      cuerpo: 'Estoy analizando el sitio completo. Varias páginas se estaban conectando entre ellas y el complemento nuevo hay que corregirlo antes de volver a subir la información correcta.',
+      cuerpo: 'El sitio está temporalmente fuera de línea mientras se corrige una falla en el procesamiento de datos. Varias partes del sitio estaban intercambiando información de forma incorrecta, así que el contenido se tiene que reconstruir y verificar antes de volver a publicarse.',
       plazo: 'Entre 5 y 6 días',
       firma: 'Gracias por la paciencia. 💙',
       campo: 'la llave',
@@ -80,7 +80,7 @@
     en: {
       estado: 'Project error',
       titulo: 'Site under construction',
-      cuerpo: 'The whole site is being analyzed. Several pages were linking into each other and the new add-in has to be corrected before the right information goes back up.',
+      cuerpo: 'This site is temporarily offline while a fault in data processing is corrected. Several parts of the site were passing information between each other incorrectly, so the content has to be rebuilt and verified before it is published again.',
       plazo: '5 to 6 days',
       firma: 'Thanks for your patience. 💙',
       campo: 'the key',
