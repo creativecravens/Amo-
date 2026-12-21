@@ -53,6 +53,34 @@ h1{font-size:clamp(1.8rem,8.5vw,2.5rem);font-weight:800;color:#fff;line-height:1
 .llego{display:none;margin-top:1.4rem;font-size:1.4rem;font-weight:800;color:#FFD166}
 .llego.visible{display:block}
 @media (prefers-reduced-motion:reduce){.arbol{animation:none}}
+
+/* ---- Lo que nos vamos a decir ---- */
+.decir{
+  margin:1.6rem auto 0;max-width:30rem;padding:1.1rem 1rem 1.2rem;
+  border-radius:1.4rem;background:rgba(255,255,255,.07);
+  border:2px solid rgba(207,231,252,.35);backdrop-filter:blur(3px);text-align:left;
+}
+.decir__q{margin-bottom:.4rem}
+.decir__h{font-size:1.18rem;font-weight:800;color:#fff;line-height:1.2;text-wrap:balance}
+.decir__i{margin-top:.35rem;font-size:.86rem;color:#CFE7FC;line-height:1.45}
+.burbus{display:grid;gap:.6rem;margin-top:.9rem;list-style:none;padding:0}
+.burbu{
+  display:grid;grid-template-columns:2.3rem 1fr;gap:.1rem .65rem;width:100%;text-align:left;
+  padding:.8rem .9rem;border-radius:1.1rem 1.1rem 1.1rem .3rem;
+  background:#F2F8FF;color:#0E2A5C;border:0;font:inherit;cursor:pointer;
+  box-shadow:0 3px 0 rgba(10,30,70,.45);transition:transform .14s ease, box-shadow .14s ease;
+}
+.burbu:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(10,30,70,.45)}
+.burbu__e{grid-row:1/3;font-size:1.5rem;line-height:1;align-self:center}
+.burbu__a{font-size:1.02rem;font-weight:800;line-height:1.3}
+.burbu__b{
+  grid-column:2;font-size:.9rem;font-weight:700;color:#1E50C0;line-height:1.4;
+  max-height:0;opacity:0;overflow:hidden;transition:max-height .3s ease, opacity .25s ease, margin-top .3s ease;
+}
+.burbu.abierta{border-radius:1.1rem 1.1rem .3rem 1.1rem;background:#fff}
+.burbu.abierta .burbu__b{max-height:6rem;opacity:1;margin-top:.3rem}
+.decir__f{margin-top:.9rem;text-align:center;font-weight:800;color:#CFE7FC;font-size:.92rem}
+@media (prefers-reduced-motion: reduce){.burbu,.burbu__b{transition:none}}
 </style>
 </head>
 <body>
@@ -61,7 +89,7 @@ h1{font-size:clamp(1.8rem,8.5vw,2.5rem);font-weight:800;color:#fff;line-height:1
   <div class="navi__col">
     <a class="navi__link navi__link--nuevo" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
     <a class="navi__link" href="ququi.html"><span aria-hidden="true">🍫</span><em data-es>Choco QuQi</em><em data-en>Choco QuQi</em></a>
-    <a class="navi__link" href="cuenta.html" aria-current="page"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
+    <a class="navi__link navi__link--nuevo" href="cuenta.html" aria-current="page"><span aria-hidden="true">🎄</span><em data-es>El 24</em><em data-en>Dec 24</em></a>
     <a class="navi__link" href="linea.html"><span aria-hidden="true">⏳</span><em data-es>Línea</em><em data-en>Timeline</em></a>
     <a class="navi__link" href="cuento.html"><span aria-hidden="true">📖</span><em data-es>Cuento</em><em data-en>Story</em></a>
     <a class="navi__link" href="test.html"><span aria-hidden="true">💘</span><em data-es>Test</em><em data-en>Test</em></a>
@@ -89,6 +117,38 @@ h1{font-size:clamp(1.8rem,8.5vw,2.5rem);font-weight:800;color:#fff;line-height:1
       <div class="casilla"><span class="num" data-reloj="segundos">--</span><span class="rot" data-rot="segundos">SEG</span></div>
     </div>
     <p class="llego" id="llego"><span data-es>¡Llegó el día! 🎉💋</span><span data-en>The day is here! 🎉💋</span></p>
+
+    <section class="decir">
+      <p class="decir__q"><span class="nuevo">nuevo</span></p>
+      <h2 class="decir__h"><span data-es>Lo que nos vamos a decir en la cara 🗣️</span><span data-en>What we get to say to each other’s face 🗣️</span></h2>
+      <p class="decir__i"><span data-es>Estas tres las hemos dicho escribiendo todo el año. El 24 se dicen en voz alta. Tóquelas.</span><span data-en>We have typed these three all year. On the 24th they get said out loud. Tap them.</span></p>
+
+      <ul class="burbus">
+        <li>
+          <button class="burbu" type="button" data-vuelta="1">
+            <span class="burbu__e" aria-hidden="true">🐕</span>
+            <span class="burbu__a"><span data-es>¿Te ha mordido un perro?</span><span data-en>Has a dog ever bitten you?</span></span>
+            <span class="burbu__b"><span data-es>Sí. Usted. Y no me he quejado. 😏</span><span data-en>Yes. You. And I have not complained. 😏</span></span>
+          </button>
+        </li>
+        <li>
+          <button class="burbu" type="button" data-vuelta="1">
+            <span class="burbu__e" aria-hidden="true">🥪</span>
+            <span class="burbu__a"><span data-es>Te mortadela</span><span data-en>Te mortadela</span></span>
+            <span class="burbu__b"><span data-es>Yo te mortadela más. Y con pan. 🤭</span><span data-en>I mortadela you more. With bread. 🤭</span></span>
+          </button>
+        </li>
+        <li>
+          <button class="burbu" type="button" data-vuelta="1">
+            <span class="burbu__e" aria-hidden="true">🌋</span>
+            <span class="burbu__a"><span data-es>Lava you</span><span data-en>Lava you</span></span>
+            <span class="burbu__b"><span data-es>Lava you too, tortirico. 💙</span><span data-en>Lava you too, tortirico. 💙</span></span>
+          </button>
+        </li>
+      </ul>
+
+      <p class="decir__f"><span data-es>Ya mismo dejan de ser texto. 💙</span><span data-en>Any day now they stop being text. 💙</span></p>
+    </section>
 
     <div class="tarjeta">
       <h2><span data-es>El plan de esa noche 🌙</span><span data-en>The plan for that night 🌙</span></h2>
@@ -142,6 +202,19 @@ h1{font-size:clamp(1.8rem,8.5vw,2.5rem);font-weight:800;color:#fff;line-height:1
   tic();
   setInterval(tic, 1000);
   document.addEventListener('idioma', tic);
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var burbus = [].slice.call(document.querySelectorAll('.burbu'));
+  burbus.forEach(function(b){
+    b.addEventListener('click', function(){
+      var abierta = b.classList.toggle('abierta');
+      b.setAttribute('aria-expanded', abierta ? 'true' : 'false');
+    });
+    b.setAttribute('aria-expanded', 'false');
+  });
 })();
 </script>
 </body>
