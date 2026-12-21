@@ -526,6 +526,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---- Gustos: pestañas con iconito y dato clave ---- */
 .pestana span{display:block;font-size:1.35rem;line-height:1.25}
+.pestana--nuevo{position:relative}
+.pestana--nuevo::after{
+  content:"";position:absolute;top:.3rem;right:.42rem;
+  width:.5rem;height:.5rem;border-radius:50%;background:#E5262B;
+  box-shadow:0 0 0 2px #fff;
+}
 .gusto .titulo--chico{margin-top:0}
 .gusto .foto img{background:#fff}
 .dato-clave{
@@ -730,7 +736,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="recien__q"><span class="nuevo">nuevo</span> <span>de hoy</span></p>
       <p class="recien__i">Le dejé cuatro cositas nuevas. Las de la barra con puntito rojo. 👀</p>
       <ul class="recien__l">
-        <li><a href="#datos"><span aria-hidden="true">💌</span><b>Aquí mismo</b><em>Las alergias de los dos y lo que no comemos</em></a></li>
+        <li><a href="#datos"><span aria-hidden="true">💌</span><b>Aquí mismo</b><em>Las alergias, lo que no comemos, y Flor de Loto en Juntos</em></a></li>
         <li><a href="cuenta.html"><span aria-hidden="true">🎄</span><b>El 24</b><em>Las tres frases que por fin nos vamos a decir</em></a></li>
         <li><a href="test.html"><span aria-hidden="true">💘</span><b>Test</b><em>Fondo nuevo: kintsugi, el oro que repara lo roto</em></a></li>
         <li><a href="2027.html"><span aria-hidden="true">✈️</span><b>2027</b><em>Todos los vuelos míos para ir a verlo</em></a></li>
@@ -1028,7 +1034,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="pestanas pestanas--tres" role="tablist" aria-label="De quién son los gustos">
         <button class="pestana" type="button" role="tab" id="tab-g-caro" aria-controls="panel-g-caro" aria-selected="true"><span aria-hidden="true">🎬</span>Carito</button>
         <button class="pestana" type="button" role="tab" id="tab-g-rober" aria-controls="panel-g-rober" aria-selected="false"><span aria-hidden="true">🍫</span>Roberto</button>
-        <button class="pestana" type="button" role="tab" id="tab-g-dos" aria-controls="panel-g-dos" aria-selected="false"><span aria-hidden="true">💙</span>Juntos</button>
+        <button class="pestana pestana--nuevo" type="button" role="tab" id="tab-g-dos" aria-controls="panel-g-dos" aria-selected="false"><span aria-hidden="true">💙</span>Juntos</button>
       </div>
 
       <div class="gusto" id="panel-g-caro" role="tabpanel" aria-labelledby="tab-g-caro">
@@ -1094,8 +1100,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       </div>
 
       <div class="gusto" id="panel-g-dos" role="tabpanel" aria-labelledby="tab-g-dos" hidden>
-        <h3 class="titulo titulo--chico">Lo que nos gusta juntos 💙</h3>
+        <h3 class="titulo titulo--chico">Lo que nos gusta juntos 💙 <span class="nuevo">nuevo</span></h3>
         <ul class="gustos">
+          <li><span>🥡</span><span>A los dos nos encanta <b>Flor de Loto</b>, por La Sabana. La comida china de ahí nos fascina. 😋</span></li>
+          <li><span>🌫️</span><span>Los dos somos <b>alérgicos al polvo</b>. Hasta en eso coincidimos.</span></li>
           <li><span>🍝</span><span>A los dos nos encanta <b>la pasta</b>: es nuestra comida favorita.</span></li>
           <li><span>💧</span><span>Nos encanta <b>hidratarnos</b>. Siempre estamos tomando agua juntos. Este dato es muy importante.</span></li>
           <li><span>🌊</span><span>Nos encanta <b>el agua</b>: mar, piscina y lluvia.</span></li>
