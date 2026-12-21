@@ -533,7 +533,26 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:var(--celeste);font-weight:600;line-height:1.4;
 }
 .dato-clave b{font-weight:800;color:var(--rey)}
-.portada__nuevo{margin-top:1.1rem;font-size:.95rem}
+.recien{
+  margin:1.4rem auto 0;max-width:24rem;text-align:left;
+  padding:1rem 1rem 1.1rem;border-radius:1.4rem;
+  background:#fff;border:3px solid var(--celeste);
+  box-shadow:0 8px 24px rgba(30,80,192,.14);
+}
+.recien__q{display:flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:800;
+  color:var(--mar);text-transform:uppercase;letter-spacing:.1em}
+.recien__i{margin-top:.45rem;font-size:.95rem;font-weight:700;color:var(--tinta);line-height:1.4}
+.recien__l{display:grid;gap:.45rem;margin-top:.8rem;list-style:none;padding:0}
+.recien__l a{
+  display:grid;grid-template-columns:1.9rem 1fr;gap:.1rem .6rem;align-items:center;
+  padding:.6rem .7rem;border-radius:1rem;background:var(--espuma);
+  text-decoration:none;color:inherit;
+}
+.recien__l a:active{transform:scale(.99)}
+.recien__l span{grid-row:1/3;font-size:1.3rem;line-height:1;text-align:center}
+.recien__l b{font-size:.95rem;font-weight:800;color:var(--rey)}
+.recien__l em{grid-column:2;font-style:normal;font-size:.8rem;color:var(--mar);line-height:1.35}
+.recien__f{margin-top:.8rem;text-align:center;font-weight:800;color:var(--rey);font-size:.92rem}
 
 .final__pie{padding-bottom:3.5rem}
 
@@ -695,8 +714,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <a class="navi__link navi__link--nuevo" href="cuenta.html"><span aria-hidden="true">🎄</span><em>El 24</em></a>
     <a class="navi__link" href="linea.html"><span aria-hidden="true">⏳</span><em>Línea</em></a>
     <a class="navi__link" href="cuento.html"><span aria-hidden="true">📖</span><em>Cuento</em></a>
-    <a class="navi__link" href="test.html"><span aria-hidden="true">💘</span><em>Test</em></a>
-    <a class="navi__link" href="2027.html"><span aria-hidden="true">✈️</span><em>2027</em></a>
+    <a class="navi__link navi__link--nuevo" href="test.html"><span aria-hidden="true">💘</span><em>Test</em></a>
+    <a class="navi__link navi__link--nuevo" href="2027.html"><span aria-hidden="true">✈️</span><em>2027</em></a>
   </div>
 </nav>
 
@@ -707,7 +726,17 @@ button{font:inherit;color:inherit;cursor:pointer}
     <h1 class="portada__nombre">Roberto Daniel</h1>
     <svg class="portada__raya" viewBox="0 0 320 22" fill="none" aria-hidden="true"><path d="M4 13c28-9 52 7 80 0s50-10 78-2 54 8 80 1 48-7 74 1" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
     <p class="portada__firma">de su Carito, en todos los tonos de azul 💙</p>
-    <p class="portada__nuevo">Lo <span class="nuevo">nuevo</span> son las <b>alergias</b> de los dos, en Datos muy importantes 📝 Para que yo no la riegue cocinando. 👀</p>
+    <div class="recien">
+      <p class="recien__q"><span class="nuevo">nuevo</span> <span>de hoy</span></p>
+      <p class="recien__i">Le dejé cuatro cositas nuevas. Las de la barra con puntito rojo. 👀</p>
+      <ul class="recien__l">
+        <li><a href="#datos"><span aria-hidden="true">💌</span><b>Aquí mismo</b><em>Las alergias de los dos y lo que no comemos</em></a></li>
+        <li><a href="cuenta.html"><span aria-hidden="true">🎄</span><b>El 24</b><em>Las tres frases que por fin nos vamos a decir</em></a></li>
+        <li><a href="test.html"><span aria-hidden="true">💘</span><b>Test</b><em>Fondo nuevo: kintsugi, el oro que repara lo roto</em></a></li>
+        <li><a href="2027.html"><span aria-hidden="true">✈️</span><b>2027</b><em>Todos los vuelos míos para ir a verlo</em></a></li>
+      </ul>
+      <p class="recien__f">Todo esto es para usted, guapo. 💙</p>
+    </div>
   </div>
   <p class="portada__pista">Deslice despacito 👇</p>
   <svg class="olas" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
@@ -992,7 +1021,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="avisos__fin">🔥 Y así todos los días 🔥</p>
     </section>
 
-    <section class="bloque">
+    <section id="datos" class="bloque">
       <h2 class="titulo">Datos muy importantes 📝</h2>
       <p class="parrafo">Para que no se le olvide nada. Toque la pestaña que quiera. 👇</p>
 
