@@ -535,65 +535,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dato-clave b{font-weight:800;color:var(--rey)}
 .portada__nuevo{margin-top:1.1rem;font-size:.95rem}
 
-/* ---- La parte de Roberto ---- */
-.suyo{margin-top:1.6rem}
-.suyo__forma{display:flex;gap:.5rem;margin-top:.6rem}
-.suyo__campo{
-  flex:1 1 auto;min-width:0;
-  border:3px solid var(--celeste);border-radius:1.1rem;
-  padding:.75rem .9rem;font:inherit;font-size:1rem;color:var(--tinta);
-  background:#fff;
-}
-.suyo__campo:focus{outline:none;border-color:var(--mar)}
-.suyo__mas,.suyo__copiar{
-  border:0;border-radius:1.1rem;background:var(--rey);color:#fff;
-  font:inherit;font-weight:800;cursor:pointer;
-}
-.suyo__mas{flex:none;padding:.75rem 1.1rem;min-height:3rem}
-.suyo__mas:active,.suyo__copiar:active{transform:scale(.97)}
-.suyo__lista{display:grid;gap:.5rem;margin-top:.7rem}
-.suyo__lista li{
-  display:flex;align-items:center;gap:.6rem;
-  background:var(--celeste);border-radius:1.1rem;padding:.65rem .5rem .65rem .9rem;
-  font-weight:600;line-height:1.3;
-}
-.suyo__lista li span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
-.suyo__quitar{
-  flex:none;border:0;background:#fff;color:#C2334F;
-  width:2.2rem;height:2.2rem;border-radius:50%;
-  font-size:1.1rem;font-weight:800;line-height:1;cursor:pointer;
-}
-.suyo__vacio{color:#3D5C96;font-size:.95rem;margin-top:.7rem}
-.suyo__nota{
-  width:100%;margin-top:.6rem;min-height:7rem;resize:vertical;
-  border:3px solid var(--celeste);border-radius:1.1rem;
-  padding:.75rem .9rem;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;
-}
-.suyo__nota:focus{outline:none;border-color:var(--mar)}
-.suyo__copiar{width:100%;margin-top:1.5rem;padding:.95rem 1rem;font-size:1.05rem;min-height:3.2rem}
-.suyo__aviso{margin-top:.7rem;text-align:center;font-weight:700;color:var(--mar);min-height:1.5em}
-.suyo__guardado{
-  margin-top:1.2rem;padding:.7rem .9rem;border-radius:1.1rem;
-  background:var(--espuma);border:2px dashed var(--cielo);
-  font-size:.92rem;color:#3D5C96;line-height:1.4;
-}
-
-/* boton flotante */
-.flota{
-  position:fixed;right:.9rem;z-index:30;
-  bottom:calc(.9rem + env(safe-area-inset-bottom,0px));
-  display:inline-flex;align-items:center;gap:.4rem;
-  padding:.8rem 1.1rem;border-radius:2rem;
-  background:var(--rey);color:#fff;text-decoration:none;
-  font-weight:800;font-size:.95rem;
-  box-shadow:0 8px 20px rgba(14,42,92,.35);
-}
-.flota:active{transform:scale(.96)}
-.flota.lejos{opacity:0;pointer-events:none;transform:translateY(1rem)}
-.flota{transition:opacity .25s ease, transform .25s ease}
 .final__pie{padding-bottom:3.5rem}
-
-.pasta__lugar--libre{text-decoration:none;display:inline-block}
 
 /* ---- Espacio para una imagen que todavia no esta ---- */
 .foto{position:relative}
@@ -706,7 +648,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   background:var(--rey);color:#fff;border-radius:1rem;
   padding:.3rem .7rem;font-weight:700;font-size:.92rem;
 }
-.pasta__lugar--libre{background:#fff;color:var(--rey);border:2px dashed var(--rey)}
 .pasta__nota{margin-top:.9rem;text-align:center;font-weight:700;color:#8A6520}
 .plan__titulo{
   margin-top:1.4rem;font-weight:800;color:var(--rey);
@@ -1144,7 +1085,6 @@ button{font:inherit;color:inherit;cursor:pointer}
           <span class="pasta__lugar">La Fábrica</span>
           <span class="pasta__lugar">Salomé, en Moravia</span>
           <span class="pasta__lugar">Aroma Roma, con la chef Roberta</span>
-          <a class="pasta__lugar pasta__lugar--libre" href="#turno">➕ agregue el suyo</a>
         </div>
         <p class="pasta__nota">En Aroma Roma cocina la chef Roberta, mi tocaya. 😊 Y los demás lugares me los recomienda usted, que me quiere llevar. 💙</p>
 
@@ -1291,47 +1231,6 @@ button{font:inherit;color:inherit;cursor:pointer}
       </ul>
     </section>
 
-    <section class="bloque" id="turno">
-      <h2 class="titulo">Su turno, Roberto ✍️</h2>
-      <p class="parrafo">Esta parte es suya. Agregue lo que quiera y corrija lo que yo haya puesto mal, que seguro algo fallé. Todo se guarda solito en su teléfono.</p>
-
-      <div class="suyo">
-        <h3 class="titulo titulo--chico">Los lugares de pasta que me quiere llevar 🍝</h3>
-        <form class="suyo__forma" data-lista="pasta">
-          <input class="suyo__campo" type="text" enterkeyhint="done" autocomplete="off" placeholder="Ej: la sodita de la esquina" aria-label="Agregar un lugar de pasta">
-          <button class="suyo__mas" type="submit">Agregar</button>
-        </form>
-        <ul class="suyo__lista" id="lista-pasta"></ul>
-      </div>
-
-      <div class="suyo">
-        <h3 class="titulo titulo--chico">Cosas suyas que yo todavía no sé 💙</h3>
-        <form class="suyo__forma" data-lista="suyas">
-          <input class="suyo__campo" type="text" enterkeyhint="done" autocomplete="off" placeholder="Ej: me encanta el café negro" aria-label="Agregar algo suyo">
-          <button class="suyo__mas" type="submit">Agregar</button>
-        </form>
-        <ul class="suyo__lista" id="lista-suyas"></ul>
-      </div>
-
-      <div class="suyo">
-        <h3 class="titulo titulo--chico">Cosas que me quiere enseñar en Costa Rica 🌴</h3>
-        <form class="suyo__forma" data-lista="planes">
-          <input class="suyo__campo" type="text" enterkeyhint="done" autocomplete="off" placeholder="Ej: llevarla al volcán" aria-label="Agregar un plan">
-          <button class="suyo__mas" type="submit">Agregar</button>
-        </form>
-        <ul class="suyo__lista" id="lista-planes"></ul>
-      </div>
-
-      <div class="suyo">
-        <h3 class="titulo titulo--chico">¿Algo que puse mal? Corríjame ✏️</h3>
-        <textarea class="suyo__nota" id="suyo-nota" placeholder="Escriba aquí lo que esté equivocado o lo que quiera que cambie." aria-label="Correcciones para Carito"></textarea>
-      </div>
-
-      <button class="suyo__copiar" type="button" id="suyo-copiar">Mandárselo a Carito 💙</button>
-      <p class="suyo__aviso" id="suyo-aviso" aria-live="polite"></p>
-
-      <p class="suyo__guardado">🔒 Lo que escriba se guarda en este teléfono mientras tanto. Cuando toque el botón de arriba se abre una pantallita con todo ya escrito: usted solo da Enviar y me llega a mí de una vez. También se le copia, por si acaso. 💙</p>
-    </section>
 
   </div>
 </div>
@@ -1404,7 +1303,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 })();
 </script>
 
-<a class="flota" href="#turno">✍️ Agregar o corregir</a>
 
 <script>
 (function(){
@@ -1631,156 +1529,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 })();
 </script>
 <script>
-(function(){
-  'use strict';
-  var LLAVE = 'cartica-roberto-v1';
-  var listas = ['pasta','suyas','planes'];
-  var titulos = {
-    pasta:  'Lugares de pasta que me quiere llevar',
-    suyas:  'Cosas suyas que yo no sab\u00eda',
-    planes: 'Cosas que me quiere ense\u00f1ar en Costa Rica'
-  };
-
-  function leer(){
-    try {
-      var crudo = window.localStorage.getItem(LLAVE);
-      var d = crudo ? JSON.parse(crudo) : {};
-      listas.forEach(function(k){ if(!Array.isArray(d[k])) d[k] = []; });
-      if(typeof d.nota !== 'string') d.nota = '';
-      return d;
-    } catch(e){
-      var vacio = {nota:''};
-      listas.forEach(function(k){ vacio[k] = []; });
-      return vacio;
-    }
-  }
-  function guardar(d){
-    try { window.localStorage.setItem(LLAVE, JSON.stringify(d)); } catch(e){}
-  }
-
-  var datos = leer();
-
-  function pintar(k){
-    var ul = document.getElementById('lista-' + k);
-    if(!ul) return;
-    ul.textContent = '';
-    if(!datos[k].length){
-      var p = document.createElement('li');
-      p.className = 'suyo__vacio';
-      p.style.background = 'transparent';
-      p.style.padding = '0';
-      p.textContent = 'Todav\u00eda no ha agregado nada aqu\u00ed.';
-      ul.appendChild(p);
-      return;
-    }
-    datos[k].forEach(function(txt, i){
-      var li = document.createElement('li');
-      var sp = document.createElement('span');
-      sp.textContent = txt;
-      var bt = document.createElement('button');
-      bt.type = 'button';
-      bt.className = 'suyo__quitar';
-      bt.setAttribute('aria-label', 'Quitar ' + txt);
-      bt.textContent = '\u00d7';
-      bt.addEventListener('click', function(){
-        datos[k].splice(i, 1); guardar(datos); pintar(k);
-      });
-      li.appendChild(sp); li.appendChild(bt); ul.appendChild(li);
-    });
-  }
-
-  [].slice.call(document.querySelectorAll('.suyo__forma')).forEach(function(f){
-    var k = f.getAttribute('data-lista');
-    f.addEventListener('submit', function(ev){
-      ev.preventDefault();
-      var campo = f.querySelector('.suyo__campo');
-      var txt = (campo.value || '').trim();
-      if(!txt) return;
-      datos[k].push(txt.slice(0, 160));
-      guardar(datos); pintar(k);
-      campo.value = ''; campo.focus();
-    });
-  });
-
-  var nota = document.getElementById('suyo-nota');
-  if(nota){
-    nota.value = datos.nota;
-    var espera;
-    nota.addEventListener('input', function(){
-      clearTimeout(espera);
-      espera = setTimeout(function(){
-        datos.nota = nota.value.slice(0, 2000); guardar(datos);
-      }, 400);
-    });
-  }
-
-  listas.forEach(pintar);
-
-  /* esconder el boton flotante cuando ya se ve esta seccion */
-  var flota = document.querySelector('.flota');
-  var seccion = document.getElementById('turno');
-  if(flota && seccion && window.IntersectionObserver){
-    new IntersectionObserver(function(ent){
-      flota.classList.toggle('lejos', ent[0].isIntersecting);
-    }, {threshold: 0.06}).observe(seccion);
-  }
-
-  function armarTexto(){
-    var partes = ['Lo que le agregu\u00e9 a la cartica \ud83d\udc99', ''];
-    listas.forEach(function(k){
-      if(datos[k].length){
-        partes.push(titulos[k] + ':');
-        datos[k].forEach(function(t){ partes.push('\u2022 ' + t); });
-        partes.push('');
-      }
-    });
-    if((datos.nota || '').trim()){
-      partes.push('Lo que hay que corregir:');
-      partes.push(datos.nota.trim());
-      partes.push('');
-    }
-    return partes.join('\n').trim();
-  }
-
-  var aviso = document.getElementById('suyo-aviso');
-  function decir(t){ if(aviso){ aviso.textContent = t; setTimeout(function(){ aviso.textContent = ''; }, 4000); } }
-
-  var FORMULARIO = 'https://form.jotform.com/263477941080058';
-
-  function copiarAlPortapapeles(txt, listo){
-    function alViejoEstilo(){
-      var ta = document.createElement('textarea');
-      ta.value = txt;
-      ta.setAttribute('readonly','');
-      ta.style.position = 'fixed'; ta.style.top = '-1000px';
-      document.body.appendChild(ta);
-      ta.select(); ta.setSelectionRange(0, txt.length);
-      try { document.execCommand('copy'); } catch(e){}
-      document.body.removeChild(ta);
-      listo();
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(listo)['catch'](alViejoEstilo);
-    } else {
-      alViejoEstilo();
-    }
-  }
-
-  var copiar = document.getElementById('suyo-copiar');
-  if(copiar){
-    copiar.addEventListener('click', function(){
-      var txt = armarTexto();
-      if(txt.indexOf('\n') === -1){
-        decir('Primero agregue algo \uD83D\uDE0A'); return;
-      }
-      /* se copia igual, por si el formulario no carga */
-      copiarAlPortapapeles(txt, function(){});
-      decir('Abriendo el formulario\u2026 solo d\u00e9 Enviar \uD83D\uDC99');
-      var destino = FORMULARIO + '?mensaje=' + encodeURIComponent(txt);
-      window.open(destino, '_blank', 'noopener');
-    });
-  }
-})();
 </script>
 
 <script>
