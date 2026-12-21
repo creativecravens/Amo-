@@ -638,6 +638,23 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .corazon__pie b{color:var(--rey)}
 
+/* ---- Número 1: un caballero ---- */
+.caballero{
+  margin-top:1.1rem;padding:.95rem 1rem 1rem;border-radius:1.2rem;
+  background:linear-gradient(180deg,#FFF9EC,#FFF3DC);border:3px solid #F0D9A8;
+}
+.caballero__n{
+  display:inline-block;padding:.18rem .6rem;border-radius:999px;background:#8A5A12;color:#fff;
+  font-size:.64rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+}
+.caballero__t{margin-top:.45rem;font-size:1.15rem;font-weight:800;color:#8A5A12}
+.caballero__p{margin-top:.25rem;font-size:.9rem;color:#5B4420;line-height:1.5}
+.caballero__l{margin-top:.6rem;display:grid;gap:.35rem;list-style:none;padding:0}
+.caballero__l li{
+  background:#fff;border-radius:.8rem;padding:.5rem .75rem;
+  font-size:.92rem;font-weight:700;color:#5B4420;
+}
+
 /* ---- Alergias de Roberto ---- */
 .alergias{
   margin-top:1.1rem;padding:.9rem 1rem 1rem;border-radius:1.2rem;
@@ -1037,7 +1054,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="parrafo">Para que no se le olvide nada. Toque la pestaña que quiera. 👇</p>
 
       <div class="pestanas pestanas--tres" role="tablist" aria-label="De quién son los gustos">
-        <button class="pestana" type="button" role="tab" id="tab-g-caro" aria-controls="panel-g-caro" aria-selected="true"><span aria-hidden="true">🎬</span>Carito</button>
+        <button class="pestana pestana--nuevo" type="button" role="tab" id="tab-g-caro" aria-controls="panel-g-caro" aria-selected="true"><span aria-hidden="true">🎬</span>Carito</button>
         <button class="pestana pestana--nuevo" type="button" role="tab" id="tab-g-rober" aria-controls="panel-g-rober" aria-selected="false"><span aria-hidden="true">🍫</span>Roberto</button>
         <button class="pestana pestana--nuevo" type="button" role="tab" id="tab-g-dos" aria-controls="panel-g-dos" aria-selected="false"><span aria-hidden="true">💙</span>Juntos</button>
       </div>
@@ -1056,8 +1073,31 @@ button{font:inherit;color:inherit;cursor:pointer}
           <li><span>🥪</span><span>A mí me encantan <b>la mayonesa</b> y <b>el ranch</b>.</span></li>
           <li><span>🎨</span><span>Amo el <b>Club Creativo</b>. Si alguna vez quiere saber qué me gusta de Costa Rica, mírelo aquí: <a href="https://www.instagram.com/clubcreativo_hcr" target="_blank" rel="noopener">@clubcreativo_hcr</a>.</span></li>
           <li><span>⚡</span><span>También el <b>Festival del Rayón</b>, que es un festival de arte en Costa Rica.</span></li>
+          <li><span>🎪</span><span>Amo <b>todos los festivales de arte</b> de Costa Rica, sobre todo cuando hay <b>arte nacional</b>. Ahí sí gasto mi plata y vale la pena.</span></li>
           <li><span>🏛️</span><span>Me fascinan <b>los museos de arte</b>, el <b>arte</b> y la <b>historia de Costa Rica</b>.</span></li>
           <li><span>🌳</span><span>Amo <b>mi finca</b>. Quiero que vaya conmigo y que la pasemos súper bien.</span></li>
+        </ul>
+
+        <div class="caballero">
+          <p class="caballero__n">Número 1</p>
+          <p class="caballero__t">Un buen caballero 🎩</p>
+          <p class="caballero__p">Eso es lo que más amo. No es una cosa, es una manera de tratarme.</p>
+          <ul class="caballero__l">
+            <li>Que me abran la puerta.</li>
+            <li>Que me traten súper dulce.</li>
+            <li>Que tengan mucho cuidado conmigo.</li>
+          </ul>
+        </div>
+
+        <h3 class="titulo titulo--chico">Los regalos, la verdad 🎁 <span class="nuevo">nuevo</span></h3>
+        <p class="parrafo">No soy materialista. Casi todo me lo puedo comprar yo misma, así que un regalo por regalar no me dice nada.</p>
+        <ul class="gustos">
+          <li><span>🚫</span><span><b>Nada desechable.</b> Si se usa una vez y se bota, mejor no.</span></li>
+          <li><span>♾️</span><span>Sí a lo <b>útil y duradero</b>: algo que yo use todos los días, o casi. Eso sí me llega.</span></li>
+          <li><span>👟</span><span><b>Zapatos</b> son buen regalo. Calzo <b>9.5</b>.</span></li>
+          <li><span>💐</span><span><b>Flores</b> siempre.</span></li>
+          <li><span>🎀</span><span><b>Detalles bien hechos</b> y pensados para mí. Personalizados, no genéricos.</span></li>
+          <li><span>✨</span><span>Y lo que más vale: <b>lo que yo no me puedo comprar sola.</b> Una cita al spa. Un viaje al volcán.</span></li>
         </ul>
 
         <h3 class="titulo titulo--chico">Lo que no me gusta 🙅‍♀️ <span class="nuevo">nuevo</span></h3>
