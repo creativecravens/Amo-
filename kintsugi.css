@@ -1,0 +1,15 @@
+/* ===== fondo kintsugi: el oro que repara lo quebrado ===== */
+#kintsugi-bg{
+  position:fixed; inset:0;
+  z-index:-1; pointer-events:none; overflow:hidden;
+}
+#kintsugi-bg canvas{
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  display:block; transition:opacity 3s ease;
+}
+
+/* el fondo real lo pinta el canvas, así que el cuerpo se deja ver.
+   el color de respaldo vive en <html> por si el canvas no carga. */
+html[data-kin]{background:#F2F8FF}
+html[data-kin="navy"]{background:#071A3D}
+html[data-kin] body{background-color:transparent}
