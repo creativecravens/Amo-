@@ -617,6 +617,26 @@ button{font:inherit;color:inherit;cursor:pointer}
 .datos li span:first-child{font-size:1.7rem;line-height:1;text-align:center}
 .datos b{font-weight:800;color:var(--rey)}
 
+/* ---- El corazón que se repara ---- */
+.corazon{margin:1.6rem 0 0}
+.corazon__marco{
+  display:block;width:100%;padding:0;border:3px solid var(--celeste);
+  border-radius:1.4rem;overflow:hidden;background:#EAF3FF;cursor:pointer;position:relative;
+  box-shadow:0 8px 24px rgba(30,80,192,.12);
+}
+.corazon__v{display:block;width:100%;height:auto}
+.corazon__play{
+  position:absolute;inset:0;margin:auto;width:3.4rem;height:3.4rem;
+  display:grid;place-items:center;border-radius:50%;
+  background:rgba(30,80,192,.88);color:#fff;font-size:1.1rem;padding-left:.18rem;
+  transition:opacity .35s ease, transform .35s ease;
+}
+.corazon--anda .corazon__play{opacity:0;transform:scale(.6)}
+.corazon__pie{
+  margin-top:.65rem;font-size:.88rem;color:var(--mar);line-height:1.5;text-align:center;
+}
+.corazon__pie b{color:var(--rey)}
+
 /* ---- Alergias de Roberto ---- */
 .alergias{
   margin-top:1.1rem;padding:.9rem 1rem 1rem;border-radius:1.2rem;
@@ -1192,9 +1212,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
         <h3 class="titulo titulo--chico">Stephanie 💛</h3>
         <ul class="ramitas" style="margin-top:.4rem">
-          <li><span>💛</span><span><b>Stephanie</b>, mi hermana escogida. Es la mamá de baby Mía, mi ahijada. 👶</span></li>
+          <li><span>💛</span><span><b>Stephanie</b> es mi <b>hermana adoptiva</b>, de la misma edad que Sophie.</span></li>
+          <li><span>👶</span><span>Es la mamá de <b>baby Mía</b>, mi ahijada.</span></li>
         </ul>
-        <p class="atencion">⚠️ <b>Atención:</b> la historia de Stephanie se cuenta en vivo, por WhatsApp. Queda pendiente. 📞</p>
 
         <h3 class="titulo titulo--chico">Dramita familiar 🍿</h3>
         <ul class="ramitas" style="margin-top:.4rem">
@@ -1248,6 +1268,17 @@ button{font:inherit;color:inherit;cursor:pointer}
       <p class="parrafo">Y otra cosa que quiero que sepa, por si algún día se le olvida: <b>usted es un hombre muy capaz, a todo dar.</b> 💪</p>
 
       <p class="parrafo">Lo más duro es manejar el extrañarlo y la soledad de no tenerlo aquí junto a mí. Pero eso lo vamos viendo juntos, de a poquitos. 💙</p>
+
+      <figure class="corazon" id="corazon">
+        <button class="corazon__marco" type="button" aria-label="Ver el corazón que se repara">
+          <video class="corazon__v" poster="img/corazon.jpg" preload="none" muted playsinline
+                 width="640" height="360" src="img/corazon.mp4"></video>
+          <span class="corazon__play" aria-hidden="true">▶</span>
+        </button>
+        <figcaption class="corazon__pie">
+          <b>Kintsugi.</b> En Japón, la loza quebrada se repara con oro. La grieta no se esconde: queda a la vista y se vuelve lo más bonito de la pieza. 💛
+        </figcaption>
+      </figure>
 
       <h3 class="titulo titulo--chico">Mi promesa 🤲</h3>
 
@@ -1577,5 +1608,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 })();
 </script>
 
+<script>
+/* El corazón se repara solo cuando llega a la pantalla. Nada se descarga antes. */
+(function(){
+  "use strict";
+  var caja = document.getElementById('corazon');
+  if (!caja) return;
+  var marco = caja.querySelector('.corazon__marco');
+  var v = caja.querySelector('.corazon__v');
+  var visto = false;
+
+  function arrancar(){
+    caja.classList.add('corazon--anda');
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){ caja.classList.remove('corazon--anda'); });
+  }
+  marco.addEventListener('click', function(){
+    if (v.ended || v.paused){ v.currentTime = 0; arrancar(); }
+    else { v.pause(); caja.classList.remove('corazon--anda'); }
+  });
+  v.addEventListener('ended', function(){ caja.classList.remove('corazon--anda'); });
+
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){
+      if (e[0].isIntersecting && !visto){ visto = true; v.preload = 'auto'; arrancar(); }
+    }, {threshold:.5}).observe(caja);
+  }
+})();
+</script>
 </body>
 </html>
