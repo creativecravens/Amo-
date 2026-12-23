@@ -1,0 +1,45 @@
+/* ===== Navidad: nieve, copos y magia al tocar ===== */
+
+#nieve{
+  position:fixed; inset:0; z-index:9998;
+  pointer-events:none; display:block;
+}
+
+/* los copos bonitos que se quedan quietos en las orillas */
+.copos{position:fixed; inset:0; z-index:9997; pointer-events:none; overflow:hidden}
+.copo{
+  position:absolute; user-select:none;
+  will-change:transform, opacity;
+  animation:titila var(--dur,4s) ease-in-out infinite;
+  animation-delay:var(--esp,0s);
+  filter:drop-shadow(0 0 .22rem rgba(255,255,255,.75));
+}
+@keyframes titila{
+  0%,100%{opacity:.32; transform:translateY(0) rotate(0deg) scale(.92)}
+  50%    {opacity:.95; transform:translateY(-.3rem) rotate(14deg) scale(1.08)}
+}
+
+/* lo que sale cuando toca la pantalla */
+.chispa{
+  position:fixed; z-index:9999; pointer-events:none;
+  font-size:1.5rem; line-height:1;
+  will-change:transform, opacity;
+  animation:vuela .95s cubic-bezier(.22,.7,.3,1) forwards;
+}
+@keyframes vuela{
+  0%  {opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(0deg)}
+  18% {opacity:1; transform:translate(-50%,-50%) scale(1.18) rotate(var(--g1,8deg))}
+  100%{opacity:0;
+       transform:translate(calc(-50% + var(--dx,0px)), calc(-50% + var(--dy,-70px)))
+                 scale(.65) rotate(var(--g2,24deg))}
+}
+
+@media (prefers-reduced-motion: reduce){
+  #nieve{display:none}
+  .copo{animation:none; opacity:.5}
+  .chispa{animation-duration:.4s}
+}
+
+@media print{
+  #nieve, .copos, .chispa{display:none !important}
+}
