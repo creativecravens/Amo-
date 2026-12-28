@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F8FF">
+<title>El archivo 📚</title>
+<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="anonuevo.css">
+<script src="comun.js"></script>
+<style>
+.cabeza{text-align:center;margin-bottom:2rem}
+.cabeza__cinta{
+  display:inline-block;padding:.3rem .8rem;border-radius:999px;
+  background:linear-gradient(100deg,#CFA94F,#E7CC8A,#CFA94F);
+  color:#3A2A05;font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+}
+.cabeza h1{margin-top:.8rem;font-size:clamp(1.9rem,8.4vw,2.6rem);font-weight:800;color:var(--rey);line-height:1.1;text-wrap:balance}
+.cabeza p{margin-top:.7rem;color:var(--mar);font-weight:600;text-wrap:balance}
+
+/* la cuenta de lo que ya hay */
+.conteo{
+  margin:1.5rem auto 0;max-width:22rem;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;
+}
+.conteo__c{background:#fff;border:1px solid var(--celeste);border-radius:.9rem;padding:.6rem .3rem;text-align:center}
+.conteo__n{display:block;font-size:1.5rem;font-weight:800;color:var(--rey);line-height:1}
+.conteo__e{display:block;margin-top:.15rem;font-size:.68rem;font-weight:700;color:var(--mar);letter-spacing:.06em;text-transform:uppercase}
+
+/* el lomo del libro: la línea dorada con los números romanos */
+.estante{position:relative;margin-top:2.4rem;padding-left:3.2rem}
+.estante::before{
+  content:"";position:absolute;left:1.22rem;top:1.2rem;bottom:3.2rem;width:3px;
+  background:linear-gradient(180deg,#CFA94F,#E7CC8A 45%,var(--celeste));border-radius:3px;
+}
+
+.cap{position:relative;margin-bottom:1rem}
+.cap__n{
+  position:absolute;left:-3.2rem;top:.85rem;width:2.5rem;height:2.5rem;
+  display:grid;place-items:center;border-radius:50%;
+  background:#fff;border:3px solid #CFA94F;
+  font-size:.82rem;font-weight:800;color:#8A6D22;line-height:1;
+  box-shadow:0 2px 8px rgba(207,169,79,.28);
+}
+.cap__a{
+  display:flex;align-items:center;gap:.85rem;
+  background:#fff;border:1px solid var(--celeste);border-radius:1.1rem;
+  padding:1rem 1.05rem;text-decoration:none;color:inherit;
+  box-shadow:0 2px 10px rgba(30,80,192,.07);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.cap__a:hover,.cap__a:focus-visible{
+  transform:translateY(-2px);border-color:var(--cielo);
+  box-shadow:0 8px 22px rgba(30,80,192,.16);
+}
+.cap__a:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
+.cap__ico{
+  flex:0 0 auto;width:3rem;height:3rem;display:grid;place-items:center;
+  border-radius:.85rem;background:var(--espuma);border:1px solid var(--celeste);font-size:1.5rem;line-height:1;
+}
+.cap__txt{flex:1 1 auto;min-width:0;display:block}
+.cap__t{display:block;font-size:1.1rem;font-weight:800;color:var(--rey);line-height:1.2}
+.cap__d{display:block;margin-top:.25rem;font-size:.9rem;color:var(--mar);font-weight:600;line-height:1.35}
+.cap__fl{flex:0 0 auto;font-size:1.15rem;color:var(--cielo);transition:transform .16s ease}
+.cap__a:hover .cap__fl{transform:translateX(3px)}
+
+.cap__marca{
+  display:inline-block;margin-left:.4rem;vertical-align:.08em;
+  padding:.1rem .42rem;border-radius:999px;background:#E5262B;color:#fff;
+  font-size:.6rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+}
+
+/* el capítulo que todavía no existe */
+.cap--pronto .cap__n{border-style:dashed;border-color:var(--cielo);color:var(--mar);box-shadow:none}
+.cap--pronto .cap__a{
+  border:2px dashed var(--cielo);background:rgba(207,231,252,.3);
+  box-shadow:none;cursor:default;
+}
+.cap--pronto .cap__a:hover{transform:none;box-shadow:none;border-color:var(--cielo)}
+.cap--pronto .cap__ico{background:#fff;border-style:dashed}
+.cap--pronto .cap__t{color:var(--mar)}
+.cap--pronto .cap__fl{opacity:.45}
+
+.cierre{
+  margin-top:2.4rem;text-align:center;
+  background:#fff;border:1px solid var(--celeste);border-radius:1.2rem;padding:1.4rem 1.15rem;
+}
+.cierre p{color:var(--rey);font-weight:700;line-height:1.45;text-wrap:balance}
+.cierre p + p{margin-top:.5rem;color:var(--mar);font-weight:600;font-size:.95rem}
+
+@media (min-width:46rem){
+  .estante{padding-left:3.6rem}
+  .cap__a{padding:1.15rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="navi" aria-label="Secciones">
+  <div class="navi__col">
+    <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
+    <a class="navi__link" href="archivo.html" aria-current="page"><span aria-hidden="true">📚</span><em data-es>Archivo</em><em data-en>Archive</em></a>
+    <a class="navi__link navi__link--nuevo" href="2027.html"><span aria-hidden="true">✈️</span><em>2027</em></a>
+    <a class="navi__link navi__link--nuevo" href="fotos.html"><span aria-hidden="true">📸</span><em data-es>Ida y vuelta</em><em data-en>Back and forth</em></a>
+    <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
+  </div>
+</nav>
+
+<main class="hoja">
+  <div class="col">
+
+    <header class="cabeza">
+      <span class="cabeza__cinta" data-es>Nuestro archivo</span>
+      <span class="cabeza__cinta" data-en>Our archive</span>
+      <h1><span data-es>Todo lo que llevamos escrito 📚</span><span data-en>Everything we have written so far 📚</span></h1>
+      <p>
+        <span data-es>Cada capítulo sigue aquí, guardado. Entre y salga cuando quiera: nada se borra. 💙</span>
+        <span data-en>Every chapter is still here, kept safe. Come and go as you like: nothing gets erased. 💙</span>
+      </p>
+
+      <div class="conteo">
+        <div class="conteo__c">
+          <span class="conteo__n">5</span>
+          <span class="conteo__e" data-es>Capítulos</span><span class="conteo__e" data-en>Chapters</span>
+        </div>
+        <div class="conteo__c">
+          <span class="conteo__n">2026</span>
+          <span class="conteo__e" data-es>Año uno</span><span class="conteo__e" data-en>Year one</span>
+        </div>
+        <div class="conteo__c">
+          <span class="conteo__n">∞</span>
+          <span class="conteo__e" data-es>Por venir</span><span class="conteo__e" data-en>To come</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="estante">
+
+      <article class="cap">
+        <div class="cap__n" aria-hidden="true">I</div>
+        <a class="cap__a" href="ququi.html">
+          <span class="cap__ico" aria-hidden="true">🍫</span>
+          <span class="cap__txt">
+            <span class="cap__t"><span data-es>Choco QuQi</span><span data-en>Choco QuQi</span></span>
+            <span class="cap__d">
+              <span data-es>La pregunta que le hice, y la única respuesta que acepto.</span>
+              <span data-en>The question I asked you, and the only answer I accept.</span>
+            </span>
+          </span>
+          <span class="cap__fl" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="cap">
+        <div class="cap__n" aria-hidden="true">II</div>
+        <a class="cap__a" href="cuenta.html">
+          <span class="cap__ico" aria-hidden="true">💋</span>
+          <span class="cap__txt">
+            <span class="cap__t"><span data-es>El 24</span><span data-en>Dec 24</span><span class="cap__marca" data-es>nuevo</span><span class="cap__marca" data-en>new</span></span>
+            <span class="cap__d">
+              <span data-es>El día que por fin nos vimos. Y las tres frases que nos dijimos de viva voz.</span>
+              <span data-en>The day we finally met. And the three phrases we said out loud.</span>
+            </span>
+          </span>
+          <span class="cap__fl" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="cap">
+        <div class="cap__n" aria-hidden="true">III</div>
+        <a class="cap__a" href="linea.html">
+          <span class="cap__ico" aria-hidden="true">⏳</span>
+          <span class="cap__txt">
+            <span class="cap__t"><span data-es>La línea del tiempo</span><span data-en>The timeline</span></span>
+            <span class="cap__d">
+              <span data-es>Nuestras fechas, en orden. Desde Bumble hasta hoy.</span>
+              <span data-en>Our dates, in order. From Bumble until today.</span>
+            </span>
+          </span>
+          <span class="cap__fl" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="cap">
+        <div class="cap__n" aria-hidden="true">IV</div>
+        <a class="cap__a" href="cuento.html">
+          <span class="cap__ico" aria-hidden="true">📖</span>
+          <span class="cap__txt">
+            <span class="cap__t"><span data-es>El cuento</span><span data-en>The storybook</span></span>
+            <span class="cap__d">
+              <span data-es>Nuestra historia ilustrada, página por página. Toque los dibujos.</span>
+              <span data-en>Our story illustrated, page by page. Touch the drawings.</span>
+            </span>
+          </span>
+          <span class="cap__fl" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="cap">
+        <div class="cap__n" aria-hidden="true">V</div>
+        <a class="cap__a" href="test.html">
+          <span class="cap__ico" aria-hidden="true">💘</span>
+          <span class="cap__txt">
+            <span class="cap__t"><span data-es>El test</span><span data-en>The test</span><span class="cap__marca" data-es>nuevo</span><span class="cap__marca" data-en>new</span></span>
+            <span class="cap__d">
+              <span data-es>Qué tanto nos parecemos. Conteste sin hacer trampa. 😏</span>
+              <span data-en>How alike we really are. Answer without cheating. 😏</span>
+            </span>
+          </span>
+          <span class="cap__fl" aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="cap cap--pronto">
+        <div class="cap__n" aria-hidden="true">VI</div>
+        <div class="cap__a">
+          <span class="cap__ico" aria-hidden="true">✍️</span>
+          <span class="cap__txt">
+            <span class="cap__t"><span data-es>Capítulo sin escribir</span><span data-en>Unwritten chapter</span></span>
+            <span class="cap__d">
+              <span data-es>Este lo escribimos nosotros, este año. Todavía no sé cómo se llama.</span>
+              <span data-en>This one we write together, this year. I do not know its name yet.</span>
+            </span>
+          </span>
+          <span class="cap__fl" aria-hidden="true">✨</span>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="cierre">
+      <p>
+        <span data-es>Cinco capítulos en un año, guapo. Y apenas vamos empezando. 💙</span>
+        <span data-en>Five chapters in one year, handsome. And we are only getting started. 💙</span>
+      </p>
+      <p>
+        <span data-es>Lo que viene lo escribimos juntos.</span>
+        <span data-en>What comes next, we write together.</span>
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<script src="anonuevo.js"></script>
+</body>
+</html>

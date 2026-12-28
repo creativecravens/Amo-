@@ -76,3 +76,17 @@ html[lang="en"] [data-es]{display:none !important}
   padding:.16rem .5rem;border-radius:1rem;background:#E5262B;color:#fff;
   font-size:.62rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
 }
+
+/* volver al archivo, al pie de cada capítulo */
+.alarchivo{display:flex;justify-content:center;margin:2.6rem auto 0}
+.alarchivo__a{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.7rem 1.15rem;border-radius:999px;
+  background:#fff;border:1px solid var(--celeste);
+  color:var(--rey);font-weight:800;font-size:.95rem;text-decoration:none;
+  box-shadow:0 2px 10px rgba(30,80,192,.08);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.alarchivo__a:hover,.alarchivo__a:focus-visible{transform:translateY(-2px);border-color:var(--cielo);box-shadow:0 8px 20px rgba(30,80,192,.15)}
+.alarchivo__a:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
+.alarchivo__f{font-size:1.05rem;line-height:1}
