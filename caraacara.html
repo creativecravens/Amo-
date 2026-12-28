@@ -84,6 +84,30 @@
 .rico__t{font-size:1.15rem;font-weight:800;color:#C2415C;line-height:1.2}
 .rico__p{margin-top:.55rem;color:var(--mar);font-weight:600;line-height:1.5;text-wrap:pretty}
 .rico__p b{color:#C2415C}
+.veces{
+  margin:.9rem 0;text-align:center;background:#fff;
+  border:2px solid var(--rubor);border-radius:1rem;padding:.9rem .8rem;
+}
+.veces__n{font-size:3.2rem;font-weight:800;line-height:.85;color:#C2415C;letter-spacing:-.03em}
+.veces__t{margin-top:.15rem;font-size:.95rem;font-weight:800;color:#C2415C;letter-spacing:.02em}
+.veces__b{margin-top:.5rem;font-size:.86rem;font-weight:600;color:var(--mar);line-height:1.35;text-wrap:balance}
+
+/* de una frase a la otra, en 4 dias */
+.cambio{margin-top:1.3rem;background:#fff;border:2px solid var(--celeste);border-radius:1.2rem;padding:1.1rem 1rem}
+.cambio__t{
+  text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mar);margin-bottom:.9rem;
+}
+.cambio__f{display:grid;grid-template-columns:1fr auto 1fr;gap:.5rem;align-items:center}
+.cambio__f + .cambio__f{margin-top:.75rem;padding-top:.75rem;border-top:1px dashed var(--celeste)}
+.cambio__a,.cambio__b{border-radius:.9rem;padding:.7rem .55rem;text-align:center;min-width:0}
+.cambio__a{background:var(--espuma);border:1px solid var(--celeste)}
+.cambio__b{background:#FFF1F4;border:1px solid var(--rubor)}
+.cambio__e{display:block;font-size:1.3rem;line-height:1}
+.cambio__x{display:block;margin-top:.2rem;font-size:.9rem;font-weight:800;color:var(--tinta);line-height:1.25;text-wrap:balance}
+.cambio__b .cambio__x{color:#C2415C}
+.cambio__d{display:block;margin-top:.15rem;font-size:.72rem;font-weight:700;color:var(--mar)}
+.cambio__fl{font-size:1.2rem;font-weight:800;color:#CFA94F}
 
 /* notas importantes: las carcajadas */
 .risas{margin-top:1.2rem;display:grid;gap:.9rem}
@@ -186,8 +210,8 @@
         <h2 class="paso__t"><span data-es>Al lado del Sion</span><span data-en>Next to el Sion</span></h2>
       </div>
       <p class="paso__p">
-        <span data-es>Esa noche salimos de la casa y fuimos al frente del Sion, ahí al lado.</span>
-        <span data-en>That night we left the house and went in front of el Sion, right next to it.</span>
+        <span data-es>El 25 en la madrugada, como a las 2 o 3 de la mañana, salimos de la casa y fuimos al frente del Sion, ahí al lado.</span>
+        <span data-en>In the early hours of the 25th, around 2 or 3 in the morning, we left the house and went in front of el Sion, right next to it.</span>
       </p>
 
       <div class="si" id="si">
@@ -224,8 +248,8 @@
           <span data-es>Y yo dije que sí.</span>
           <span data-en>And I said yes.</span>
         </p>
-        <span class="si__sello" data-es>24 de diciembre de 2026</span>
-        <span class="si__sello" data-en>December 24, 2026</span>
+        <span class="si__sello" data-es>25 de diciembre de 2026, 2 a 3 a.m.</span>
+        <span class="si__sello" data-en>December 25, 2026, 2 to 3 a.m.</span>
       </div>
 
       <p class="paso__p">
@@ -258,6 +282,15 @@
         <p class="rico__p">
           <span data-es>Lo hicimos el 25, el 26 y el 27. Constantemente.</span>
           <span data-en>We did it on the 25th, the 26th and the 27th. Constantly.</span>
+        </p>
+        <div class="veces">
+          <p class="veces__n">9</p>
+          <p class="veces__t"><span data-es>veces, amor</span><span data-en>times, my love</span></p>
+          <p class="veces__b"><span data-es>11 a 12 si contamos los besitos y las chupadas 😉</span><span data-en>11 to 12 if we count the kisses and everything else 😉</span></p>
+        </div>
+        <p class="rico__p">
+          <span data-es>Está clarísimo que entre nosotros sí hay atracción. 🔥</span>
+          <span data-en>It is crystal clear that the attraction between us is real. 🔥</span>
         </p>
         <p class="rico__p">
           <span data-es>Pasamos todo el fin de semana comiéndonos y besándonos.</span>
@@ -309,6 +342,37 @@
         <span data-es>Todo fue demasiado lindo, la verdad. Me siento extremadamente bendecida. 💙</span>
         <span data-en>All of it was so lovely, honestly. I feel extremely blessed. 💙</span>
       </p>
+
+      <div class="cambio">
+        <p class="cambio__t"><span data-es>En solo 4 días</span><span data-en>In only 4 days</span></p>
+
+        <div class="cambio__f">
+          <div class="cambio__a">
+            <span class="cambio__e" aria-hidden="true">🐶</span>
+            <span class="cambio__x">«Te ha mordido un perro»</span>
+            <span class="cambio__d" data-es>en videollamada</span><span class="cambio__d" data-en>on video calls</span>
+          </div>
+          <div class="cambio__fl" aria-hidden="true">→</div>
+          <div class="cambio__b">
+            <span class="cambio__e" aria-hidden="true">💓</span>
+            <span class="cambio__x">«Te amo»</span>
+          </div>
+        </div>
+
+        <div class="cambio__f">
+          <div class="cambio__a">
+            <span class="cambio__e" aria-hidden="true">🥪</span>
+            <span class="cambio__x">«Mi amortadela»</span>
+            <span class="cambio__d" data-es>en audios</span><span class="cambio__d" data-en>in voice notes</span>
+          </div>
+          <div class="cambio__fl" aria-hidden="true">→</div>
+          <div class="cambio__b">
+            <span class="cambio__e" aria-hidden="true">💗</span>
+            <span class="cambio__x">«Mi amor»</span>
+            <span class="cambio__x">«Mi amorcito»</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="paso">
@@ -341,6 +405,16 @@
           <p class="risa__p">
             <span data-es>Afuera, antes de la iglesia, intentaste ayudarme. Pero accidentalmente me pegaste en la cara y de una vez me jalaste el brasier. Me dio demasiada risa.</span>
             <span data-en>Outside, before church, you tried to help me. But you accidentally hit me in the face and pulled my bra right along with it. It made me laugh so hard.</span>
+          </p>
+        </div>
+
+        <div class="risa">
+          <p class="risa__t"><span class="risa__e" aria-hidden="true">😴</span>
+            <span data-es>Los cuentos, el 26 en la pura noche</span><span data-en>The bedtime stories, late on the 26th</span>
+          </p>
+          <p class="risa__p">
+            <span data-es>El 26, en la pura noche, me contaste los cuentos de Caperucita Roja y Risitos de Oro. Y no puse atención porque me dormí. 😴</span>
+            <span data-en>Late on the 26th, you told me the stories of Little Red Riding Hood and Goldilocks. And I did not pay attention because I fell asleep. 😴</span>
           </p>
         </div>
 
