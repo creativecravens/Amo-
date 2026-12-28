@@ -62,6 +62,39 @@ a.hecho:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
 .falta h3{font-size:1.12rem;font-weight:800;color:#B0124A;line-height:1.2}
 .falta p{margin-top:.35rem;font-size:.88rem;color:var(--tinta);line-height:1.5}
 .falta .f{margin-top:.15rem;font-size:.86rem;font-weight:800;color:#C2185B}
+/* Mexico: el que le toca a el */
+.mex{margin-top:2.2rem;background:#fff;border:2px solid var(--cielo);border-radius:1.3rem;overflow:hidden;box-shadow:0 4px 18px rgba(30,80,192,.12)}
+.mex__cab{background:linear-gradient(100deg,var(--rey),var(--mar));padding:1.1rem 1.15rem;text-align:center}
+.mex__e{font-size:1.6rem;line-height:1}
+.mex__t{margin-top:.25rem;font-size:1.25rem;font-weight:800;color:#fff;line-height:1.2;text-wrap:balance}
+.mex__s{margin-top:.3rem;font-size:.9rem;font-weight:700;color:#CFE7FC;line-height:1.35;text-wrap:balance}
+.mex__c{padding:1.15rem}
+.mex__p{color:var(--tinta);font-weight:700;line-height:1.5;text-wrap:pretty}
+.mex__p + .mex__p{margin-top:.6rem}
+
+.parte{margin-top:1.1rem;display:grid;gap:.75rem}
+.lado{border-radius:1rem;padding:.9rem 1rem}
+.lado--yo{background:#F2F8FF;border:2px solid var(--celeste)}
+.lado--tu{background:#FFF7E6;border:2px solid #CFA94F}
+.lado__t{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.lado--yo .lado__t{color:var(--mar)}
+.lado--tu .lado__t{color:#8A6D22}
+.lado ul{margin-top:.5rem;list-style:none;display:grid;gap:.4rem}
+.lado li{display:flex;gap:.5rem;align-items:flex-start;font-size:.95rem;font-weight:700;color:var(--tinta);line-height:1.35}
+.lado li::before{content:"";flex:0 0 auto;width:.5rem;height:.5rem;margin-top:.42rem;border-radius:50%}
+.lado--yo li::before{background:var(--cielo)}
+.lado--tu li::before{background:#CFA94F}
+.lado__n{margin-top:.55rem;font-size:.84rem;font-weight:600;color:var(--mar);line-height:1.4}
+
+.nace{
+  margin-top:1.1rem;background:linear-gradient(165deg,#FFF9EC,#FFF1D8);
+  border:2px solid #CFA94F;border-radius:1rem;padding:1rem 1.05rem;text-align:center;
+}
+.nace p{color:#8A6D22;font-weight:800;line-height:1.45;text-wrap:balance}
+.nace p + p{margin-top:.4rem;color:var(--mar);font-weight:600;font-size:.93rem}
+
+@media (min-width:34rem){ .parte{grid-template-columns:1fr 1fr} }
+
 .kin{margin-top:2.4rem;padding:.95rem 1rem;border-radius:1.1rem;background:rgba(255,255,255,.72);border:2px solid var(--celeste);backdrop-filter:blur(2px)}
 .kin__t{font-weight:800;color:var(--rey);font-size:.95rem}
 .kin__t span{font-weight:400;opacity:.85}
@@ -270,6 +303,63 @@ a.hecho:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
       <h3><span data-es>Los dos cumpleaños, en Costa Rica 🎂</span><span data-en>Both birthdays, in Costa Rica 🎂</span></h3>
       <p class="f"><span data-es>12 al 22 de noviembre. 10 noches.</span><span data-en>November 12 to 22. 10 nights.</span></p>
       <p><span data-es>El 16 cumple Roberto y el 21 cumple Carito, los dos adentro del mismo viaje. Es el más largo del año y el único que todavía no tiene vuelos. Noviembre es temporada alta: hay que asegurarlo temprano.</span><span data-en>Roberto turns a year older on the 16th and Carito on the 21st, both inside the same trip. It is the longest of the year and the only one with no flights yet. November is high season: book it early.</span></p>
+    </section>
+
+
+    <section class="mex">
+      <div class="mex__cab">
+        <div class="mex__e" aria-hidden="true">✈️</div>
+        <p class="mex__t"><span data-es>México</span><span data-en>Mexico</span></p>
+        <p class="mex__s">
+          <span data-es>Este viaje te toca a ti, guapo.</span>
+          <span data-en>This trip is yours to make happen, handsome.</span>
+        </p>
+      </div>
+
+      <div class="mex__c">
+        <p class="mex__p">
+          <span data-es>Si quieres verme, planea México. Busca las fechas: un fin de semana, de viernes a domingo, y nos vemos allá los dos.</span>
+          <span data-en>If you want to see me, plan Mexico. Find the dates: a weekend, Friday to Sunday, and the two of us meet there.</span>
+        </p>
+
+        <div class="parte">
+          <div class="lado lado--yo">
+            <p class="lado__t"><span data-es>Yo pongo</span><span data-en>I cover</span></p>
+            <ul>
+              <li><span data-es>Mi tiquete a México</span><span data-en>My own ticket to Mexico</span></li>
+              <li><span data-es>El hotel</span><span data-en>The hotel</span></li>
+              <li><span data-es>Algunos Ubers</span><span data-en>Some of the Ubers</span></li>
+            </ul>
+            <p class="lado__n">
+              <span data-es>Con eso no tengo ningún problema.</span>
+              <span data-en>I have no problem at all with that.</span>
+            </p>
+          </div>
+
+          <div class="lado lado--tu">
+            <p class="lado__t"><span data-es>Tú pones</span><span data-en>You cover</span></p>
+            <ul>
+              <li><span data-es>Tu propio tiquete a México</span><span data-en>Your own ticket to Mexico</span></li>
+              <li><span data-es>La comida, si puedes</span><span data-en>The food, if you can</span></li>
+            </ul>
+            <p class="lado__n">
+              <span data-es>Y si no puedes con la comida, cada quien paga lo suyo. Sin problema.</span>
+              <span data-en>And if you cannot cover the food, each of us pays our own. No problem.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="nace">
+          <p>
+            <span data-es>Pero esto tiene que nacerte a ti.</span>
+            <span data-en>But this one has to come from you.</span>
+          </p>
+          <p>
+            <span data-es>Si quieres verme en México, y verme más seguido, te toca a ti hacerlo. Si no, de ahí yo no puedo hacer nada.</span>
+            <span data-en>If you want to see me in Mexico, and see me more often, it is on you to make it happen. Beyond that, there is nothing I can do.</span>
+          </p>
+        </div>
+      </div>
     </section>
 
     <aside class="kin">

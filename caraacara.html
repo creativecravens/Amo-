@@ -38,7 +38,15 @@
   border:2px solid #CFA94F;border-radius:1.3rem;padding:1.5rem 1.2rem;text-align:center;
   box-shadow:0 6px 26px rgba(207,169,79,.3);
 }
-.si__e{font-size:2rem;line-height:1}
+.hilo{display:block;width:100%;max-width:19rem;margin:0 auto .6rem;height:auto}
+.hilo__l{stroke-dasharray:160;stroke-dashoffset:160;transition:stroke-dashoffset 1.1s ease .15s}
+.hilo__n,.hilo__m{opacity:0;transition:opacity .5s ease .95s}
+.si--vivo .hilo__l{stroke-dashoffset:0}
+.si--vivo .hilo__n,.si--vivo .hilo__m{opacity:1}
+@media (prefers-reduced-motion: reduce){
+  .hilo__l{stroke-dashoffset:0;transition:none}
+  .hilo__n,.hilo__m{opacity:1;transition:none}
+}
 .si__t{margin-top:.5rem;font-size:1.3rem;font-weight:800;color:var(--rey);line-height:1.25;text-wrap:balance}
 .si__p{margin-top:.6rem;color:#8A6D22;font-weight:700;line-height:1.45;text-wrap:balance}
 .si__sello{
@@ -182,11 +190,35 @@
         <span data-en>That night we left the house and went in front of el Sion, right next to it.</span>
       </p>
 
-      <div class="si">
-        <div class="si__e" aria-hidden="true">💍</div>
+      <div class="si" id="si">
+        <svg class="hilo" viewBox="0 0 340 150" role="img" aria-labelledby="hiloT">
+          <title id="hiloT">Dos manos unidas por un hilo rojo</title>
+          <g fill="#F3DCC4" stroke="#8A6D22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M8 118 C 8 96, 20 84, 40 82 L 86 78 C 92 77.5, 96 80, 96 84 C 96 88, 92 90.5, 86 91 L 62 93 L 90 92 C 96 91.5, 100 94, 100 98 C 100 102, 96 104.5, 90 105 L 60 107 L 84 106 C 90 105.5, 93 108, 93 112 C 93 116, 89 118, 84 118 Z"/>
+            <path d="M40 82 C 44 70, 56 62, 74 60 L 112 56 C 119 55.4, 123 58, 123 62.5 C 123 67, 119 69.6, 112 70 L 74 73"/>
+          </g>
+          <g fill="#F3DCC4" stroke="#8A6D22" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" transform="translate(340,0) scale(-1,1)">
+            <path d="M8 118 C 8 96, 20 84, 40 82 L 86 78 C 92 77.5, 96 80, 96 84 C 96 88, 92 90.5, 86 91 L 62 93 L 90 92 C 96 91.5, 100 94, 100 98 C 100 102, 96 104.5, 90 105 L 60 107 L 84 106 C 90 105.5, 93 108, 93 112 C 93 116, 89 118, 84 118 Z"/>
+            <path d="M40 82 C 44 70, 56 62, 74 60 L 112 56 C 119 55.4, 123 58, 123 62.5 C 123 67, 119 69.6, 112 70 L 74 73"/>
+          </g>
+          <g stroke="#D62828" fill="none" stroke-linecap="round">
+            <path class="hilo__l" d="M120 62 C 145 90, 195 90, 220 62" stroke-width="3"/>
+            <circle class="hilo__n" cx="118" cy="63" r="5.5" stroke-width="2.6"/>
+            <circle class="hilo__n" cx="222" cy="63" r="5.5" stroke-width="2.6"/>
+          </g>
+          <g class="hilo__m" stroke="#D62828" fill="none" stroke-width="2.6" stroke-linecap="round">
+            <path d="M170 84 C 158 74, 150 84, 162 90 Z"/>
+            <path d="M170 84 C 182 74, 190 84, 178 90 Z"/>
+            <path d="M170 84 L 163 100 M170 84 L 177 100"/>
+          </g>
+        </svg>
         <p class="si__t">
-          <span data-es>Ahí me pidió que fuera su novia.</span>
-          <span data-en>That is where he asked me to be his girlfriend.</span>
+          <span data-es>Me dio un hilo rojo y me dijo algo súper precioso.</span>
+          <span data-en>He gave me a red thread and said something so precious to me.</span>
+        </p>
+        <p class="si__t">
+          <span data-es>Me agarró la mano y el dedo, y así me pidió que fuera su novia.</span>
+          <span data-en>He took my hand and my finger, and that is how he asked me to be his girlfriend.</span>
         </p>
         <p class="si__p">
           <span data-es>Y yo dije que sí.</span>
@@ -195,6 +227,11 @@
         <span class="si__sello" data-es>24 de diciembre de 2026</span>
         <span class="si__sello" data-en>December 24, 2026</span>
       </div>
+
+      <p class="paso__p">
+        <span data-es>Le agradezco montones cómo me pidió. Me pareció muy lindo, con el hilo rojo. Estaba súper feliz, y yo quería montones que esto pasara.</span>
+        <span data-en>I am so grateful for how he asked me. I thought it was so lovely, with the red thread. I was so happy, and I wanted this to happen so much.</span>
+      </p>
 
       <p class="paso__p">
         <span data-es>Esa misma noche hicimos el intercambio de regalos. Fue súper lindo.</span>
@@ -371,6 +408,21 @@
 </div>
 
 <script>
+(function(){
+  "use strict";
+  /* el hilo se dibuja solo cuando la tarjeta entra en pantalla */
+  var si = document.getElementById('si');
+  if (si) {
+    if (!('IntersectionObserver' in window)) { si.classList.add('si--vivo'); }
+    else {
+      var ojo = new IntersectionObserver(function(e){
+        e.forEach(function(x){ if (x.isIntersecting){ si.classList.add('si--vivo'); ojo.disconnect(); } });
+      }, { threshold: .45 });
+      ojo.observe(si);
+    }
+  }
+})();
+
 (function(){
   "use strict";
   var lupa = document.getElementById('lupa');
