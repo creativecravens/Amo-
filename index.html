@@ -8,6 +8,9 @@
 <title>Una cartica para Roberto 💙</title>
 <link rel="stylesheet" href="anonuevo.css">
 <style>
+html:not([lang="en"]) [data-en],
+html[lang="en"] [data-es]{display:none !important}
+
 @font-face{
   font-family:"Shantell Sans";
   font-style:normal;
@@ -669,6 +672,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 .alergias__l li span:first-child{font-size:1.4rem;line-height:1;text-align:center}
 .alergias__n{margin-top:.7rem;font-size:.92rem;font-weight:600;color:#8A3550;line-height:1.4}
+.miedos{
+  margin-top:1.1rem;padding:.9rem 1rem 1rem;border-radius:1.2rem;
+  border:3px solid var(--cielo);background:#EEF6FF;
+}
+.miedos__t{font-weight:800;color:var(--rey);font-size:1.05rem}
+.miedos__l{display:grid;gap:.4rem;margin-top:.6rem}
+.miedos__l li{
+  display:grid;grid-template-columns:2.1rem 1fr;gap:.6rem;align-items:center;
+  background:#fff;border-radius:1rem;padding:.5rem .8rem;font-weight:700;color:var(--tinta);
+}
+.miedos__l li span:first-child{font-size:1.4rem;line-height:1;text-align:center}
+.miedos__n{margin-top:.7rem;font-size:.92rem;font-weight:600;color:var(--mar);line-height:1.4}
 
 /* ---- Familia: historia pendiente ---- */
 .atencion{
@@ -1122,6 +1137,8 @@ button{font:inherit;color:inherit;cursor:pointer}
           <li><span>🥜</span><span>También los <b>Reese's Cups</b> y la <b>mantequilla de maní</b>. Le encantan.</span></li>
           <li><span>☕</span><span>Le gusta el <b>café con leche</b>. Y el frío le gusta más que el caliente.</span></li>
           <li><span>🍅</span><span>Le encantan la <b>salsa de tomate</b> y la <b>BBQ</b>.</span></li>
+          <li><span>🥤</span><span>Le gusta el <b>Gatorade amarillo fosforescente</b>, el radiactivo. Me parece súper lindo que tome eso. 💛</span></li>
+          <li><span>🍦</span><span>Si va a <b>Pops</b>, un <b>milkshake de chocolate</b>.</span></li>
           <li><span>🍝</span><span>La <b>lasaña de pollo en salsa blanca</b>. Le sabe a su infancia. 💛</span></li>
           <li><span>💬</span><span>Le encantan <b>las palabras bonitas</b>.</span></li>
           <li><span>🎁</span><span>Y los <b>detalles</b> y los <b>regalitos</b>.</span></li>
@@ -1144,6 +1161,16 @@ button{font:inherit;color:inherit;cursor:pointer}
             <li><span>🌫️</span><span>El polvo</span></li>
           </ul>
           <p class="alergias__n">Tal cual me lo escribió él. Para tenerlo presente cuando yo cocine. 💙</p>
+        </div>
+
+        <div class="miedos">
+          <p class="miedos__t">Lo que le da miedo 😨 <span class="nuevo">nuevo</span></p>
+          <ul class="miedos__l">
+            <li><span>🐍</span><span>Que una <b>serpiente</b> lo muerda.</span></li>
+            <li><span>⛈️</span><span>Los <b>truenos</b>. Le da miedo que el trueno pegue en la piscina, porque eso sería peligroso.</span></li>
+            <li><span>🔊</span><span>Los <b>sonidos altos</b>. Los sonidos fuertes y altos le incomodan.</span></li>
+          </ul>
+          <p class="miedos__n">Para tenerlo presente. Nada de ruidos fuertes ni sustos. 💙</p>
         </div>
       </div>
 
