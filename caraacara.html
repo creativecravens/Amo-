@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F8FF">
+<title>Vernos cara a cara por primera vez 💙</title>
+<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="anonuevo.css">
+<script src="comun.js"></script>
+<style>
+.cabeza{text-align:center;margin-bottom:2.2rem}
+.cabeza__cinta{
+  display:inline-block;padding:.3rem .8rem;border-radius:999px;
+  background:linear-gradient(100deg,#CFA94F,#E7CC8A,#CFA94F);
+  color:#3A2A05;font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+}
+.cabeza h1{margin-top:.8rem;font-size:clamp(1.8rem,7.8vw,2.5rem);font-weight:800;color:var(--rey);line-height:1.1;text-wrap:balance}
+.cabeza p{margin-top:.75rem;color:var(--mar);font-weight:600;text-wrap:balance}
+
+.marco{margin:1.6rem auto 0;max-width:24rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.marco__c{background:#fff;border:1px solid var(--celeste);border-radius:.9rem;padding:.6rem .3rem;text-align:center}
+.marco__n{display:block;font-size:1.45rem;font-weight:800;color:var(--rey);line-height:1}
+.marco__e{display:block;margin-top:.15rem;font-size:.66rem;font-weight:700;color:var(--mar);letter-spacing:.05em;text-transform:uppercase}
+
+.paso{margin-top:2.8rem}
+.paso__cab{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.2rem}
+.paso__n{flex:0 0 auto;font-size:2.4rem;font-weight:800;line-height:.9;color:#CFA94F;letter-spacing:-.02em}
+.paso__t{font-size:1.18rem;font-weight:800;color:var(--rey);line-height:1.2;text-wrap:balance}
+.paso__p{margin-top:.5rem;color:var(--mar);font-weight:600;line-height:1.5;text-wrap:pretty}
+.paso__p + .paso__p{margin-top:.6rem}
+
+/* el momento grande: el sí */
+.si{
+  margin-top:1.3rem;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#fff 0%,#FFF7E6 100%);
+  border:2px solid #CFA94F;border-radius:1.3rem;padding:1.5rem 1.2rem;text-align:center;
+  box-shadow:0 6px 26px rgba(207,169,79,.3);
+}
+.si__e{font-size:2rem;line-height:1}
+.si__t{margin-top:.5rem;font-size:1.3rem;font-weight:800;color:var(--rey);line-height:1.25;text-wrap:balance}
+.si__p{margin-top:.6rem;color:#8A6D22;font-weight:700;line-height:1.45;text-wrap:balance}
+.si__sello{
+  display:inline-block;margin-top:.9rem;padding:.4rem .95rem;border-radius:999px;
+  background:var(--rey);color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+}
+
+.fotos{margin-top:1.1rem;display:grid;gap:.9rem}
+.fotos--dos{grid-template-columns:1fr 1fr}
+.foto{margin:0}
+.foto__b{
+  display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;
+  border-radius:1rem;overflow:hidden;line-height:0;
+  box-shadow:0 3px 14px rgba(30,80,192,.14);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.foto__b:hover,.foto__b:focus-visible{transform:translateY(-3px) scale(1.012);box-shadow:0 10px 26px rgba(30,80,192,.22)}
+.foto__b:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
+.foto__b img{display:block;width:100%;height:auto;border-radius:1rem;background:var(--celeste)}
+.foto figcaption{margin-top:.45rem;text-align:center;font-size:.82rem;font-weight:700;color:var(--mar);line-height:1.3}
+.foto--grande .foto__b{border-radius:1.1rem;box-shadow:0 6px 24px rgba(207,169,79,.35),0 3px 14px rgba(30,80,192,.16)}
+.foto--grande .foto__b img{border:3px solid #CFA94F;border-radius:1.1rem}
+
+.nota{
+  margin-top:1rem;background:rgba(207,231,252,.4);border-left:4px solid var(--cielo);
+  border-radius:.3rem .9rem .9rem .3rem;padding:.8rem .95rem;
+  color:var(--rey);font-weight:700;line-height:1.45;font-size:.95rem;
+}
+
+/* el delicioso */
+.rico{
+  margin-top:1.2rem;background:linear-gradient(165deg,#FFF 0%,#FFF1F4 100%);
+  border:2px solid var(--rubor);border-radius:1.2rem;padding:1.3rem 1.15rem;
+}
+.rico__t{font-size:1.15rem;font-weight:800;color:#C2415C;line-height:1.2}
+.rico__p{margin-top:.55rem;color:var(--mar);font-weight:600;line-height:1.5;text-wrap:pretty}
+.rico__p b{color:#C2415C}
+
+/* notas importantes: las carcajadas */
+.risas{margin-top:1.2rem;display:grid;gap:.9rem}
+.risa{
+  background:#fff;border:1px solid var(--celeste);border-radius:1.1rem;padding:1.05rem 1.1rem;
+  box-shadow:0 2px 10px rgba(30,80,192,.07);
+}
+.risa__t{display:flex;align-items:center;gap:.55rem;font-size:1rem;font-weight:800;color:var(--rey);line-height:1.25}
+.risa__e{font-size:1.3rem;line-height:1}
+.risa__p{margin-top:.45rem;color:var(--mar);font-weight:600;line-height:1.45;font-size:.95rem;text-wrap:pretty}
+
+.cierre{margin-top:3rem;text-align:center;background:#fff;border:1px solid var(--celeste);border-radius:1.2rem;padding:1.5rem 1.15rem}
+.cierre p{color:var(--rey);font-weight:800;line-height:1.45;text-wrap:balance;font-size:1.05rem}
+.cierre p + p{margin-top:.55rem;color:var(--mar);font-weight:600;font-size:.95rem}
+
+.lupa{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(7,26,61,.92)}
+.lupa.abierta{display:flex}
+.lupa img{max-width:100%;max-height:86vh;border-radius:.9rem;box-shadow:0 10px 50px rgba(0,0,0,.5)}
+.lupa__x{position:absolute;top:.8rem;right:.9rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--noche);font-size:1.3rem;font-weight:800;line-height:1;cursor:pointer}
+.lupa__x:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media (min-width:46rem){
+  .paso__n{font-size:3rem}
+  .fotos--dos{gap:1.1rem}
+}
+</style>
+</head>
+<body>
+
+<nav class="navi" aria-label="Secciones">
+  <div class="navi__col">
+        <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
+    <a class="navi__link navi__link--nuevo" aria-current="page" href="caraacara.html"><span aria-hidden="true">💟</span><em data-es>Cara a cara</em><em data-en>Face to face</em></a>
+    <a class="navi__link" href="archivo.html"><span aria-hidden="true">📚</span><em data-es>Archivo</em><em data-en>Archive</em></a>
+    <a class="navi__link navi__link--nuevo" href="2027.html"><span aria-hidden="true">✈️</span><em>2027</em></a>
+    <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
+  </div>
+</nav>
+
+<main class="hoja">
+  <div class="col">
+
+    <header class="cabeza">
+      <span class="cabeza__cinta" data-es>Por fin pasó</span>
+      <span class="cabeza__cinta" data-en>It finally happened</span>
+      <h1>
+        <span data-es>Vernos cara a cara por primera vez 💙</span>
+        <span data-en>Seeing each other face to face for the first time 💙</span>
+      </h1>
+      <p>
+        <span data-es>Un año entero de pantalla, y de repente ahí estaba, de verdad. Esta es la historia, tal cual pasó.</span>
+        <span data-en>A whole year of screens, and suddenly there he was, for real. This is the story, exactly as it happened.</span>
+      </p>
+
+      <div class="marco">
+        <div class="marco__c">
+          <span class="marco__n">24</span>
+          <span class="marco__e" data-es>El día</span><span class="marco__e" data-en>The day</span>
+        </div>
+        <div class="marco__c">
+          <span class="marco__n">1</span>
+          <span class="marco__e" data-es>Primer beso</span><span class="marco__e" data-en>First kiss</span>
+        </div>
+        <div class="marco__c">
+          <span class="marco__n">4</span>
+          <span class="marco__e" data-es>Días juntos</span><span class="marco__e" data-en>Days together</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="paso">
+      <div class="paso__cab">
+        <span class="paso__n" aria-hidden="true">1</span>
+        <h2 class="paso__t"><span data-es>Me recogió en el aeropuerto</span><span data-en>He picked me up at the airport</span></h2>
+      </div>
+      <p class="paso__p">
+        <span data-es>Roberto me recogió en el aeropuerto. Después de todo un año hablando por pantalla, ahí estaba, en persona, esperándome.</span>
+        <span data-en>Roberto picked me up at the airport. After a whole year of talking through a screen, there he was, in person, waiting for me.</span>
+      </p>
+      <p class="paso__p">
+        <span data-es>Y en el parqueo del apartamento del aeropuerto nos besamos por primera vez.</span>
+        <span data-en>And in the parking lot of the airport apartment, we kissed for the first time.</span>
+      </p>
+
+      <figure class="foto foto--grande">
+        <button class="foto__b" type="button" data-grande="img/d24-beso.jpg">
+          <img src="img/d24-beso.jpg" width="900" height="817" alt="Carito y Roberto besándose">
+        </button>
+        <figcaption>
+          <span data-es>El primero de todos. Y ya no por pantalla. 💋</span>
+          <span data-en>The very first one. And not through a screen anymore. 💋</span>
+        </figcaption>
+      </figure>
+
+      <p class="paso__p">
+        <span data-es>Después de besarnos, él me llevó a mi casa.</span>
+        <span data-en>After we kissed, he took me home.</span>
+      </p>
+    </section>
+
+    <section class="paso">
+      <div class="paso__cab">
+        <span class="paso__n" aria-hidden="true">2</span>
+        <h2 class="paso__t"><span data-es>Al lado del Sion</span><span data-en>Next to el Sion</span></h2>
+      </div>
+      <p class="paso__p">
+        <span data-es>Esa misma noche salimos de la casa y fuimos al frente del Sion, ahí al lado. Y ahí me lo preguntó.</span>
+        <span data-en>That same night we left the house and went by el Sion, right next to it. And that is where he asked me.</span>
+      </p>
+
+      <div class="si">
+        <div class="si__e" aria-hidden="true">💍</div>
+        <p class="si__t">
+          <span data-es>Me pidió que fuera su novia.</span>
+          <span data-en>He asked me to be his girlfriend.</span>
+        </p>
+        <p class="si__p">
+          <span data-es>Y yo dije que sí.</span>
+          <span data-en>And I said yes.</span>
+        </p>
+        <span class="si__sello" data-es>24 de diciembre de 2026</span>
+        <span class="si__sello" data-en>December 24, 2026</span>
+      </div>
+
+      <p class="paso__p">
+        <span data-es>Esa misma noche hicimos el intercambio de regalos. Fue súper lindo todo.</span>
+        <span data-en>That same night we exchanged our gifts. All of it was so lovely.</span>
+      </p>
+    </section>
+
+    <section class="paso">
+      <div class="paso__cab">
+        <span class="paso__n" aria-hidden="true">3</span>
+        <h2 class="paso__t"><span data-es>Y de ahí no paramos</span><span data-en>And from there we did not stop</span></h2>
+      </div>
+      <p class="paso__p">
+        <span data-es>Ese mismo día, como a la una o dos de la tarde, fui a su casa. Nos metimos a su cuarto.</span>
+        <span data-en>That same day, around one or two in the afternoon, I went to his place. We went into his room.</span>
+      </p>
+
+      <div class="rico">
+        <p class="rico__t"><span data-es>El delicioso 🔥</span><span data-en>El delicioso 🔥</span></p>
+        <p class="rico__p">
+          <span data-es>Ahí empezó lo que entre nosotros ya tiene nombre propio: <b>el delicioso</b>. Y de ahí en adelante, constantemente. El 24, el 25, el 26 y hasta el 27. Literal.</span>
+          <span data-en>That is where the thing that already has its own name between us began: <b>el delicioso</b>. And from then on, constantly. The 24th, the 25th, the 26th and right up to the 27th. Literally.</span>
+        </p>
+        <p class="rico__p">
+          <span data-es>Nos pasamos el fin de semana entero pegaditos, besándonos, sin despegarnos.</span>
+          <span data-en>We spent the whole weekend wrapped up in each other, kissing, never apart.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="paso">
+      <div class="paso__cab">
+        <span class="paso__n" aria-hidden="true">4</span>
+        <h2 class="paso__t"><span data-es>Vueltas, carro y memorias</span><span data-en>Driving around, making memories</span></h2>
+      </div>
+      <p class="paso__p">
+        <span data-es>Nos dimos vueltas montones en el carro, haciendo memoria tras memoria. Vueltitas por todo lado, de la mano, sin apuro.</span>
+        <span data-en>We drove around for hours, making memory after memory. Wandering everywhere, hand in hand, with no rush.</span>
+      </p>
+
+      <div class="fotos fotos--dos">
+        <figure class="foto">
+          <button class="foto__b" type="button" data-grande="img/d26-vueltita.jpg">
+            <img src="img/d26-vueltita.jpg" width="675" height="900" loading="lazy" alt="Carito y Roberto en una vueltita">
+          </button>
+        </figure>
+        <figure class="foto">
+          <button class="foto__b" type="button" data-grande="img/d25-casa.jpg">
+            <img src="img/d25-casa.jpg" width="675" height="900" loading="lazy" alt="Carito y Roberto juntos, sonriendo">
+          </button>
+        </figure>
+      </div>
+
+      <div class="fotos fotos--dos">
+        <figure class="foto">
+          <button class="foto__b" type="button" data-grande="img/d26-noche.jpg">
+            <img src="img/d26-noche.jpg" width="675" height="900" loading="lazy" alt="Carito y Roberto de noche, con la ciudad detrás">
+          </button>
+        </figure>
+        <figure class="foto">
+          <button class="foto__b" type="button" data-grande="img/d26-noche2.jpg">
+            <img src="img/d26-noche2.jpg" width="506" height="900" loading="lazy" alt="Carito y Roberto de noche, bien pegaditos">
+          </button>
+        </figure>
+      </div>
+
+      <p class="nota">
+        <span data-es>Todo fue demasiado lindo, la verdad. Me siento extremadamente bendecida. Y todavía tengo muchas ganas de ti. 💙</span>
+        <span data-en>All of it was so beautiful, honestly. I feel extremely blessed. And I still want you so much. 💙</span>
+      </p>
+    </section>
+
+    <section class="paso">
+      <div class="paso__cab">
+        <span class="paso__n" aria-hidden="true">5</span>
+        <h2 class="paso__t"><span data-es>Notas importantes 📌</span><span data-en>Important notes 📌</span></h2>
+      </div>
+      <p class="paso__p">
+        <span data-es>Las cosas que me dieron felicidad, y las carcajadas que no se me van a olvidar.</span>
+        <span data-en>The things that made me happy, and the laughs I am never going to forget.</span>
+      </p>
+
+      <div class="risas">
+
+        <div class="risa">
+          <p class="risa__t"><span class="risa__e" aria-hidden="true">⛪</span>
+            <span data-es>La iglesia</span><span data-en>Church</span>
+          </p>
+          <p class="risa__p">
+            <span data-es>Amé ir a la iglesia contigo. Y amé cómo nos agarramos ahí adentro. Demasiado lindo.</span>
+            <span data-en>I loved going to church with you. And I loved how we held each other in there. So beautiful.</span>
+          </p>
+          <figure class="foto" style="margin-top:.8rem">
+            <button class="foto__b" type="button" data-grande="img/d26-manos.jpg">
+              <img src="img/d26-manos.jpg" width="675" height="900" loading="lazy" alt="Carito y Roberto de la mano en la iglesia">
+            </button>
+            <figcaption>
+              <span data-es>Así, agarraditos. 🤝</span>
+              <span data-en>Just like that, holding on. 🤝</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="risa">
+          <p class="risa__t"><span class="risa__e" aria-hidden="true">😂</span>
+            <span data-es>El manotazo antes de la iglesia</span><span data-en>The accidental smack before church</span>
+          </p>
+          <p class="risa__p">
+            <span data-es>Afuera, antes de entrar, intentaste ayudarme. Y sin querer me pegaste en la cara, y de una vez me jalaste el brasier. Me dio demasiada risa. Todavía me da.</span>
+            <span data-en>Outside, before going in, you tried to help me. And you accidentally smacked me in the face, and pulled my bra right along with it. I laughed so hard. I still do.</span>
+          </p>
+        </div>
+
+        <div class="risa">
+          <p class="risa__t"><span class="risa__e" aria-hidden="true">💦</span>
+            <span data-es>El chorro de sudor, el 25</span><span data-en>The sweat, on the 25th</span>
+          </p>
+          <p class="risa__p">
+            <span data-es>El 25, cuando fuimos a visitar a Jessica, pasamos al súper a comprarle regalos. Ahí me dijiste que estabas sudando. Yo te dije que nada que ver. Pero sí estabas sudando: pusiste el dedo, te limpiaste, y salió un chorro. No gotitas. Un chorro. No lo podía creer y me morí de la risa.</span>
+            <span data-en>On the 25th, when we went to visit Jessica, we stopped at the supermarket to buy her gifts. You told me you were sweating. I told you no way. But you really were: you put your finger up, wiped, and out came a stream. Not drops. A stream. I could not believe it and I died laughing.</span>
+          </p>
+        </div>
+
+      </div>
+
+      <p class="nota">
+        <span data-es>Nos hemos reído muchísimo. Y me emociona que todavía faltan un montón de notas por agregar aquí. 😄</span>
+        <span data-en>We have laughed so much. And it thrills me that there are plenty more notes still to add here. 😄</span>
+      </p>
+    </section>
+
+    <section class="paso">
+      <div class="paso__cab">
+        <span class="paso__n" aria-hidden="true">6</span>
+        <h2 class="paso__t"><span data-es>El 27 me devolví</span><span data-en>On the 27th I headed back</span></h2>
+      </div>
+      <p class="paso__p">
+        <span data-es>Me regresé a Estados Unidos. Esa parte no me gustó nada. Pero ya no es como antes: ahora sé exactamente a qué estoy volviendo, y quién me está esperando.</span>
+        <span data-en>I flew back to the States. That part I did not like one bit. But it is not like before: now I know exactly what I am coming back to, and who is waiting for me.</span>
+      </p>
+
+      <div class="fotos">
+        <figure class="foto">
+          <button class="foto__b" type="button" data-grande="img/d27-adios.jpg">
+            <img src="img/d27-adios.jpg" width="675" height="900" loading="lazy" alt="Carito y Roberto el día de la despedida">
+          </button>
+          <figcaption>
+            <span data-es>La última del viaje. Pero solo de este viaje. ✈️</span>
+            <span data-en>The last one of the trip. But only of this trip. ✈️</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="cierre">
+      <p>
+        <span data-es>Me fui con novio, guapo. Y con cuatro días que no cambio por nada. 💙</span>
+        <span data-en>I left with a boyfriend, handsome. And with four days I would not trade for anything. 💙</span>
+      </p>
+      <p>
+        <span data-es>El 31 nos volvemos a ver. Y después otra vez, y otra, y otra.</span>
+        <span data-en>On the 31st we see each other again. And then again, and again, and again.</span>
+      </p>
+    </div>
+
+    <div class="alarchivo">
+      <a class="alarchivo__a" href="archivo.html">
+        <span class="alarchivo__f" aria-hidden="true">←</span>
+        <span data-es>Volver al archivo</span><span data-en>Back to the archive</span>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<div class="lupa" id="lupa" role="dialog" aria-modal="true" aria-label="Foto en grande">
+  <button class="lupa__x" type="button" id="lupaX" aria-label="Cerrar">✕</button>
+  <img id="lupaImg" src="" alt="">
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var lupa = document.getElementById('lupa');
+  var img  = document.getElementById('lupaImg');
+  var equis = document.getElementById('lupaX');
+  var antes = null;
+
+  function abrir(src, alt, origen){
+    antes = origen;
+    img.src = src; img.alt = alt || '';
+    lupa.classList.add('abierta');
+    document.body.style.overflow = 'hidden';
+    equis.focus();
+  }
+  function cerrar(){
+    lupa.classList.remove('abierta');
+    img.src = '';
+    document.body.style.overflow = '';
+    if (antes) { antes.focus(); antes = null; }
+  }
+
+  document.querySelectorAll('.foto__b').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = b.querySelector('img');
+      abrir(b.getAttribute('data-grande'), i ? i.alt : '', b);
+    });
+  });
+  equis.addEventListener('click', cerrar);
+  lupa.addEventListener('click', function(e){ if (e.target === lupa) cerrar(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && lupa.classList.contains('abierta')) cerrar();
+  });
+})();
+</script>
+<script src="anonuevo.js"></script>
+</body>
+</html>

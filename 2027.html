@@ -31,6 +31,20 @@
 .sello{font-size:.64rem;font-weight:800;padding:.18rem .55rem;border-radius:1rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .sello--listo{background:var(--rey);color:#fff}
 .sello--falta{background:#FFE6EC;color:#C2185B;border:2px dashed #FF8FA8}
+.sello--hecho{background:linear-gradient(100deg,#CFA94F,#E7CC8A,#CFA94F);color:#3A2A05}
+.tiquete--hecho{border-color:#CFA94F;box-shadow:5px 5px 0 #E7CC8A;position:relative}
+.tiquete--hecho h3{color:#8A6D22}
+.hecho{
+  margin-top:.85rem;display:flex;align-items:center;gap:.6rem;
+  background:linear-gradient(165deg,#FFF9EC,#FFF3D8);border:2px solid #CFA94F;
+  border-radius:.9rem;padding:.75rem .9rem;text-decoration:none;
+}
+.hecho__v{flex:0 0 auto;width:1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:50%;background:#CFA94F;color:#fff;font-size:1rem;font-weight:800;line-height:1}
+.hecho__t{flex:1 1 auto;min-width:0;display:block;color:#8A6D22;font-weight:800;font-size:.92rem;line-height:1.3}
+.hecho__s{display:block;margin-top:.1rem;color:var(--mar);font-weight:600;font-size:.82rem;line-height:1.3}
+.hecho__f{flex:0 0 auto;color:#CFA94F;font-size:1.1rem;transition:transform .16s ease}
+a.hecho:hover .hecho__f,a.hecho:focus-visible .hecho__f{transform:translateX(3px)}
+a.hecho:focus-visible{outline:3px solid var(--mar);outline-offset:3px}
 
 .vuelo{margin-top:.75rem;padding-top:.7rem;border-top:2px dashed var(--celeste)}
 .vuelo__d{font-size:.72rem;font-weight:800;color:var(--mar);text-transform:uppercase;letter-spacing:.06em}
@@ -59,10 +73,10 @@
 
 <nav class="navi" aria-label="Secciones">
   <div class="navi__col">
-        <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
+                <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
+    <a class="navi__link navi__link--nuevo" href="caraacara.html"><span aria-hidden="true">💟</span><em data-es>Cara a cara</em><em data-en>Face to face</em></a>
     <a class="navi__link" href="archivo.html"><span aria-hidden="true">📚</span><em data-es>Archivo</em><em data-en>Archive</em></a>
     <a class="navi__link navi__link--nuevo" aria-current="page" href="2027.html"><span aria-hidden="true">✈️</span><em>2027</em></a>
-    <a class="navi__link navi__link--nuevo" href="fotos.html"><span aria-hidden="true">📸</span><em data-es>Ida y vuelta</em><em data-en>Back and forth</em></a>
     <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
   </div>
 </nav>
@@ -78,13 +92,13 @@
     </header>
 
     <div class="resumen">
-      <div><b>5</b><span><span data-es>viajes</span><span data-en>trips</span></span></div>
-      <div><b>18</b><span><span data-es>noches</span><span data-en>nights</span></span></div>
-      <div><b>10</b><span><span data-es>vuelos</span><span data-en>flights</span></span></div>
+      <div><b>1</b><span><span data-es>completado</span><span data-en>completed</span></span></div>
+      <div><b>4</b><span><span data-es>por venir</span><span data-en>to come</span></span></div>
+      <div><b>15</b><span><span data-es>noches</span><span data-en>nights</span></span></div>
     </div>
 
-      <article class="tiquete">
-        <p class="tiquete__m"><span data-es>Diciembre 2026</span><span data-en>December 2026</span> <span class="sello sello--listo">Comprado</span></p>
+      <article class="tiquete tiquete--hecho">
+        <p class="tiquete__m"><span data-es>Diciembre 2026</span><span data-en>December 2026</span> <span class="sello sello--hecho" data-es>Viaje completado</span><span class="sello sello--hecho" data-en>Trip completed</span></p>
         <h3><span data-es>Navidad en Costa Rica 🎄</span><span data-en>Christmas in Costa Rica 🎄</span></h3>
         <p class="tiquete__f"><span data-es>jue 24 a dom 27 de diciembre. 3 noches.</span><span data-en>Thu Dec 24 to Sun Dec 27. 3 nights.</span></p>
         <div class="vuelo">
@@ -113,7 +127,14 @@
             <li><span data-es>Maleta</span><span data-en>Bag</span><b><span data-es>ninguna</span><span data-en>none</span></b></li>
           </ul>
         </div>
-        <p class="ojo"><span data-es><b>Revisar:</b> no aparece maleta facturada en ninguno de los dos vuelos.</span><span data-en><b>Check:</b> no checked bag shows on either flight.</span></p>
+        <a class="hecho" href="caraacara.html">
+          <span class="hecho__v" aria-hidden="true">✓</span>
+          <span class="hecho__t">
+            <span data-es>Viaje completado. Nos vimos por primera vez.</span><span data-en>Trip completed. We met for the first time.</span>
+            <span class="hecho__s" data-es>Vea cómo nos fue, del 24 al 27 💟</span><span class="hecho__s" data-en>See how it went, Dec 24 to 27 💟</span>
+          </span>
+          <span class="hecho__f" aria-hidden="true">→</span>
+        </a>
       </article>
       <article class="tiquete">
         <p class="tiquete__m"><span data-es>Enero</span><span data-en>January</span> <span class="sello sello--listo">Comprado</span></p>
