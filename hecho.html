@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071A3D">
+<title>Es un hecho 💗</title>
+<link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="anonuevo.css">
+<script src="comun.js"></script>
+<style>
+/* ===== el cielo de fin de aniso ===== */
+.cielo{
+  position:relative;margin:-1rem -1rem 0;padding:3rem 1.15rem 2.6rem;
+  background:linear-gradient(180deg,#071A3D 0%,#0B2A5E 55%,#123A7E 100%);
+  overflow:hidden;text-align:center;
+}
+#juegos{position:absolute;inset:0;display:block;pointer-events:none}
+.cielo__in{position:relative;z-index:2}
+
+.anios{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-bottom:1.1rem}
+.anio{
+  font-size:clamp(1.5rem,7vw,2.1rem);font-weight:800;line-height:1;letter-spacing:-.02em;
+}
+.anio--viejo{color:#7DB9F3;opacity:.65}
+.anio--nuevo{
+  color:#fff;
+  background:linear-gradient(100deg,#CFA94F,#FFE9B0,#CFA94F);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:brilla 2.6s ease-in-out infinite;
+}
+@keyframes brilla{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+.anios__fl{font-size:1.3rem;color:#CFA94F;animation:empuja 1.8s ease-in-out infinite}
+@keyframes empuja{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+.cielo h1{
+  font-size:clamp(1.7rem,7.6vw,2.5rem);font-weight:800;line-height:1.14;color:#fff;
+  text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.4);
+}
+.cielo h1 em{font-style:normal;color:#FFC9D6}
+.cielo__p{margin-top:.8rem;color:#CFE7FC;font-weight:700;line-height:1.45;text-wrap:balance}
+.latido{display:inline-block;animation:late 1.4s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1)}18%{transform:scale(1.22)}36%{transform:scale(1)}54%{transform:scale(1.14)}}
+
+/* ===== bloques ===== */
+.tramo{margin-top:2.6rem}
+.tramo__t{display:flex;align-items:center;gap:.6rem;font-size:1.25rem;font-weight:800;color:var(--rey);line-height:1.2;text-wrap:balance}
+.tramo__e{font-size:1.5rem;line-height:1}
+.tramo__p{margin-top:.65rem;color:var(--mar);font-weight:600;line-height:1.5;text-wrap:pretty}
+.tramo__p + .tramo__p{margin-top:.55rem}
+.tramo__p b{color:var(--rey)}
+
+/* la palabra */
+.palabra{
+  margin-top:1.2rem;background:linear-gradient(165deg,#FFF9EC,#FFF3D8);
+  border:2px solid #CFA94F;border-radius:1.3rem;padding:1.3rem 1.15rem;
+}
+.palabra__t{text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#8A6D22}
+.verso{margin-top:1rem;padding-left:.9rem;border-left:3px solid #CFA94F}
+.verso p{color:var(--tinta);font-weight:700;line-height:1.5;font-style:italic;text-wrap:pretty}
+.verso cite{display:block;margin-top:.3rem;font-style:normal;font-size:.84rem;font-weight:800;color:#8A6D22}
+.palabra__n{margin-top:1rem;text-align:center;font-size:.78rem;font-weight:600;color:var(--mar);line-height:1.4}
+
+/* el horario */
+.boleto{
+  margin-top:1.2rem;background:#fff;border:2px solid var(--cielo);border-radius:1.2rem;
+  padding:1.1rem;box-shadow:5px 5px 0 var(--celeste);
+}
+.boleto__m{font-size:.72rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--mar)}
+.boleto__m .sello{
+  display:inline-block;margin-left:.4rem;padding:.16rem .55rem;border-radius:999px;
+  background:linear-gradient(100deg,#CFA94F,#E7CC8A);color:#3A2A05;font-size:.68rem;
+}
+.boleto h3{margin-top:.3rem;font-size:1.18rem;font-weight:800;color:var(--rey);line-height:1.2}
+.boleto__f{margin-top:.2rem;font-size:.92rem;font-weight:600;color:var(--mar)}
+.pata{margin-top:.9rem;padding-top:.9rem;border-top:2px dashed var(--celeste)}
+.pata__m{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mar)}
+.ruta{margin-top:.45rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.5rem;text-align:center}
+.ruta__a{font-size:1.45rem;font-weight:800;color:var(--rey);line-height:1}
+.ruta__h{display:block;margin-top:.1rem;font-size:.95rem;font-weight:700;color:var(--mar)}
+.ruta__av{font-size:1.1rem}
+.datos{margin-top:.7rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.datos div{background:var(--espuma);border-radius:.7rem;padding:.45rem .3rem;text-align:center}
+.datos b{display:block;font-size:.62rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mar)}
+.datos span{display:block;margin-top:.1rem;font-size:.95rem;font-weight:800;color:var(--rey)}
+
+/* cuanto tiempo */
+.reloj{
+  margin-top:1.1rem;background:linear-gradient(165deg,var(--rey),var(--mar));
+  border-radius:1.2rem;padding:1.3rem 1.1rem;text-align:center;color:#fff;
+}
+.reloj__t{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#CFE7FC}
+.reloj__n{margin-top:.5rem;font-size:clamp(2.2rem,11vw,3rem);font-weight:800;line-height:1;letter-spacing:-.02em}
+.reloj__s{margin-top:.3rem;font-size:1rem;font-weight:700;color:#CFE7FC}
+.reloj__c{
+  margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(207,231,252,.3);
+  font-size:.95rem;font-weight:700;color:#fff;line-height:1.4;
+}
+.reloj__c b{color:#FFE9B0}
+
+/* el plan */
+.dias{margin-top:1.2rem;display:grid;gap:.85rem}
+.dia{
+  background:#fff;border:2px solid var(--celeste);border-radius:1.2rem;overflow:hidden;
+  box-shadow:0 3px 14px rgba(30,80,192,.09);
+}
+.dia__cab{display:flex;align-items:center;gap:.7rem;padding:.75rem .95rem;background:var(--espuma);border-bottom:1px solid var(--celeste)}
+.dia__n{
+  flex:0 0 auto;width:2.5rem;height:2.5rem;display:grid;place-items:center;border-radius:50%;
+  background:var(--rey);color:#fff;font-size:1.05rem;font-weight:800;line-height:1;
+}
+.dia__t{font-size:1rem;font-weight:800;color:var(--rey);line-height:1.25}
+.dia__c{padding:.9rem .95rem}
+.dia__l{display:grid;gap:.5rem}
+.dia__l li{display:grid;grid-template-columns:1.6rem 1fr;gap:.5rem;align-items:start;font-weight:600;color:var(--tinta);line-height:1.45}
+.dia__l li span:first-child{font-size:1.15rem;line-height:1.35;text-align:center}
+.dia--ojo{border-color:#CFA94F;box-shadow:0 3px 14px rgba(207,169,79,.22)}
+.dia--ojo .dia__cab{background:#FFF9EC;border-bottom-color:#CFA94F}
+.dia--ojo .dia__n{background:#CFA94F;color:#3A2A05}
+.ojito{
+  margin-top:.65rem;background:#FFF1F4;border-left:4px solid var(--rubor);
+  border-radius:.3rem .8rem .8rem .3rem;padding:.6rem .8rem;
+  font-size:.9rem;font-weight:700;color:#C2415C;line-height:1.4;
+}
+
+/* el final */
+.abrazo{
+  margin-top:2.6rem;background:linear-gradient(165deg,#fff,#FFF1F4);
+  border:2px solid var(--rubor);border-radius:1.3rem;padding:1.5rem 1.15rem;text-align:center;
+}
+.abrazo__e{font-size:1.9rem;line-height:1}
+.abrazo__t{margin-top:.5rem;font-size:1.2rem;font-weight:800;color:#C2415C;line-height:1.3;text-wrap:balance}
+.abrazo__p{margin-top:.6rem;color:var(--mar);font-weight:600;line-height:1.5;text-wrap:balance}
+.pide{margin-top:1rem;display:grid;gap:.45rem}
+.pide div{
+  background:#fff;border:1px solid var(--rubor);border-radius:999px;padding:.55rem .8rem;
+  font-weight:800;color:#C2415C;font-size:.95rem;
+}
+.abrazo__f{margin-top:1.1rem;font-size:1.05rem;font-weight:800;color:var(--rey)}
+
+@media (min-width:46rem){
+  .dias{grid-template-columns:1fr 1fr}
+  .pide{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav class="navi" aria-label="Secciones">
+  <div class="navi__col">
+    <a class="navi__link" href="index.html"><span aria-hidden="true">💌</span><em data-es>Cartica</em><em data-en>Letter</em></a>
+    <a class="navi__link navi__link--nuevo" href="hecho.html" aria-current="page"><span aria-hidden="true">💗</span><em data-es>Es un hecho</em><em data-en>It is a fact</em></a>
+    <a class="navi__link" href="caraacara.html"><span aria-hidden="true">💟</span><em data-es>Cara a cara</em><em data-en>Face to face</em></a>
+    <a class="navi__link" href="archivo.html"><span aria-hidden="true">📚</span><em data-es>Archivo</em><em data-en>Archive</em></a>
+    <a class="navi__link navi__link--nuevo" href="2027.html"><span aria-hidden="true">✈️</span><em>2027</em></a>
+    <button class="idioma" type="button" id="idioma" aria-label="Cambiar idioma">EN</button>
+  </div>
+</nav>
+
+<main class="hoja">
+  <div class="col">
+
+    <header class="cielo">
+      <canvas id="juegos" aria-hidden="true"></canvas>
+      <div class="cielo__in">
+        <div class="anios">
+          <span class="anio anio--viejo">2026</span>
+          <span class="anios__fl" aria-hidden="true">→</span>
+          <span class="anio anio--nuevo">2027</span>
+          <span aria-hidden="true">🎆</span>
+        </div>
+        <h1>
+          <span data-es>Yo amo a Roberto con seguridad. <em>Es un hecho.</em> <span class="latido">💗</span></span>
+          <span data-en>I love Roberto with certainty. <em>It is a fact.</em> <span class="latido">💗</span></span>
+        </h1>
+        <p class="cielo__p">
+          <span data-es>Y por eso cambié el viaje: el Año Nuevo lo paso contigo, no en un carro. 🎆</span>
+          <span data-en>And that is why I changed the trip: I am spending New Year with you, not in a car. 🎆</span>
+        </p>
+      </div>
+    </header>
+
+    <section class="tramo">
+      <h2 class="tramo__t"><span class="tramo__e" aria-hidden="true">🎟️</span>
+        <span data-es>Cambié el viaje</span><span data-en>I changed the trip</span></h2>
+      <p class="tramo__p">
+        <span data-es>Amor, cambié el viaje porque no quería pasar el Año Nuevo en el carro.</span>
+        <span data-en>My love, I changed the trip because I did not want to spend New Year in the car.</span>
+      </p>
+      <p class="tramo__p">
+        <span data-es>Sí fue carísimo cambiar el tiquete. Pero <b>el dinero viene y se va</b>. El dinero es un estrés, pero he aprendido con los años: viene y va.</span>
+        <span data-en>Yes, changing the ticket was very expensive. But <b>money comes and goes</b>. Money is stressful, but I have learned over the years: it comes and it goes.</span>
+      </p>
+      <p class="tramo__p">
+        <span data-es>Nunca he estado económicamente estable, pero tampoco me puedo quejar, porque <b>Dios es bueno</b>. Muchas gracias, Dios. 🙏</span>
+        <span data-en>I have never been financially stable, but I cannot complain either, because <b>God is good</b>. Thank you so much, God. 🙏</span>
+      </p>
+
+      <div class="palabra">
+        <p class="palabra__t"><span data-es>Él siempre provee</span><span data-en>He always provides</span></p>
+
+        <div class="verso">
+          <p>«Jehová es mi pastor; nada me faltará.»</p>
+          <cite>Salmo 23:1</cite>
+        </div>
+
+        <div class="verso">
+          <p>«Mirad las aves del cielo, que no siembran, ni siegan, ni allegan en alfolíes; y vuestro Padre celestial las alimenta. ¿No sois vosotros mucho mejores que ellas?»</p>
+          <cite>Mateo 6:26</cite>
+        </div>
+
+        <div class="verso">
+          <p>«Mi Dios, pues, suplirá todo lo que os falta conforme á sus riquezas en gloria en Cristo Jesús.»</p>
+          <cite>Filipenses 4:19</cite>
+        </div>
+
+        <p class="palabra__n">
+          <span data-es>Reina-Valera 1909.</span>
+          <span data-en>Reina-Valera 1909 (Spanish).</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="tramo">
+      <h2 class="tramo__t"><span class="tramo__e" aria-hidden="true">✈️</span>
+        <span data-es>Mirá el nuevo horario</span><span data-en>Here is the new schedule</span></h2>
+
+      <div class="boleto">
+        <p class="boleto__m"><span data-es>Enero</span><span data-en>January</span> <span class="sello" data-es>Comprado</span><span class="sello" data-en>Booked</span></p>
+        <h3><span data-es>Año Nuevo en Costa Rica 🎆</span><span data-en>New Year in Costa Rica 🎆</span></h3>
+        <p class="boleto__f">
+          <span data-es>jue 31 de diciembre a dom 3 de enero. 3 noches.</span>
+          <span data-en>Thu Dec 31 to Sun Jan 3. 3 nights.</span>
+        </p>
+
+        <div class="pata">
+          <p class="pata__m"><span data-es>Ida · jue 31 dic</span><span data-en>Out · Thu Dec 31</span></p>
+          <div class="ruta">
+            <div><span class="ruta__a">DFW</span><span class="ruta__h">9:44 AM</span></div>
+            <div class="ruta__av" aria-hidden="true">🛫</div>
+            <div><span class="ruta__a">SJO</span><span class="ruta__h">1:56 PM</span></div>
+          </div>
+          <div class="datos">
+            <div><b data-es>Vuelo</b><b data-en>Flight</b><span>AA 1053</span></div>
+            <div><b data-es>Asiento</b><b data-en>Seat</b><span>10A</span></div>
+            <div><b data-es>Clase</b><b data-en>Class</b><span>Economy</span></div>
+          </div>
+        </div>
+
+        <div class="pata">
+          <p class="pata__m"><span data-es>Vuelta · dom 3 ene</span><span data-en>Back · Sun Jan 3</span></p>
+          <div class="ruta">
+            <div><span class="ruta__a">SJO</span><span class="ruta__h">3:08 PM</span></div>
+            <div class="ruta__av" aria-hidden="true">🛬</div>
+            <div><span class="ruta__a">DFW</span><span class="ruta__h">7:50 PM</span></div>
+          </div>
+          <div class="datos">
+            <div><b data-es>Vuelo</b><b data-en>Flight</b><span>AA 1080</span></div>
+            <div><b data-es>Asiento</b><b data-en>Seat</b><span>21A</span></div>
+            <div><b data-es>Clase</b><b data-en>Class</b><span>Economy</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reloj">
+        <p class="reloj__t"><span data-es>Tiempo contigo en Costa Rica</span><span data-en>Time with you in Costa Rica</span></p>
+        <p class="reloj__n">73 h 12 min</p>
+        <p class="reloj__s"><span data-es>3 días, 1 hora y 12 minutos</span><span data-en>3 days, 1 hour and 12 minutes</span></p>
+        <p class="reloj__c" id="cuenta">
+          <span data-es>Desde que aterrizo el 31 a la <b>1:56 p.m.</b> hasta que despego el 3 a las <b>3:08 p.m.</b></span>
+          <span data-en>From landing on the 31st at <b>1:56 p.m.</b> to taking off on the 3rd at <b>3:08 p.m.</b></span>
+        </p>
+      </div>
+    </section>
+
+    <section class="tramo">
+      <h2 class="tramo__t"><span class="tramo__e" aria-hidden="true">📝</span>
+        <span data-es>El plan, día por día</span><span data-en>The plan, day by day</span></h2>
+
+      <div class="dias">
+
+        <article class="dia">
+          <div class="dia__cab">
+            <div class="dia__n" aria-hidden="true">31</div>
+            <p class="dia__t"><span data-es>Jueves 31 🎆</span><span data-en>Thursday the 31st 🎆</span></p>
+          </div>
+          <div class="dia__c">
+            <ul class="dia__l">
+              <li><span aria-hidden="true">🚗</span><span data-es>Me recogés.</span><span data-en>You pick me up.</span></li>
+              <li><span aria-hidden="true">👨‍👩‍👦</span><span data-es>Conozco a tu familia y a tu mamá.</span><span data-en>I meet your family and your mom.</span></li>
+              <li><span aria-hidden="true">🌅</span><span data-es>En el atardecer quiero estar en la finca, para las fotos.</span><span data-en>At sunset I want to be at the finca, for the photos.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dia">
+          <div class="dia__cab">
+            <div class="dia__n" aria-hidden="true">1</div>
+            <p class="dia__t"><span data-es>Viernes 1 de enero 💗</span><span data-en>Friday, January 1 💗</span></p>
+          </div>
+          <div class="dia__c">
+            <ul class="dia__l">
+              <li><span aria-hidden="true">💋</span><span data-es>Todo el día contigo, dándote besos.</span><span data-en>All day with you, giving you kisses.</span></li>
+              <li><span aria-hidden="true">🗣️</span><span data-es>Diciéndote que te amo en tu cara.</span><span data-en>Telling you I love you to your face.</span></li>
+              <li><span aria-hidden="true">🤲</span><span data-es>Solo quiero darte amor, sentir tu mano y tus abrazos.</span><span data-en>I just want to give you love, feel your hand and your hugs.</span></li>
+              <li><span aria-hidden="true">⛪</span><span data-es>Y jale a misa, amor: a Vida Abundante.</span><span data-en>And let's go to church, my love: to Vida Abundante.</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dia dia--ojo">
+          <div class="dia__cab">
+            <div class="dia__n" aria-hidden="true">2</div>
+            <p class="dia__t"><span data-es>Sábado 2 de enero 🦷</span><span data-en>Saturday, January 2 🦷</span></p>
+          </div>
+          <div class="dia__c">
+            <ul class="dia__l">
+              <li><span aria-hidden="true">🦷</span><span data-es><b>Es súper importante que me llevés al dentista.</b> Esto sí es súper importante.</span><span data-en><b>It is really important that you take me to the dentist.</b> This one really matters.</span></li>
+              <li><span aria-hidden="true">🩸</span><span data-es>Y me gustaría hacerme exámenes de sangre en el lab, si se puede. Sería excelente.</span><span data-en>And I would like to get blood work done at the lab, if possible. That would be excellent.</span></li>
+            </ul>
+            <p class="ojito">
+              <span data-es>Si no se puede, bueno: otro año sin saber nada médicamente. Pero sería bueno saber cómo estoy.</span>
+              <span data-en>If it is not possible, fine: another year without knowing anything medically. But it would be good to know how I am doing.</span>
+            </p>
+          </div>
+        </article>
+
+        <article class="dia">
+          <div class="dia__cab">
+            <div class="dia__n" aria-hidden="true">3</div>
+            <p class="dia__t"><span data-es>Domingo 3 de enero ✈️</span><span data-en>Sunday, January 3 ✈️</span></p>
+          </div>
+          <div class="dia__c">
+            <ul class="dia__l">
+              <li><span aria-hidden="true">🚗</span><span data-es>Me llevás al aeropuerto.</span><span data-en>You take me to the airport.</span></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="abrazo">
+      <div class="abrazo__e" aria-hidden="true">🤗💋🤝</div>
+      <p class="abrazo__t">
+        <span data-es>Asegurate de besarme mucho, abrazarme mucho y agarrarme la mano mucho.</span>
+        <span data-en>Make sure to kiss me a lot, hug me a lot and hold my hand a lot.</span>
+      </p>
+      <p class="abrazo__p">
+        <span data-es>Por favor, amor. 💗</span>
+        <span data-en>Please, my love. 💗</span>
+      </p>
+
+      <div class="pide">
+        <div><span data-es>Besos 💋</span><span data-en>Kisses 💋</span></div>
+        <div><span data-es>Abrazos 🤗</span><span data-en>Hugs 🤗</span></div>
+        <div><span data-es>Mi mano 🤝</span><span data-en>My hand 🤝</span></div>
+      </div>
+
+      <p class="abrazo__f">
+        <span data-es>Te amo. Nos vemos el 29 de enero en la noche, amorcito. 💙</span>
+        <span data-en>I love you. See you on January 29 at night, my love. 💙</span>
+      </p>
+    </div>
+
+    <div class="alarchivo">
+      <a class="alarchivo__a" href="2027.html">
+        <span class="alarchivo__f" aria-hidden="true">✈️</span>
+        <span data-es>Ver todos los viajes de 2027</span><span data-en>See all the 2027 trips</span>
+      </a>
+    </div>
+
+  </div>
+</main>
+
+<script>
+/* ===== los juegos artificiales del cielo ===== */
+(function(){
+  "use strict";
+  var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lienzo = document.getElementById('juegos');
+  if (!lienzo || quieto) return;
+
+  var cx = lienzo.getContext('2d');
+  var W=0, H=0, dpr=1, luces=[], estelas=[], raf=0, antes=0, proximo=400;
+  var TINTA = ['#FFE9B0','#CFA94F','#FF8FA8','#7DB9F3','#CFE7FC','#FFFFFF','#FFC9D6'];
+
+  function medir(){
+    var r = lienzo.parentElement.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    lienzo.width = Math.round(W*dpr); lienzo.height = Math.round(H*dpr);
+    lienzo.style.width = W+'px'; lienzo.style.height = H+'px';
+    cx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  /* la chispa que sube antes de reventar */
+  function sube(){
+    var x = W*(.14 + Math.random()*.72);
+    estelas.push({
+      x:x, y:H+6, vx:(Math.random()-.5)*14,
+      vy:-(H*0.0115 + Math.random()*H*0.004)*10,
+      meta: H*(.12 + Math.random()*.3),
+      c: TINTA[(Math.random()*TINTA.length)|0]
+    });
+  }
+
+  function revienta(x,y,color){
+    var n = 34 + ((Math.random()*22)|0);
+    var doble = Math.random() < .35;
+    for (var i=0;i<n;i++){
+      var ang = (Math.PI*2*i)/n + Math.random()*.16;
+      var rap = 70 + Math.random()*130;
+      luces.push({x:x,y:y,vx:Math.cos(ang)*rap,vy:Math.sin(ang)*rap,
+                  vida:0,fin:1+Math.random()*.7,r:1.4+Math.random()*1.7,c:color});
+    }
+    if (doble){
+      var otro = TINTA[(Math.random()*TINTA.length)|0];
+      for (var k=0;k<18;k++){
+        var a2=(Math.PI*2*k)/18+Math.random()*.2, r2=30+Math.random()*55;
+        luces.push({x:x,y:y,vx:Math.cos(a2)*r2,vy:Math.sin(a2)*r2,
+                    vida:0,fin:.8+Math.random()*.5,r:1.8+Math.random()*1.6,c:otro});
+      }
+    }
+  }
+
+  function cuadro(t){
+    raf = requestAnimationFrame(cuadro);
+    var dt = Math.min((t-antes)/1000, .05); antes = t;
+    if (dt<=0) return;
+    /* rastro suave en vez de borrar del todo */
+    cx.globalCompositeOperation='destination-out';
+    cx.fillStyle='rgba(0,0,0,.22)'; cx.fillRect(0,0,W,H);
+    cx.globalCompositeOperation='lighter';
+
+    proximo -= dt*1000;
+    if (proximo<=0 && luces.length<700){ sube(); proximo = 700+Math.random()*1100; }
+
+    for (var i=estelas.length-1;i>=0;i--){
+      var e=estelas[i];
+      e.y += e.vy*dt; e.x += e.vx*dt; e.vy += 190*dt;
+      cx.globalAlpha=.95; cx.fillStyle=e.c;
+      cx.beginPath(); cx.arc(e.x,e.y,1.7,0,6.2832); cx.fill();
+      if (e.vy>=-10 || e.y<=e.meta){ revienta(e.x,e.y,e.c); estelas.splice(i,1); }
+    }
+
+    for (var j=luces.length-1;j>=0;j--){
+      var l=luces[j]; l.vida+=dt;
+      if (l.vida>=l.fin){ luces.splice(j,1); continue; }
+      l.vy += 58*dt; l.vx *= (1-.72*dt); l.vy *= (1-.42*dt);
+      l.x += l.vx*dt; l.y += l.vy*dt;
+      cx.globalAlpha = 1 - (l.vida/l.fin);
+      cx.fillStyle = l.c;
+      cx.beginPath(); cx.arc(l.x,l.y,l.r,0,6.2832); cx.fill();
+    }
+    cx.globalAlpha=1; cx.globalCompositeOperation='source-over';
+  }
+
+  medir();
+  var temp;
+  window.addEventListener('resize', function(){ clearTimeout(temp); temp=setTimeout(medir,180); });
+  function corre(){ if(!raf){ antes=performance.now(); raf=requestAnimationFrame(cuadro); } }
+  function para(){ cancelAnimationFrame(raf); raf=0; }
+  document.addEventListener('visibilitychange', function(){ document.hidden?para():corre(); });
+  corre();
+
+  /* al tocar el cielo, revienta uno ahi mismo */
+  lienzo.parentElement.addEventListener('pointerdown', function(ev){
+    var r = lienzo.getBoundingClientRect();
+    revienta(ev.clientX-r.left, ev.clientY-r.top, TINTA[(Math.random()*TINTA.length)|0]);
+  }, {passive:true});
+})();
+
+/* ===== cuanto falta para aterrizar ===== */
+(function(){
+  "use strict";
+  var caja = document.getElementById('cuenta');
+  if (!caja) return;
+  var ATERRIZA = Date.UTC(2026,11,31,19,56);   // 31 dic, 1:56 p.m. en Costa Rica
+  var DESPEGA  = Date.UTC(2027,0,3,21,8);      // 3 ene, 3:08 p.m. en Costa Rica
+  var fijo = caja.innerHTML;
+
+  function dos(n){ return n<10 ? '0'+n : ''+n; }
+
+  function pinta(){
+    var hoy = Date.now();
+    if (hoy < ATERRIZA){
+      var f = ATERRIZA - hoy;
+      var d = Math.floor(f/86400000), h = Math.floor(f/3600000)%24, m = Math.floor(f/60000)%60;
+      var es = (d>0 ? d + (d===1?' día, ':' días, ') : '') + dos(h) + ' h y ' + dos(m) + ' min';
+      var en = (d>0 ? d + (d===1?' day, ':' days, ') : '') + dos(h) + ' h and ' + dos(m) + ' min';
+      caja.innerHTML =
+        '<span data-es>Faltan <b>' + es + '</b> para aterrizar. ✈️</span>' +
+        '<span data-en><b>' + en + '</b> until I land. ✈️</span>';
+    } else if (hoy < DESPEGA){
+      var q = DESPEGA - hoy;
+      var qd = Math.floor(q/86400000), qh = Math.floor(q/3600000)%24, qm = Math.floor(q/60000)%60;
+      var qes = (qd>0 ? qd + (qd===1?' día, ':' días, ') : '') + dos(qh) + ' h y ' + dos(qm) + ' min';
+      var qen = (qd>0 ? qd + (qd===1?' day, ':' days, ') : '') + dos(qh) + ' h and ' + dos(qm) + ' min';
+      caja.innerHTML =
+        '<span data-es>¡Ya estoy con vos! Nos quedan <b>' + qes + '</b>. 💗</span>' +
+        '<span data-en>I am already with you! We have <b>' + qen + '</b> left. 💗</span>';
+    } else {
+      caja.innerHTML = fijo;
+    }
+  }
+  pinta();
+  setInterval(pinta, 30000);
+  window.addEventListener('idioma', pinta);
+})();
+</script>
+<script src="anonuevo.js"></script>
+</body>
+</html>
